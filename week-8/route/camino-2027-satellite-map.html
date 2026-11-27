@@ -87,11 +87,17 @@ var COL={1:"#2E8B45",2:"#E8862A",3:"#2E8B45",4:"#1B6FD0",5:"#8E44AD",6:"#3FA9D6"
 var ORDER=[1,2,3,4,5,6,7,9,10,11,12,13];
 
 var map=L.map("map",{zoomControl:true,preferCanvas:true,zoomSnap:0.5,zoomDelta:0.5,scrollWheelZoom:false});
-/* 휠 줌을 직접 처리: 휠 한 번(노치) = 0.5단계, 350 ms 안의 연속 이벤트는 무시 */
-(function(){ var last=0; map.getContainer().addEventListener("wheel",function(e){
-  e.preventDefault(); var now=Date.now(); if(now-last<350) return; last=now;
-  var z=map.getZoom()+(e.deltaY<0?0.5:-0.5); map.setZoomAround(map.mouseEventToLatLng(e),Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z)),{animate:true});
-},{passive:false}); })();
+/* 휠 줌을 직접 처리: 휠 한 노치 = 0.5단계 · 줌 애니메이션이 끝날 때까지, 그리고 그 뒤 250 ms 동안은 추가 휠을 무시 */
+(function(){ var busy=false, last=0;
+  map.on("zoomstart",function(){busy=true;}); map.on("zoomend",function(){busy=false;last=Date.now();});
+  map.getContainer().addEventListener("wheel",function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(busy || Date.now()-last<250 || Math.abs(e.deltaY)<1) return;
+    busy=true; last=Date.now();
+    var z=map.getZoom()+(e.deltaY<0?0.5:-0.5);
+    map.setZoomAround(map.mouseEventToLatLng(e),Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z)),{animate:true});
+    setTimeout(function(){busy=false;},400);   /* 애니메이션 이벤트가 안 와도 풀림 */
+  },{passive:false}); })();
 var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri — Maxar, Earthstar Geographics, GIS User Community"});
 var lab=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Labels © Esri",pane:"overlayPane",opacity:.95});
 var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
