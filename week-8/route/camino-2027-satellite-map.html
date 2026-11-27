@@ -86,7 +86,7 @@ var DAYS={1:["5/9","생장 (Saint-Jean-Pied-de-Port) → 수비리 (Zubiri)"],2:
 var COL={1:"#2E8B45",2:"#E8862A",3:"#2E8B45",4:"#1B6FD0",5:"#8E44AD",6:"#3FA9D6",7:"#3B5BC4",9:"#E05A8A",10:"#C0392B",11:"#1B6FD0",12:"#2E8B45",13:"#E8862A"};
 var ORDER=[1,2,3,4,5,6,7,9,10,11,12,13];
 
-var map=L.map("map",{zoomControl:true,preferCanvas:true});
+var map=L.map("map",{zoomControl:true,preferCanvas:true,zoomSnap:0.5,zoomDelta:0.5,wheelDebounceTime:220,wheelPxPerZoomLevel:160});  /* 휠 한 번 = 0.5단계 */
 var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri — Maxar, Earthstar Geographics, GIS User Community"});
 var lab=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Labels © Esri",pane:"overlayPane",opacity:.95});
 var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
@@ -112,10 +112,11 @@ function endMarker(p,txt,cls){return L.marker([p[0],p[1]],{icon:L.divIcon({class
 function drawDay(n){
   layer.clearLayers(); cur=n;
   var all=n==="all", list=all?ORDER:[n], bounds=[];
-  var cumBefore=0;
+  list.forEach(function(d){ TR[d].pts.forEach(function(p){ bounds.push([p[0],p[1]]); }); });
+  map.fitBounds(L.latLngBounds(bounds),{padding:[30,30]});   /* 캔버스 렌더러: 시점을 먼저 잡고 선을 올린다 */
   ORDER.forEach(function(d){
-    var t=TR[d]; if(list.indexOf(d)<0){cumBefore+= (d<(n==="all"?0:n)?t.km:0);return;}
-    var ll=t.pts.map(function(p){return [p[0],p[1]];}); bounds=bounds.concat(ll);
+    var t=TR[d]; if(list.indexOf(d)<0)return;
+    var ll=t.pts.map(function(p){return [p[0],p[1]];});
     L.polyline(ll,{color:"#000",weight:all?6:9,opacity:.45}).addTo(layer);
     var pl=L.polyline(ll,{color:all?COL[d]:"#F5B917",weight:all?4:5,opacity:1}).addTo(layer);
     pl.on("click",function(e){ var best=0,bd=1e18;t.pts.forEach(function(p,i){var dx=p[0]-e.latlng.lat,dy=(p[1]-e.latlng.lng)*0.73;var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i;}});
@@ -126,7 +127,6 @@ function drawDay(n){
     if(!all||d===13) endMarker(b,(all?"도착 · ":"도착 · ")+DAYS[d][1].split("→ ")[1].replace(/\s*\(.*$/,""),"e").addTo(layer);
     if(all && d!==13){ L.circleMarker(b,{radius:5,color:"#fff",weight:2,fillColor:COL[d],fillOpacity:1}).bindTooltip("DAY "+d+" 끝 · "+DAYS[d][1].split("→ ")[1].replace(/\s*\(.*$/,"")).addTo(layer); }
   });
-  map.fitBounds(L.latLngBounds(bounds),{padding:[30,30]});
   document.querySelectorAll(".day").forEach(function(b){b.classList.toggle("on",b.dataset.d==String(n));});
   if(all){ document.getElementById("route").textContent="전체 — 생장 → 산티아고 · 12일 주행";
     var km=0,up=0;ORDER.forEach(function(d){km+=TR[d].km;up+=stats(TR[d].pts).up;});
