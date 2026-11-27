@@ -86,7 +86,12 @@ var DAYS={1:["5/9","생장 (Saint-Jean-Pied-de-Port) → 수비리 (Zubiri)"],2:
 var COL={1:"#2E8B45",2:"#E8862A",3:"#2E8B45",4:"#1B6FD0",5:"#8E44AD",6:"#3FA9D6",7:"#3B5BC4",9:"#E05A8A",10:"#C0392B",11:"#1B6FD0",12:"#2E8B45",13:"#E8862A"};
 var ORDER=[1,2,3,4,5,6,7,9,10,11,12,13];
 
-var map=L.map("map",{zoomControl:true,preferCanvas:true,zoomSnap:0.5,zoomDelta:0.5,wheelDebounceTime:220,wheelPxPerZoomLevel:160});  /* 휠 한 번 = 0.5단계 */
+var map=L.map("map",{zoomControl:true,preferCanvas:true,zoomSnap:0.5,zoomDelta:0.5,scrollWheelZoom:false});
+/* 휠 줌을 직접 처리: 휠 한 번(노치) = 0.5단계, 350 ms 안의 연속 이벤트는 무시 */
+(function(){ var last=0; map.getContainer().addEventListener("wheel",function(e){
+  e.preventDefault(); var now=Date.now(); if(now-last<350) return; last=now;
+  var z=map.getZoom()+(e.deltaY<0?0.5:-0.5); map.setZoomAround(map.mouseEventToLatLng(e),Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z)),{animate:true});
+},{passive:false}); })();
 var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri — Maxar, Earthstar Geographics, GIS User Community"});
 var lab=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Labels © Esri",pane:"overlayPane",opacity:.95});
 var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
@@ -125,7 +130,7 @@ function drawDay(n){
     var a=t.pts[0],b=t.pts[t.pts.length-1];
     if(!all||d===1) endMarker(a,(all?"출발 · ":"DAY "+d+" 출발 · ")+DAYS[d][1].split(" →")[0].replace(/\s*\(.*$/,""),"s").addTo(layer);
     if(!all||d===13) endMarker(b,(all?"도착 · ":"도착 · ")+DAYS[d][1].split("→ ")[1].replace(/\s*\(.*$/,""),"e").addTo(layer);
-    if(all && d!==13){ L.circleMarker(b,{radius:5,color:"#fff",weight:2,fillColor:COL[d],fillOpacity:1}).bindTooltip("DAY "+d+" 끝 · "+DAYS[d][1].split("→ ")[1].replace(/\s*\(.*$/,"")).addTo(layer); }
+    if(all && d!==13){ L.circleMarker([b[0],b[1]],{radius:5,color:"#fff",weight:2,fillColor:COL[d],fillOpacity:1}).bindTooltip("DAY "+d+" 끝 · "+DAYS[d][1].split("→ ")[1].replace(/\s*\(.*$/,"")).addTo(layer); }
   });
   document.querySelectorAll(".day").forEach(function(b){b.classList.toggle("on",b.dataset.d==String(n));});
   if(all){ document.getElementById("route").textContent="전체 — 생장 → 산티아고 · 12일 주행";
