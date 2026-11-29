@@ -1794,12 +1794,16 @@ function blkWind(){
      +'<circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="5"/>'
      /* 진북 (11/29) — 원 위의 빨간 점. 화면 위 = 내 진행 방향이므로 -진행방향 만큼 돌리면 항상 북극을 가리킴. 점 둘레는 검게 비워 원 선과 떨어뜨림 */
      +'<g transform="rotate('+(-Math.round(hd))+' 70 70)"><circle cx="70" cy="8" r="14" fill="#000"/><circle cx="70" cy="8" r="7" fill="#E53935"/></g>'
-     +(sp>0?'<g transform="rotate('+rel+' 70 70)">'
-     /* 검은 테두리 먼저 (원 선과 화살표를 갈라 줌) → 그 위에 분홍 화살표 */
-     +'<path d="M70 -10 L70 10" stroke="#000" stroke-width="19" stroke-linecap="round"/>'
-     +'<path d="M54 6 L70 28 L86 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
-     +'<path d="M70 -10 L70 10" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>'
-     +'<path d="M54 6 L70 28 L86 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>':'')
+     +(sp>0?(function(){
+       /* 11/29: 20 km/h 부터 화살표가 바람에 비례해 굵고 길어짐 — 20→1.0배, 45 km/h 에서 1.6배로 상한 (원 안 글자·원 밖 속도/습도와 안 겹치게) */
+       var k=Math.max(1, Math.min(1.6, 1+(sp-20)/25*0.6));
+       var hw=16*k, tip=28+10*(k-1), sw=11*k, shaft=10+8*(k-1);
+       return '<g transform="rotate('+rel+' 70 70)">'
+       /* 검은 테두리 먼저 (원 선과 화살표를 갈라 줌) → 그 위에 분홍 화살표 */
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="#000" stroke-width="'+(sw+8)+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>'; })():'')
      +'<text class="ws" x="70" y="78" text-anchor="middle">'+sp+'</text>'
      +'<text class="wu" x="70" y="100" text-anchor="middle">km/h</text></svg>';
   }

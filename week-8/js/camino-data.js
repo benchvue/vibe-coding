@@ -1847,6 +1847,44 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   }
 
   /* ══════ 카드 ══════ */
+  /* ══ 🚴💨 주행 바람 (11/29) — 그날 진행 방향 기준 맞바람·뒷바람 ══
+     실제 달려 보니 20 km/h 넘는 맞바람이 하루 속도를 좌우함. 출발·고개·도착 세 곳의 시간별 바람을 평균해
+     진행 방향(출발 도시 → 도착 도시 방위)과 견줘 앞에서 오는 성분(맞바람)을 구합니다. */
+  function brg(a,b){ var r=Math.PI/180, la1=a.la*r, la2=b.la*r, dl=(b.lo-a.lo)*r;
+    var y=Math.sin(dl)*Math.cos(la2), x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dl);
+    return ((Math.atan2(y,x)/r)+360)%360; }
+  function windRowHTML(d, pair, days, ride){
+    var H=brg(L[pair[0]], L[pair[1]]), sh=8, eh=17;
+    if(ride && ride.sh!=null && ride.eh!=null){ sh=Math.max(5,Math.floor(ride.sh)); eh=Math.min(21,Math.ceil(ride.ehReal!=null?ride.ehReal:ride.eh)); if(eh<=sh) eh=sh+1; }
+    var cells=[], head=0, tail=0, worst=0, worstH=null, sumS=0, nS=0, maxS=0;
+    for(var h=sh; h<eh; h++){
+      var ux=0, uy=0, n=0, g=0;
+      days.forEach(function(dd){ if(!dd||!dd.ws||dd.ws[h]==null||!dd.wd||dd.wd[h]==null) return;
+        var r=dd.wd[h]*Math.PI/180; ux+=dd.ws[h]*Math.sin(r); uy+=dd.ws[h]*Math.cos(r); n++; if(dd.wg&&dd.wg[h]!=null&&dd.wg[h]>g) g=dd.wg[h]; });
+      if(!n){ cells.push(null); continue; }
+      ux/=n; uy/=n; var ws=Math.sqrt(ux*ux+uy*uy), wd=(Math.atan2(ux,uy)*180/Math.PI+360)%360;   /* wd = 불어오는 방향 */
+      var rel=((wd-H)%360+360)%360, comp=ws*Math.cos(rel*Math.PI/180);                      /* +맞바람 −뒷바람 */
+      var kind = comp>=12 ? "head" : comp<=-10 ? "tail" : "cross";
+      if(comp>=20){ head++; if(comp>worst){ worst=comp; worstH=h; } } else if(kind==="tail") tail++;
+      sumS+=ws; nS++; if(ws>maxS) maxS=ws;
+      cells.push({h:h, ws:ws, rel:rel, comp:comp, kind:kind, g:g});
+    }
+    if(!nS) return "";
+    var avg=sumS/nS, lvl = worst>=30 ? "bad" : (head ? "warn" : (avg>=20 ? "warn" : "ok"));
+    var sum = head ? '<b>맞바람 20 km/h 이상 '+head+'시간</b> (최대 '+Math.round(worst)+' · '+worstH+'시)' : (tail>=3 ? '<b>뒷바람</b> '+tail+'시간 — 밀어 줌' : '맞바람 심한 시간 없음');
+    var h='<div class="wxwrow '+lvl+'"><div class="wxwhead"><span class="wxwt">🚴💨 주행 바람 <small>'+sh+'–'+eh+'시 · 진행 방향 '+Math.round(H)+'° 기준 · 위 = 앞</small></span>'
+         +'<span class="wxwsum">'+sum+' · 평균 '+Math.round(avg)+' · 최대 '+Math.round(maxS)+' km/h</span></div><div class="wxwcells">';
+    cells.forEach(function(c,k){
+      if(!c){ h+='<span class="wxwc na"><i>'+(sh+k)+'</i>–</span>'; return; }
+      var col = c.kind==="head" ? (c.comp>=20 ? "#B91C1C" : "#D97706") : c.kind==="tail" ? "#1E7A46" : "#7B8794";
+      /* 화살표: 바람이 가는 방향, 내 진행 방향이 위 → rel+180 회전 */
+      h+='<span class="wxwc" title="'+c.h+'시 '+Math.round(c.ws)+' km/h · '+(c.kind==="head"?"맞바람 ":c.kind==="tail"?"뒷바람 ":"옆바람 ")+Math.abs(Math.round(c.comp))+'"><i>'+c.h+'</i>'
+        +'<svg viewBox="0 0 20 20"><g transform="rotate('+Math.round(c.rel+180)+' 10 10)"><line x1="10" y1="17" x2="10" y2="6" stroke="'+col+'" stroke-width="'+(c.ws>=20?3:2)+'"/><polygon points="10,2 5.5,9 14.5,9" fill="'+col+'"/></g></svg>'
+        +'<b style="color:'+col+'">'+Math.round(c.ws)+'</b></span>';
+    });
+    return h+'</div></div>';
+  }
+
   function cardHTML(role, loc, day, uid, ride){
     var w = wmo(day.code!=null?day.code:2);
     var dayCodes = day.c.slice(6,21).filter(function(v){return v!=null;});
@@ -1918,6 +1956,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
                      + (pw ? cardHTML("p", L[pid], pw, ++uidN, ride) : "")
                      + cardHTML("e", L[pair[1]], b.days[i], ++uidN, ride);
     }
+    if(pair[0]!==pair[1]) grid.insertAdjacentHTML("beforeend", windRowHTML(d, pair, [a.days[i], pw, b&&b.days[i]], ride));
     grid.insertAdjacentHTML("beforeend", stripHTML(d, pid||pair[1]));
     var note = box.querySelector(".wxnote");
     if(note){

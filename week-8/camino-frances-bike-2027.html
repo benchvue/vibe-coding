@@ -1032,6 +1032,16 @@
     background:#EEF3FB;border-radius:20px;padding:3px 10px;white-space:nowrap}
   .wxchart{padding:6px 6px 0}
   .wxchart svg{display:block}
+  /* 🚴💨 주행 바람 줄 (11/29) */
+  .wxwrow{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;margin-top:2px}
+  .wxwrow.warn{border-color:#E8B86D;background:#FFF9EC} .wxwrow.bad{border-color:#E09A9A;background:#FFF1F0}
+  .wxwhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .wxwt{font-weight:700;font-size:.82rem} .wxwt small{font-weight:400;color:var(--ink-soft);font-size:.68rem}
+  .wxwsum{font-size:.76rem;color:var(--ink-soft)} .wxwrow.warn .wxwsum b{color:#B45309} .wxwrow.bad .wxwsum b{color:#B91C1C}
+  .wxwcells{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:3px}
+  .wxwc{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;line-height:1;padding:3px 0;border-radius:6px;background:#F7F5EE}
+  .wxwc i{font-style:normal;color:#A79E86;font-size:.6rem} .wxwc svg{width:20px;height:20px} .wxwc b{font-variant-numeric:tabular-nums}
+  .wxwc.na{color:#C9C3B3;justify-content:center;min-height:44px}
   .wxstats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 11px 11px;
     border-top:1px dashed var(--line);font-size:.72rem;color:var(--ink-soft)}
   .wxstats b{font-variant-numeric:tabular-nums;font-size:.88rem}
