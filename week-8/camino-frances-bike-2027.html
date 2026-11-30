@@ -616,6 +616,24 @@
   .bv-x:hover{background:var(--flecha);color:#3B2E00;border-color:var(--flecha)}
   @media print{ .bigview{display:none!important} }
 
+
+  /* ── TER 정차역 타임라인 ── */
+  .terline{background:#F7F5EE;border:1px solid #E4DFCE;border-radius:12px;padding:12px 14px 8px;margin:8px 0 14px}
+  .ters{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+  .ters::before{content:"";position:absolute;left:112px;top:10px;bottom:10px;width:3px;background:#2E8B57;border-radius:2px}
+  .ters li{display:flex;align-items:center;gap:10px;padding:5px 0;position:relative;font-size:.84rem}
+  .ters .tt{width:46px;text-align:center;background:#2E8B57;color:#fff;font-weight:800;border-radius:7px;padding:2px 0;font-size:.8rem;flex:none}
+  .ters .tm{width:40px;color:#8A7F63;font-size:.74rem;text-align:right;flex:none}
+  .ters li::after{content:"";order:2;width:12px;height:12px;border:3px solid #2E8B57;border-radius:50%;background:#fff;flex:none;margin:0 6px 0 2px;box-sizing:border-box}
+  .ters li.end::after{background:#2E8B57}
+  .ters .tn{display:flex;flex-direction:column;line-height:1.25}
+  .ters .tn b{color:#3B3324}
+  .ters .tn .ko{color:#7B6E55;font-size:.78rem}
+  .ters .tn em{font-style:normal;color:#C26A1B;font-size:.74rem}
+  .ters li{flex-direction:row}
+  .ters .tn{order:3}.ters .tt{order:1}.ters .tm{order:2}
+  .tnote{font-size:.76rem;color:#8A7F63;line-height:1.6;margin:10px 0 4px}
+  @media(max-width:480px){.ters::before{left:98px}.ters .tm{width:30px}}
   /* ── 생장 도착 후 · 자전거 사전 예약 ── */
   .jp{font-size:.8rem;color:var(--ink-soft);line-height:1.8;margin-bottom:12px}
   .jp b{color:var(--rioja)}
@@ -2964,6 +2982,31 @@
       <li><b>14:20</b> TER 탑승 마감 → <b>14:22</b> Bayonne 출발 <small><b>TER NA 867315</b> · 2등석 자유석 · 1시간 3분</small></li>
       <li class="jgoal"><b>15:25</b> Saint-Jean-Pied-de-Port 도착 <small>종착역 · 택시 → Maya Sport (19시 마감) → 순례자 사무소 → Gure Lana</small></li>
     </ol>
+
+    <h3 class="jh3">바욘 역 환승 — 역 구조</h3>
+<figure class="townmap" style="margin:8px 0"><svg viewBox="0 0 700 390" width="100%" role="img" aria-label="바욘 역 환승 모식도"><title>Bayonne 역 — TGV 8537 → TER 867315 환승</title><rect width="700" height="390" fill="#F7F5EE"/><text class="st2" x="360" y="22" text-anchor="middle">◀ 파리 · 보르도 방면 (TGV 들어오는 쪽)            생장 · 이룬(스페인) 방면 ▶</text><rect x="60" y="70" width="600" height="30" rx="4" fill="#E4DFCE"/><text class="lm2" x="180" y="89" text-anchor="middle">섬식 승강장 4 · 5 — 지하 통로로</text><line x1="60" y1="60" x2="660" y2="60" stroke="#8A7F63" stroke-width="3"/><line x1="60" y1="60" x2="660" y2="60" stroke="#F7F5EE" stroke-width="1" stroke-dasharray="8 8"/><rect x="20" y="50" width="34" height="20" rx="5" fill="#8A7F63"/><text class="vn" x="37" y="64" text-anchor="middle">5</text><line x1="60" y1="110" x2="660" y2="110" stroke="#8A7F63" stroke-width="3"/><line x1="60" y1="110" x2="660" y2="110" stroke="#F7F5EE" stroke-width="1" stroke-dasharray="8 8"/><rect x="20" y="100" width="34" height="20" rx="5" fill="#8A7F63"/><text class="vn" x="37" y="114" text-anchor="middle">4</text><rect x="60" y="150" width="600" height="30" rx="4" fill="#E4DFCE"/><text class="lm2" x="520" y="169" text-anchor="middle">섬식 승강장 2 · 3 — 지하 통로(계단 · 엘리베이터)로</text><line x1="60" y1="140" x2="660" y2="140" stroke="#8A7F63" stroke-width="3"/><line x1="60" y1="140" x2="660" y2="140" stroke="#F7F5EE" stroke-width="1" stroke-dasharray="8 8"/><rect x="20" y="130" width="34" height="20" rx="5" fill="#8A7F63"/><text class="vn" x="37" y="144" text-anchor="middle">3</text><line x1="60" y1="190" x2="660" y2="190" stroke="#8A7F63" stroke-width="3"/><line x1="60" y1="190" x2="660" y2="190" stroke="#F7F5EE" stroke-width="1" stroke-dasharray="8 8"/><rect x="20" y="180" width="34" height="20" rx="5" fill="#8A7F63"/><text class="vn" x="37" y="194" text-anchor="middle">2</text><rect x="60" y="230" width="600" height="28" rx="4" fill="#E4DFCE"/><text class="lm2" x="180" y="248" text-anchor="middle">1번 승강장 — 역사 바로 앞 · 계단 없이 연결</text><line x1="60" y1="220" x2="660" y2="220" stroke="#8A7F63" stroke-width="3"/><line x1="60" y1="220" x2="660" y2="220" stroke="#F7F5EE" stroke-width="1" stroke-dasharray="8 8"/><rect x="20" y="210" width="34" height="20" rx="5" fill="#8A7F63"/><text class="vn" x="37" y="224" text-anchor="middle">1</text><rect x="60" y="272" width="600" height="54" rx="10" fill="#D9CFC4" stroke="#B9A999"/><text class="lm" x="360" y="295" text-anchor="middle">역사 (Bâtiment voyageurs) · 매표 · 안내 · 화장실</text><text class="lm2" x="360" y="313" text-anchor="middle">역 앞: 택시 · 버스 — 환승 때는 밖으로 안 나감</text><rect x="330" y="64" width="40" height="214" rx="8" fill="rgba(27,111,208,.07)" stroke="#1B6FD0" stroke-width="2" stroke-dasharray="6 4"/><text class="lm2" x="350" y="48" text-anchor="middle" style="fill:#1B6FD0;font-weight:700">지하 통로 ↕ 엘리베이터</text><rect x="80" y="130" width="240" height="20" rx="6" fill="#5B3F8A"/><text class="ms" x="210" y="144" text-anchor="middle">TGV INOUI 8537 · 14:08 도착</text><rect x="80" y="126" width="48" height="28" rx="6" fill="#8E2C3A"/><text class="ms2" x="104" y="144" text-anchor="middle">11호차</text><rect x="520" y="210" width="110" height="20" rx="6" fill="#1E7A46"/><text class="ms" x="575" y="224" text-anchor="middle">TER 867315 · 14:22</text><text class="lm2" x="575" y="204" text-anchor="middle">한 량짜리 · 승강장 끝에 짧게 섬</text><path d="M104 155 L104 160 L350 160 L350 244 L540 244 L540 232" fill="none" stroke="#E0670F" stroke-width="3" stroke-dasharray="7 5"/><circle cx="540" cy="232" r="5" fill="#E0670F"/><text class="lm" x="210" y="176" text-anchor="middle" style="fill:#E0670F">🚶 전광판 확인 → 지하 통로 → TER 승강장 (2~4분)</text><text class="cap" x="18" y="350">※ 축척이 아닌 모식도 · 역사 쪽 1번 + 섬식 2개(2·3, 4·5) · 승강장(Voie) 번호는 출발 ~20분 전 전광판·SNCF 앱에 뜸 — 그림의 열차 위치는 예시</text><text class="cap" x="18" y="366">환승 14분 · 14:20 탑승 마감 · 같은 승강장 건너편이면 안 내려가도 됨 · 엘리베이터로 캐리어 이동 가능 (Accès Plus 역)</text><style>.st2{font-family:"IBM Plex Sans KR",sans-serif;font-size:10px;fill:#A2977C}.lm{font-family:"IBM Plex Sans KR",sans-serif;font-size:11px;font-weight:700;fill:#5A4A2E}.lm2{font-family:"IBM Plex Sans KR",sans-serif;font-size:9px;fill:#7B6E55}.vn{font-family:"IBM Plex Sans KR",sans-serif;font-size:11px;font-weight:800;fill:#fff}.cap{font-family:"IBM Plex Sans KR",sans-serif;font-size:9.5px;fill:#A79E86}.ms{font-family:"IBM Plex Sans KR",sans-serif;font-size:10.5px;font-weight:700;fill:#fff}.ms2{font-family:"IBM Plex Sans KR",sans-serif;font-size:8.5px;fill:#F3EFE6}</style></svg></figure>
+    <ol style="padding-left:22px;font-size:.84rem;line-height:1.75;margin:0 0 12px">
+      <li>11호차에서 내리면 승강장 위 파란 <b>Départs</b> 전광판에서 <b>14:22 Saint-Jean-Pied-de-Port · TER 867315 · Voie □</b> 확인 (SNCF Connect 앱 여정 화면에도 당일 아침부터 Voie 표시)</li>
+      <li>같은 승강장 건너편이면 그대로, 다른 번호면 <b>지하 통로</b>(엘리베이터 있음)로 — 역은 작아 2~4분</li>
+      <li>TER은 한 량이라 승강장 끝에 짧게 섭니다 · <b>14:20 탑승 마감</b> · 자유석이라 먼저 타기</li>
+      <li>전날(5/7) <a href="https://trayn.fr/gare/bayonne/" target="_blank" rel="noopener" style="color:var(--camino-blue)">바욘 역 실시간 출발</a>에서 생장행 TER이 보통 몇 번 Voie인지 미리 보기</li>
+    </ol>
+
+    <h3 class="jh3">TER 867315 정차역 — 바욘 → 생장 (1시간 29분)</h3>
+    <div class="terline">
+      <ol class="ters">
+<li class="end"><span class="tt">14:22</span><span class="tm">+00′</span><span class="tn"><b>Bayonne</b><span class="ko">바욘</span><em>출발 · 환승역</em></span></li>
+<li><span class="tt">14:41</span><span class="tm">+19′</span><span class="tn"><b>Villefranque</b><span class="ko">빌프랑크</span></span></li>
+<li><span class="tt">14:46</span><span class="tm">+24′</span><span class="tn"><b>Ustaritz Jatxou</b><span class="ko">위스타리츠 자추</span></span></li>
+<li><span class="tt">14:55</span><span class="tm">+33′</span><span class="tn"><b>Halsou - Larressore</b><span class="ko">알수 – 라레소르</span></span></li>
+<li><span class="tt">15:06</span><span class="tm">+44′</span><span class="tn"><b>Cambo-les-Bains</b><span class="ko">캉보레뱅</span><em>온천 마을</em></span></li>
+<li><span class="tt">15:16</span><span class="tm">+54′</span><span class="tn"><b>Itxassou</b><span class="ko">이차수</span><em>니브 강 협곡 시작</em></span></li>
+<li><span class="tt">15:28</span><span class="tm">+66′</span><span class="tn"><b>Bidarray Pont Noblia</b><span class="ko">비다라이 퐁 노블리아</span></span></li>
+<li><span class="tt">15:36</span><span class="tm">+74′</span><span class="tn"><b>Ossès-St-Martin-d’Arrossa</b><span class="ko">오세스 – 생마르탱다로사</span></span></li>
+<li class="end"><span class="tt">15:51</span><span class="tm">+89′</span><span class="tn"><b>Saint-Jean-Pied-de-Port</b><span class="ko">생장피에드포르</span><em>종점 · 도착</em></span></li>
+      </ol>
+      <p class="tnote">※ 니브(Nive) 강을 따라 올라가는 한 량짜리 TER · 모든 역 정차 · 시각은 바욘 14:22 출발 기준 소요 시간으로 계산(공식 시각표와 1~2분 차이 가능) · 내릴 역은 <b>종점</b>이라 지나칠 걱정 없음</p>
+    </div>
 
     <h3 class="jh3">남은 일</h3>
     <ol style="padding-left:22px;font-size:.84rem;line-height:1.75;margin:0 0 12px">
