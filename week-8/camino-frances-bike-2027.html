@@ -1042,6 +1042,13 @@
   .wxwc{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;line-height:1;padding:3px 0;border-radius:6px;background:#F7F5EE}
   .wxwc i{font-style:normal;color:#A79E86;font-size:.6rem} .wxwc svg{width:20px;height:20px} .wxwc b{font-variant-numeric:tabular-nums}
   .wxwc.na{color:#C9C3B3;justify-content:center;min-height:44px}
+  .cmphow{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px 14px;margin:0 0 18px}
+  .cmphow summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+  .cmphow-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
+  .cmphow-in figure{margin:0} .cmphow-in img{width:100%;border:1px solid var(--line);border-radius:10px}
+  .cmphow-in figcaption{font-size:.7rem;color:var(--ink-soft);margin-top:4px}
+  .cmphow-in ol{padding-left:20px;font-size:.8rem;line-height:1.7;margin:0} .cmphow-in a{color:var(--camino-blue)}
+  @media(max-width:760px){ .cmphow-in{grid-template-columns:1fr} }
   /* 콤포스텔라 온라인 등록 QR (11/30) */
   .cmpreg{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border:1px dashed #B9A46A;border-radius:12px;background:#FBF7EC}
   .cmpq{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto}
@@ -2415,7 +2422,24 @@
       </div>
     </div>
 
-    <h3 class="gh3">산티아고 시내 지도</h3>
+        <details class="cmphow">
+      <summary>📝 콤포스텔라 온라인 등록 — 방법 (JIN 이 따라 할 수 있게)</summary>
+      <div class="cmphow-in">
+        <figure><img src="images/compostela-register-example.png" alt="순례자 사무소 온라인 등록 양식 — BIN 이 채운 예" loading="lazy"><figcaption>BIN 이 2026-11-30 에 채운 양식 · 끝내면 코드와 QR 이 화면·메일로 옵니다</figcaption></figure>
+        <ol>
+          <li><a href="https://oficinadelperegrino.com/en/sigle-register/" target="_blank" rel="noopener">oficinadelperegrino.com → Register (개인)</a> 를 엽니다. 한 사람씩 따로 등록합니다 (국적이 달라도 상관없음).</li>
+          <li><b>Way</b> French Way · <b>Conveyance</b> Bicycle · <b>Start of the way</b> <b>S. Jean P. Port</b> (목록 S 부근, "Saint Palais"·"Resto Europa" 아님)</li>
+          <li><b>Name / Surname</b> 여권 영문 그대로 (JIN → Jin Ook / Kim) · <b>Sex</b> · <b>Age</b> 도착일 기준 나이</li>
+          <li><b>Nationality</b> JIN은 <b>Korea (Republic of)</b>, BIN은 United States of America · <b>Profession</b> 아무거나 (Employees / Retired)</li>
+          <li><b>Reasons for pilgrimage</b> <b>Religious</b> 또는 Religious and other — "Not Religious"를 고르면 콤포스텔라 대신 환영 증서(Bienvenida)만 줍니다</li>
+          <li><b>Start date</b> 5/9/2027 · <b>Arrival date</b> 5/21/2027 · <b>Print mileage certificate</b> 체크 (거리 증서 €3, 현장 결제)</li>
+          <li><b>Email</b> 본인 메일 · Data Protection 체크 → <b>End registration</b></li>
+          <li>화면의 <b>코드(예: A26112CGO)와 QR</b>을 폰에 저장하고 크레덴시알 안쪽에 적어 둡니다. 메일로도 오니 스팸함 확인. 이 QR 로 사무소 입장 번호표를 받습니다.</li>
+        </ol>
+      </div>
+    </details>
+
+<h3 class="gh3">산티아고 시내 지도</h3>
     <p class="jp">카미노는 동쪽에서 들어옵니다. 대성당 앞 오브라도이로 광장에 닿은 뒤,
     <b>사무소 → 반납</b> 순서든 <b>반납 → 사무소</b> 순서든 상관없습니다.
     다만 짐을 지고 줄 서기보다 <b>자전거를 먼저 두고 가는 편</b>이 편합니다.</p>
