@@ -1042,6 +1042,14 @@
   .wxwc{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;line-height:1;padding:3px 0;border-radius:6px;background:#F7F5EE}
   .wxwc i{font-style:normal;color:#A79E86;font-size:.6rem} .wxwc svg{width:20px;height:20px} .wxwc b{font-variant-numeric:tabular-nums}
   .wxwc.na{color:#C9C3B3;justify-content:center;min-height:44px}
+  /* 콤포스텔라 온라인 등록 QR (11/30) */
+  .cmpreg{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border:1px dashed #B9A46A;border-radius:12px;background:#FBF7EC}
+  .cmpq{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto}
+  .cmpq img{width:110px;height:110px;image-rendering:pixelated;border:4px solid #fff;border-radius:6px}
+  .cmpq b{font-family:'IBM Plex Mono',monospace;font-size:.95rem;letter-spacing:.06em;color:#5A4A2E} .cmpq small{font-size:.66rem;color:var(--ink-soft)}
+  .cmpd{font-size:.78rem;line-height:1.6;color:var(--ink)} .cmpd b{display:block;color:#1E5A36}
+  .cmpt{display:block;margin-top:4px;font-size:.72rem;color:#8A6A12} .cmpt a{color:var(--camino-blue)}
+  @media(max-width:520px){ .cmpreg{flex-direction:column;align-items:flex-start} }
   .wxstats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 11px 11px;
     border-top:1px dashed var(--line);font-size:.72rem;color:var(--ink-soft)}
   .wxstats b{font-variant-numeric:tabular-nums;font-size:.88rem}
@@ -2379,13 +2387,19 @@
         <div class="ah"><i>①</i><b>순례자 사무소</b><span>증서 발급</span></div>
         <ul class="pl2">
           <li><b>Rúa das Carretas 33</b></li>
-          <li>매일 <b>09:00 – 19:00</b><small>12/25 · 1/1 휴무</small></li>
+          <li>매일 <b>10:00 – 19:00</b><small>12/25 · 1/1 휴무 · 입구에서 QR 번호표</small></li>
           <li><b>콤포스텔라</b> 무료 · 라틴어 이름으로 발급</li>
           <li><b>거리 증서</b> 3 € · 793.6 km 가 적힙니다</li>
-          <li>도장이 찍힌 <b>크레덴시알</b>을 가져가세요</li>
+          <li>도장이 찍힌 <b>크레덴시알</b> + 아래 <b>등록 QR</b>을 가져가세요</li>
         </ul>
-        <div class="an">자전거는 <b>마지막 200 km 부터 하루 두 개</b> 도장이 필요합니다.
-        DAY 10 부터 해당됩니다.</div>
+        <div class="an">자전거는 <b>마지막 200 km 부터 하루 두 개</b> 도장이 필요합니다 — 폰페라다(DAY 10)부터.
+        5/21 도착 직후 번호표부터 받고(2027 성년이라 붐빔), 밀리면 5/22 10시 개장에.</div>
+        <div class="cmpreg">
+          <div class="cmpq"><img src="images/compostela-qr-bin.png" alt="BIN 온라인 등록 QR A26112CGO" width="110" height="110"><b>A26112CGO</b><small>BIN · 2026-11-30 등록</small></div>
+          <div class="cmpd"><b>온라인 사전 등록 완료 (BIN)</b>
+            French Way · Bicycle · S. Jean P. Port → 5/9 ~ 5/21 · Religious · 거리 증서 포함 · 확인 메일 benchvue101@gmail.com
+            <span class="cmpt">JIN — 같은 양식(<a href="https://oficinadelperegrino.com/en/sigle-register/" target="_blank" rel="noopener">개인 등록</a>)에 Nationality Korea(Republic of)로 등록하고 코드를 여기에 추가</span></div>
+        </div>
       </div>
       <div class="arr2 red">
         <div class="ah"><i>②</i><b>자전거 반납</b><span class="alt">24시간</span></div>
@@ -3704,6 +3718,7 @@
         <li><label><input type="checkbox"> 숙소 예약 — <b>산티아고 최종 호텔부터 확정</b> (아래 캐리어 직송의 수령지) → 파리 → 경유지 순</label></li>
         <li><label><input type="checkbox"> 산티아고 호텔에 이메일 — "guest luggage storage before arrival"(도착 전 짐 보관) 가능 여부 확인</label></li>
         <li><label><input type="checkbox" checked> 캐리어 직송 — <b>Bicigrino 예약에 포함</b>(1인 €57.85). Jacotrans 는 불필요 · 수거·수령 장소만 메일로 확인</label></li>
+        <li><label><input type="checkbox" checked> ✓ 콤포스텔라 온라인 사전 등록 — BIN <b>A26112CGO</b> (11/30, 거리 증서 포함) · <input type="checkbox"> JIN 등록 후 코드 기록</label></li>
         <li><label><input type="checkbox"> 순례자 여권(Credencial) 준비 — 한국 까미노 협회 또는 생장 순례자 사무소 수령</label></li>
         <li><label><input type="checkbox"> 여행자 보험 (자전거 사고 보장 포함 여부 확인)</label></li>
         <li><label><input type="checkbox"> 유심/로밍 · 체크카드 환전 준비</label></li>
