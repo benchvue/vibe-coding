@@ -267,7 +267,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 window.CAMINO_LIVE = (function(){
   "use strict";
-  var data={riders:{}}, subs=[], timer=null, POLL=60000, STALE=45*60*1000;
+  var data={riders:{}}, subs=[], timer=null, POLL=15000, STALE=45*60*1000;   /* 11/29: 15초 — 주행 모드에서 15초마다 보내므로 */
 
   /* 앱스 스크립트에서 바로 읽으면 Drive·프록시 캐시를 거치지 않습니다. 비우면 Drive 만 읽습니다. */
   var EXEC="https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec";

@@ -384,6 +384,11 @@
     display:flex;flex-direction:column;align-items:center;gap:2px;color:#4FC3F7;font-weight:800;
     font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
   #hblack .bk-wind .bk-hum svg{width:1.4em;height:1.4em}
+  /* 속도 (11/29) — 바람 원 왼쪽. 숫자는 바람 숫자와 같은 크기, 단위 km/h 는 작게. 파스텔 라벤더 */
+  #hblack .bk-spd{position:absolute;right:calc(50% + min(70px,11vh) + 14px);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:0;color:#C9B6F2;font:800 46px system-ui,-apple-system,sans-serif;
+    line-height:1;font-variant-numeric:tabular-nums}
+  #hblack .bk-spd .u{font-size:20px;font-weight:500;margin-top:2px}
   #hblack .bk-wind svg{width:min(140px,22vh);height:min(140px,22vh);overflow:visible}
   #hblack .bk-wind .ws{font:800 46px system-ui,-apple-system,sans-serif;fill:currentColor}
   #hblack .bk-wind .wu{font:500 20px system-ui,-apple-system,sans-serif;fill:currentColor}
@@ -484,6 +489,7 @@
     <div id="hwpp" class="wpx-panel hide">
       <div id="hwpl"></div>
       <label class="wpx-voice"><input type="checkbox" id="hwpv"> 음성 안내 (300 m · 도착)</label>
+      <label class="wpx-voice"><input type="checkbox" id="hpush" checked> 📡 내 위치를 사이트로 보내기 (15초마다 · 가족이 보는 지도) <small id="hpushSt" style="color:var(--soft)"></small></label>
     </div>
   </div>
   <div id="hwpb" class="wpx-banner hide"></div>
@@ -562,7 +568,7 @@ var GPS={watch:null, fix:null, last:null, err:"", acceptEvery:2000};
 var NAV={on:false, who:"bin", src:"live", zi:3, timer:null, posMode:"gps",
          hdg:null, last:null, pos:null, ents:null};
 /* DAY 0 · 가져온 GPX 로 하는 시험 주행 */
-var D0_VER="v20261017-64";
+var D0_VER="v20261129-65";
 /* 10/5 JIN 과 정리: 폰 GPS 로 위치가 거의 실시간이라
    · 휴식 단추 — 서버 위치 예측을 멈추려던 것이라 이제 쓸모 없음
    · "여기예요" — 화면 오차는 GPS 자취 + 오늘 주행 GPX 로 저절로 채점되므로 뺌
@@ -1039,6 +1045,35 @@ function drawDay0(){
       disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
 }
 
+/* ══ 사이트로 내 위치 보내기 (11/29) ══
+   주행 모드(폰 GPS)나 DAY 0 재생 중 15초마다, OwnTracks 와 같은 모양으로 앱스 스크립트에 POST → Drive live.json → 보기 페이지의 BIN·JIN 표지가 움직임.
+   DAY 0 재생은 "시험"이라 재생 중인 자리를 보냅니다 (스크립트 mode:test 면 노선 밖이면 0 km 로 보임). */
+var PUSH={on:true, every:15000, at:0, last:null, ok:0, fail:0};
+try{ PUSH.on = localStorage.getItem("navPush")!=="0"; }catch(e){}
+function pushLive(s, now){
+  if(!PUSH.on || !LIVEDRV.exec || !s || typeof s.lat!=="number") return;
+  if(now-PUSH.at < PUSH.every) return;
+  if(PUSH.last && hav(PUSH.last,s)<15 && now-PUSH.at<120000) return;      /* 서 있으면 2분에 한 번만 */
+  PUSH.at=now; PUSH.last={lat:s.lat,lon:s.lon};
+  var body={_type:"location", lat:+s.lat.toFixed(6), lon:+s.lon.toFixed(6), tst:Math.round(now/1000),
+            tid:(NAV.who==="jin"?"JI":"BI"), acc:(GPS.fix&&NAV.src==="gps")?Math.round(GPS.fix.acc||0):0,
+            vel:(SPD.v!==null?Math.round(SPD.v):0), src:(NAV.src==="gps"?"nav":"day0"), km:(typeof s.km==="number"?+s.km.toFixed(2):null)};
+  fetch(LIVEDRV.exec+"?k="+encodeURIComponent(LIVEDRV.key)+"&u="+NAV.who, {method:"POST", mode:"no-cors", keepalive:true,
+        headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(body)})
+    .then(function(){ PUSH.ok++; pushStat("보냄 "+fmtClock(now)+" · "+PUSH.ok+"회"); })
+    .catch(function(e){ PUSH.fail++; pushStat("실패 "+PUSH.fail+"회"); });
+}
+function pushStat(t){ var el=$("hpushSt"); if(el) el.textContent=t; }
+/* 속도 (11/29) — 폰 GPS 가 주는 속도(m/s). 없으면 마지막 두 위치로 계산. 2초마다 갱신, 검은 화면 바람 원 왼쪽에 km/h 정수 */
+var SPD={v:null, at:0};
+function spdUpdate(c, now){
+  var v=null;
+  if(typeof c.speed==="number" && c.speed>=0) v=c.speed*3.6;
+  else if(GPS.fix && now-GPS.fix.at>500){ var d=hav(GPS.fix,{lat:c.latitude,lon:c.longitude}); v=d/((now-GPS.fix.at)/1000)*3.6; }
+  if(v!==null){ if(v<1.5) v=0; SPD.v=(SPD.v===null)?v:(SPD.v*0.4+v*0.6); SPD.at=now; }
+}
+function spdNow(){ if(SPD.v===null || Date.now()-SPD.at>8000) return null; return SPD.v; }
+
 /* ══ 폰 GPS ══ */
 function gpsStart(){
   if(GPS.watch!==null) return;
@@ -1046,6 +1081,7 @@ function gpsStart(){
   GPS.err="";
   GPS.watch=navigator.geolocation.watchPosition(function(pos){
     var now=Date.now();
+    if(!SPD.at || now-SPD.at>=1800) spdUpdate(pos.coords, now);    /* 속도는 2초마다 */
     if(GPS.fix && now-GPS.fix.at < GPS.acceptEvery-500) return;     /* 5초 간격으로만 */
     var c=pos.coords, f={lat:c.latitude, lon:c.longitude, acc:c.accuracy||0, at:now,
       spd:(typeof c.speed==="number"&&c.speed>=0)?c.speed:null,
@@ -1599,6 +1635,7 @@ function navTick(now){
   NAVP.base=Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+2);
   NAVP.top =Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+tall);
   NAV.cur={lat:s.lat,lon:s.lon};
+  if(!NAV.on && NAV.src==="day0" && D0.playing) pushLive(s, Date.now());
   if(NAV.on && (!NAVP.ringAt || hav(NAVP.ringAt,s)>4)){ NAVP.ring=ringAround(s.lat,s.lon,WPX_R); NAVP.ringAt={lat:s.lat,lon:s.lon}; }
   /* 예측 중이면 마지막 수신 자리(점선 원)와 덧칠 노선 */
   if(NAV.on && s.last && s.pred && s.pred.ahead>0.005){
@@ -1621,6 +1658,7 @@ function navTick(now){
     setHudText((s.km!==null&&s.km!==undefined?s.km.toFixed(2)+" km":"— km")+(pct!==null?"  ("+Math.round(pct*100)+" %)":""), sub);
     if(!HP._t || Date.now()-HP._t>500){ HP._t=Date.now(); hudProgress(s.km, pct); }
     var n=$("hnorth"); if(n) n.style.transform="rotate("+(-NAV.hdg)+"deg)";
+    if(NAV.src==="gps" || NAV.src==="day0") pushLive(s, Date.now());
     hudLiveLabel();
     wpxRender(false);
     if(!PLOG._t || Date.now()-PLOG._t>1000){ PLOG._t=Date.now(); plogStat(); }
@@ -1754,14 +1792,24 @@ function blkWind(){
     var sp = Math.round(TEMP.ws);
     h='<svg viewBox="0 0 140 140" aria-label="바람 '+sp+' km/h">'
      +'<circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="5"/>'
-     +(sp>0?'<g transform="rotate('+rel+' 70 70)">'
-     /* 검은 테두리 먼저 (원 선과 화살표를 갈라 줌) → 그 위에 분홍 화살표 */
-     +'<path d="M70 -10 L70 10" stroke="#000" stroke-width="19" stroke-linecap="round"/>'
-     +'<path d="M54 6 L70 28 L86 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
-     +'<path d="M70 -10 L70 10" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>'
-     +'<path d="M54 6 L70 28 L86 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>':'')
+     /* 진북 (11/29) — 원 위의 빨간 점. 화면 위 = 내 진행 방향이므로 -진행방향 만큼 돌리면 항상 북극을 가리킴. 점 둘레는 검게 비워 원 선과 떨어뜨림 */
+     +'<g transform="rotate('+(-Math.round(hd))+' 70 70)"><circle cx="70" cy="8" r="14" fill="#000"/><circle cx="70" cy="8" r="7" fill="#E53935"/></g>'
+     +(sp>0?(function(){
+       /* 11/29: 20 km/h 부터 화살표가 바람에 비례해 굵고 길어짐 — 20→1.0배, 45 km/h 에서 1.6배로 상한 (원 안 글자·원 밖 속도/습도와 안 겹치게) */
+       var k=Math.max(1, Math.min(1.6, 1+(sp-20)/25*0.6));
+       var hw=16*k, tip=28+10*(k-1), sw=11*k, shaft=10+8*(k-1);
+       return '<g transform="rotate('+rel+' 70 70)">'
+       /* 검은 테두리 먼저 (원 선과 화살표를 갈라 줌) → 그 위에 분홍 화살표 */
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="#000" stroke-width="'+(sw+8)+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>'; })():'')
      +'<text class="ws" x="70" y="78" text-anchor="middle">'+sp+'</text>'
      +'<text class="wu" x="70" y="100" text-anchor="middle">km/h</text></svg>';
+  }
+  var sv=spdNow();
+  if(sv!==null && NAV.src==="gps"){
+    h+='<div class="bk-spd" aria-label="속도 '+Math.round(sv)+' km/h"><span>'+Math.round(sv)+'</span><span class="u">km/h</span></div>';
   }
   if(typeof TEMP.rh==="number"){
     h+='<div class="bk-hum" aria-label="습도 '+Math.round(TEMP.rh)+' %">'
@@ -1984,6 +2032,7 @@ function setupHud(){
   on("hsrc0","click",function(){ NAV.src="day0"; NAV.hdg=null; gpsStop(); plogEnd(); if(OPT.live) liveTimerStart(); if(!D0.playing) d0Play(true); syncHud(); });
   on("hwp","click",function(){ WPX.open=!WPX.open; $("hwpp").classList.toggle("hide",!WPX.open); $("hwp").classList.toggle("on",WPX.open); wpxRender(true); });
   on("hwpv","change",function(){ WPX.voice=$("hwpv").checked; if(WPX.voice) wpxSay("음성 안내를 켰습니다"); });
+  var hp=$("hpush"); if(hp){ hp.checked=PUSH.on; hp.addEventListener("change",function(){ PUSH.on=hp.checked; PUSH.at=0; try{ localStorage.setItem("navPush",PUSH.on?"1":"0"); }catch(e){} pushStat(PUSH.on?"켬":"끔"); }); }
   on("hsrcG","click",function(){ NAV.src="gps"; NAV.hdg=null; WPX.key=""; gpsStart(); if(!PLOG.s) plogStart(); setPosMode("gps"); syncHud(); });
   on("hsrcL","click",function(){ NAV.src="live"; NAV.hdg=null; NAV.dispKm=null; gpsStop(); plogStart(); if(OPT.live) liveTimerStart();
     if(!OPT.live){ var cl=$("cLive"); if(cl){ cl.checked=true; cl.dispatchEvent(new Event("change")); } }
