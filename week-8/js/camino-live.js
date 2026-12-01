@@ -436,12 +436,13 @@ window.CAMINO_LIVE = (function(){
     /* 지나온 구간을 굵게 덧그림 */
     var far=Math.max(L.bin?L.bin.cumKm:0, L.jin?L.jin.cumKm:0);
     if(far>0){
-      var p=MAP.route_line.polyline, d='', started=false, end=pos(far).x;
-      for(var i=0;i<p.length;i++){
-        if(p[i][0]>end) break;
-        d+=(started?'L':'M')+p[i][0]+' '+p[i][1]+' '; started=true;
-      }
-      d+='L'+end+' '+yOn(end);
+      /* 출발 노드 x 와 현재 x 사이의 폴리라인만 — 그림이 역방향(오른쪽→왼쪽)이어도 됩니다 */
+      var p=MAP.route_line.polyline, ns=MAP.nodes.filter(function(n){ return !n.skip_for_interp; });
+      var x0=ns[0].x_px, x1=pos(far).x, lo=Math.min(x0,x1), hi=Math.max(x0,x1);
+      var d='M'+x0+' '+yOn(x0)+' ', seg=p.filter(function(q){ return q[0]>lo && q[0]<hi; });
+      if(x1<x0) seg=seg.slice().reverse();
+      for(var i=0;i<seg.length;i++) d+='L'+seg[i][0]+' '+seg[i][1]+' ';
+      d+='L'+x1+' '+yOn(x1);
       h+='<path d="'+d+'" fill="none" stroke="#1E7A46" stroke-width="7" '
         +'stroke-linecap="round" opacity="0.55"/>';
     }
