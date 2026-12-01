@@ -2340,7 +2340,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     ],
     startDate : new Date(2027,4,9),
     /* 11/30: 온라인 등록 완료 — Drive 여권 파일에 등록 QR 이 없거나 예시(123456)면 이 값을 보여 줌 */
-    regDefault : { bin:{img:"images/compostela-qr-bin.png", code:"A26112CGO", date:"2026-11-30"} }
+    regDefault : { bin:{img:"images/compostela-qr-bin.png", code:"A26112CGO", date:"2026-11-30"},
+                   jin:{img:"images/compostela-qr-jin.png", code:"A2612IXBV", date:"2026-11-30"} }
   };
 
   var DATA = {bin:null, jin:null}, who="bin", loaded=false;

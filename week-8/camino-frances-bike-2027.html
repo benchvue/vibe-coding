@@ -1074,7 +1074,7 @@
   .cmpq b{font-family:'IBM Plex Mono',monospace;font-size:.95rem;letter-spacing:.06em;color:#5A4A2E} .cmpq small{font-size:.66rem;color:var(--ink-soft)}
   .cmpd{font-size:.78rem;line-height:1.6;color:var(--ink)} .cmpd b{display:block;color:#1E5A36}
   .cmpt{display:block;margin-top:4px;font-size:.72rem;color:#8A6A12} .cmpt a{color:var(--camino-blue)}
-  @media(max-width:520px){ .cmpreg{flex-direction:column;align-items:flex-start} }
+  @media(max-width:520px){ .cmpreg{flex-wrap:wrap;justify-content:center} .cmpreg .cmpd{flex-basis:100%} }
   .wxstats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 11px 11px;
     border-top:1px dashed var(--line);font-size:.72rem;color:var(--ink-soft)}
   .wxstats b{font-variant-numeric:tabular-nums;font-size:.88rem}
@@ -2421,9 +2421,10 @@
         5/21 도착 직후 번호표부터 받고(2027 성년이라 붐빔), 밀리면 5/22 10시 개장에.</div>
         <div class="cmpreg">
           <div class="cmpq"><img src="images/compostela-qr-bin.png" alt="BIN 온라인 등록 QR A26112CGO" width="110" height="110"><b>A26112CGO</b><small>BIN · 2026-11-30 등록</small></div>
-          <div class="cmpd"><b>온라인 사전 등록 완료 (BIN)</b>
-            French Way · Bicycle · S. Jean P. Port → 5/9 ~ 5/21 · Religious · 거리 증서 포함 · 확인 메일 benchvue101@gmail.com
-            <span class="cmpt">JIN — 같은 양식(<a href="https://oficinadelperegrino.com/en/sigle-register/" target="_blank" rel="noopener">개인 등록</a>)에 Nationality Korea(Republic of)로 등록하고 코드를 여기에 추가</span></div>
+          <div class="cmpq"><img src="images/compostela-qr-jin.png" alt="JIN 온라인 등록 QR A2612IXBV" width="110" height="110"><b>A2612IXBV</b><small>JIN · 2026-11-30 등록</small></div>
+          <div class="cmpd"><b>온라인 사전 등록 완료 — BIN · JIN 둘 다</b>
+            French Way · Bicycle · S. Jean P. Port → 5/9 ~ 5/21 · Religious · 거리 증서 포함
+            <span class="cmpt">사무소 창구에서 각자 자기 QR(또는 코드)과 도장 찍힌 크레덴시알을 보여주면 됩니다 · 등록은 1인 1건이라 따로 처리</span></div>
         </div>
       </div>
       <div class="arr2 red">
@@ -3953,7 +3954,7 @@
 
 
 <script src="js/camino-ui.js?v=20261107b" defer></script>
-<script src="js/camino-data.js?v=20261107b" defer></script>
+<script src="js/camino-data.js?v=20261130" defer></script>
 <script src="js/camino-live.js?v=20261107b" defer></script>
 <!-- DAY 0 (BIN · JIN) 시험 주행 카드 — 날짜별 상세 카드 맨 앞. 비교하기와 저장소를 함께 씁니다 -->
 <script src="js/camino-shared.js" defer></script>
