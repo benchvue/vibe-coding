@@ -6,6 +6,7 @@
    · tool/camino-2027-profile-lut.json        누적 km → 고도
    · Drive db/progress.json                   실제 주행 기록
    그림은 4840×2530 이고, SVG 를 같은 viewBox 로 덮어 배율을 자동으로 맞춥니다.
+   2026-12-01 부터 그림이 역방향(오른쪽 생장 → 왼쪽 산티아고)이라 px_per_km 이 음수입니다.
    ══════════════════════════════════════════════════════════════════════ */
 (function(){
   "use strict";
@@ -75,8 +76,8 @@
                      L.bin?L.bin.cumKm:0, L.jin?L.jin.cumKm:0);
 
     if(far>0){
-      h+='<rect x="'+CAL.x_axis.km_0_px+'" y="'+vl.y_min_px+'" '
-        +'width="'+(xOf(far)-CAL.x_axis.km_0_px)+'" '
+      h+='<rect x="'+Math.min(CAL.x_axis.km_0_px,xOf(far))+'" y="'+vl.y_min_px+'" '
+        +'width="'+Math.abs(xOf(far)-CAL.x_axis.km_0_px)+'" '
         +'height="'+(vl.y_max_px_incl_bars-vl.y_min_px)+'" fill="#1E7A46" opacity="0.08"/>';
     }
     CAL.days.forEach(function(d){

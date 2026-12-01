@@ -1,7 +1,7 @@
 {
  "_설명": [
-  "새 그림(DAY 1 우회 · DAY 2 도보) 기준 좌표입니다.",
-  "x = 626.5 + 누적km × 5.16572",
+  "2026-12-01 재생성 · 역방향(오른쪽 생장 0 km → 왼쪽 산티아고 793.8 km)",
+  "x = 4725.5 + 누적km × (-5.16377)",
   "y = 1679.6 − 고도m × 0.59275"
  ],
  "image": {
@@ -11,15 +11,16 @@
   "origin": "top-left"
  },
  "x_axis": {
-  "km_0_px": 626.5,
-  "km_total": 793.5,
-  "km_total_px": 4725.5,
-  "px_per_km": 5.1657
+  "km_0_px": 4725.5,
+  "km_total": 793.8,
+  "km_total_px": 626.5,
+  "px_per_km": -5.16377,
+  "reversed": true
  },
  "y_axis": {
   "ele_0_px": 1679.6,
   "ele_1600_px": 731.2,
-  "px_per_m": 0.5927,
+  "px_per_m": 0.59275,
   "note": "y_px = ele_0_px - ele_m * px_per_m"
  },
  "vertical_line": {
@@ -28,7 +29,7 @@
   "y_max_px_incl_bars": 2021.7
  },
  "formula": {
-  "x_px": "km_0_px + cumulative_km * px_per_km",
+  "x_px": "km_0_px + cumulative_km * px_per_km (px_per_km < 0)",
   "y_px": "ele_0_px - elevation_m * px_per_m"
  },
  "days": [
@@ -37,20 +38,20 @@
    "from": "생장",
    "to": "수비리",
    "km": 59.9,
-   "cum_km_start": 0.0,
+   "cum_km_start": 0,
    "cum_km_end": 59.9,
    "start": {
-    "x_px": 626.5,
+    "x_px": 4725.5,
     "y_px": 1582.4,
     "ele_m": 164
    },
    "end": {
-    "x_px": 935.7,
+    "x_px": 4416.2,
     "y_px": 1367.8,
     "ele_m": 526
    },
    "vline": {
-    "x_px": 935.7,
+    "x_px": 4416.2,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -63,17 +64,17 @@
    "cum_km_start": 59.9,
    "cum_km_end": 125.9,
    "start": {
-    "x_px": 935.7,
-    "y_px": 1366.6,
-    "ele_m": 528
+    "x_px": 4416.2,
+    "y_px": 1367.8,
+    "ele_m": 526
    },
    "end": {
-    "x_px": 1276.7,
+    "x_px": 4075.4,
     "y_px": 1426.5,
     "ele_m": 427
    },
    "vline": {
-    "x_px": 1276.7,
+    "x_px": 4075.4,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -86,17 +87,17 @@
    "cum_km_start": 125.9,
    "cum_km_end": 187.2,
    "start": {
-    "x_px": 1276.7,
+    "x_px": 4075.4,
     "y_px": 1426.5,
     "ele_m": 427
    },
    "end": {
-    "x_px": 1593.5,
+    "x_px": 3758.8,
     "y_px": 1373.7,
     "ele_m": 516
    },
    "vline": {
-    "x_px": 1593.5,
+    "x_px": 3758.8,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -109,17 +110,17 @@
    "cum_km_start": 187.2,
    "cum_km_end": 245.9,
    "start": {
-    "x_px": 1593.5,
+    "x_px": 3758.8,
     "y_px": 1373.7,
     "ele_m": 516
    },
    "end": {
-    "x_px": 1896.7,
+    "x_px": 3455.7,
     "y_px": 1224.4,
     "ele_m": 768
    },
    "vline": {
-    "x_px": 1896.7,
+    "x_px": 3455.7,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -132,17 +133,17 @@
    "cum_km_start": 245.9,
    "cum_km_end": 335.9,
    "start": {
-    "x_px": 1896.7,
+    "x_px": 3455.7,
     "y_px": 1224.4,
     "ele_m": 768
    },
    "end": {
-    "x_px": 2361.9,
+    "x_px": 2991.0,
     "y_px": 1198.9,
     "ele_m": 811
    },
    "vline": {
-    "x_px": 2361.9,
+    "x_px": 2991.0,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -155,17 +156,17 @@
    "cum_km_start": 335.9,
    "cum_km_end": 418.2,
    "start": {
-    "x_px": 2361.9,
+    "x_px": 2991.0,
     "y_px": 1198.9,
     "ele_m": 811
    },
    "end": {
-    "x_px": 2787.1,
+    "x_px": 2566.0,
     "y_px": 1191.8,
     "ele_m": 823
    },
    "vline": {
-    "x_px": 2787.1,
+    "x_px": 2566.0,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -178,86 +179,95 @@
    "cum_km_start": 418.2,
    "cum_km_end": 472.9,
    "start": {
-    "x_px": 2787.1,
+    "x_px": 2566.0,
     "y_px": 1191.8,
     "ele_m": 823
    },
    "end": {
-    "x_px": 3069.4,
+    "x_px": 2283.6,
     "y_px": 1182.3,
     "ele_m": 839
    },
    "vline": {
-    "x_px": 3069.4,
+    "x_px": 2283.6,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
   },
   {
+   "day": 8,
+   "from": "레온",
+   "to": "레온",
+   "km": 0,
+   "rest": true,
+   "cum_km_start": 472.9,
+   "cum_km_end": 472.9
+  },
+  {
    "day": 9,
    "from": "레온",
-   "to": "라바날 델 카미노",
-   "km": 68.9,
+   "to": "폰세바돈",
+   "km": 74.6,
    "cum_km_start": 472.9,
-   "cum_km_end": 541.8,
+   "cum_km_end": 547.5,
    "start": {
-    "x_px": 3069.4,
+    "x_px": 2283.6,
     "y_px": 1182.3,
     "ele_m": 839
    },
    "end": {
-    "x_px": 3425.3,
-    "y_px": 995.6,
-    "ele_m": 1154
+    "x_px": 1898.3,
+    "y_px": 840.3,
+    "ele_m": 1416
    },
    "vline": {
-    "x_px": 3425.3,
+    "x_px": 1898.3,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
   },
   {
    "day": 10,
-   "from": "라바날 델 카미노",
-   "to": "베가 데 발카르세",
-   "km": 74.3,
-   "cum_km_start": 541.8,
-   "cum_km_end": 616.1,
+   "from": "폰세바돈",
+   "to": "라스 에레리아스",
+   "km": 73.3,
+   "cum_km_start": 547.5,
+   "cum_km_end": 620.8,
    "start": {
-    "x_px": 3425.3,
-    "y_px": 999.1,
-    "ele_m": 1148
+    "x_px": 1898.3,
+    "y_px": 840.3,
+    "ele_m": 1416
    },
    "end": {
-    "x_px": 3808.9,
-    "y_px": 1303.2,
-    "ele_m": 635
+    "x_px": 1519.8,
+    "y_px": 1257.0,
+    "ele_m": 713
    },
    "vline": {
-    "x_px": 3808.9,
+    "x_px": 1519.8,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
   },
   {
    "day": 11,
-   "from": "베가 데 발카르세",
+   "from": "라스 에레리아스",
    "to": "사리아",
-   "km": 62.3,
-   "cum_km_start": 616.1,
+   "km": 57.6,
+   "cum_km_start": 620.8,
    "cum_km_end": 678.4,
    "start": {
-    "x_px": 3808.9,
-    "y_px": 1302.6,
-    "ele_m": 636
+    "x_px": 1519.8,
+    "y_px": 1257.0,
+    "ele_m": 713
    },
    "end": {
-    "x_px": 4130.8,
+    "x_px": 1222.4,
     "y_px": 1430.1,
     "ele_m": 421
    },
    "vline": {
-    "x_px": 4130.8,
+    "x_px": 1222.4,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -270,17 +280,17 @@
    "cum_km_start": 678.4,
    "cum_km_end": 754.7,
    "start": {
-    "x_px": 4130.8,
+    "x_px": 1222.4,
     "y_px": 1430.1,
     "ele_m": 421
    },
    "end": {
-    "x_px": 4524.9,
+    "x_px": 828.4,
     "y_px": 1446.1,
     "ele_m": 394
    },
    "vline": {
-    "x_px": 4524.9,
+    "x_px": 828.4,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
@@ -291,19 +301,19 @@
    "to": "산티아고",
    "km": 38.9,
    "cum_km_start": 754.7,
-   "cum_km_end": 793.5,
+   "cum_km_end": 793.8,
    "start": {
-    "x_px": 4524.9,
-    "y_px": 1446.6,
-    "ele_m": 393
+    "x_px": 828.4,
+    "y_px": 1446.1,
+    "ele_m": 394
    },
    "end": {
-    "x_px": 4725.7,
+    "x_px": 626.5,
     "y_px": 1525.5,
     "ele_m": 260
    },
    "vline": {
-    "x_px": 4725.7,
+    "x_px": 626.5,
     "y_min_px": 506.0,
     "y_max_px": 1679.6
    }
