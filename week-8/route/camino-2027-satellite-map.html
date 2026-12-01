@@ -170,14 +170,17 @@ function drawProfile(n){
 function drawProfileAll(){
   var el=document.getElementById("prof"),W=el.clientWidth||800,H=el.clientHeight||160;
   var L0=44,R0=14,T0=18,B0=22,w=W-L0-R0,h=H-T0-B0,total=0;ORDER.forEach(function(d){total+=TR[d].km;});
-  var mn=100,mx=1600,X=function(k){return L0+k/total*w;},Y=function(e){return T0+(1-(e-mn)/(mx-mn))*h;};
+  /* 역방향: 오른쪽 생장(0 km) → 왼쪽 산티아고 — 다른 고도 그림과 같은 방향 */
+  var mn=100,mx=1600,X=function(k){return L0+(1-k/total)*w;},Y=function(e){return T0+(1-(e-mn)/(mx-mn))*h;};
   var s='<svg viewBox="0 0 '+W+' '+H+'">';
   for(var e=mn;e<=mx;e+=500){s+='<line x1="'+L0+'" x2="'+(W-R0)+'" y1="'+Y(e)+'" y2="'+Y(e)+'" stroke="#eee"/><text class="pf-ax" x="'+(L0-4)+'" y="'+(Y(e)+3)+'" text-anchor="end">'+e+'</text>';}
+  for(var k=0;k<total;k+=100){s+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+T0+'" y2="'+(T0+h)+'" stroke="#f1f1f1"/>';}
   var off=0;
   ORDER.forEach(function(dn){var t=TR[dn],pts=t.pts,d="M"+X(off)+" "+(T0+h);pts.forEach(function(p){d+="L"+X(off+p[3]).toFixed(1)+" "+Y(p[2]).toFixed(1);});d+="L"+X(off+t.km)+" "+(T0+h)+"Z";
     s+='<path d="'+d+'" fill="'+COL[dn]+'" fill-opacity=".55" stroke="'+COL[dn]+'" stroke-width="1"/>';
     s+='<text class="pf-ax" x="'+X(off+t.km/2)+'" y="'+(H-8)+'" text-anchor="middle" style="font-weight:700;fill:'+COL[dn]+'">D'+dn+'</text>'; off+=t.km;});
-  s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">전체 고도 (m) · '+total.toFixed(1)+' km</text></svg>'; el.innerHTML=s;
+  s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">전체 고도 (m) · '+total.toFixed(1)+' km · 오른쪽 생장 → 왼쪽 산티아고</text>';
+  s+='<text class="pf-ax" x="'+(W-R0)+'" y="'+(T0-5)+'" text-anchor="end" style="fill:#1B6FD0;font-weight:700">생장 ▶</text></svg>'; el.innerHTML=s;
 }
 /* 단추 */
 var db=document.getElementById("dayButtons");
