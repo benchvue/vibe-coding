@@ -1872,7 +1872,9 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     if(!nS) return "";
     var avg=sumS/nS, lvl = worst>=30 ? "bad" : (head ? "warn" : (avg>=20 ? "warn" : "ok"));
     var sum = head ? '<b>맞바람 20 km/h 이상 '+head+'시간</b> (최대 '+Math.round(worst)+' · '+worstH+'시)' : (tail>=3 ? '<b>뒷바람</b> '+tail+'시간 — 밀어 줌' : '맞바람 심한 시간 없음');
-    var h='<div class="wxwrow '+lvl+'"><div class="wxwhead"><span class="wxwt">🚴💨 주행 바람 <small>'+sh+'–'+eh+'시 · 진행 방향 '+Math.round(H)+'° 기준 · 위 = 앞</small></span>'
+    var kd=DAYKIND[d-1];
+    var srcLab = kd==="fc" ? ' · <b>실제 예보</b>' : kd==="lock" ? ' · 그날 실제 바람' : ' · <b>예년 평균</b>('+INFO_YEARS+'년 같은 날 실측)';
+    var h='<div class="wxwrow '+lvl+'"><div class="wxwhead"><span class="wxwt">🚴💨 주행 바람 <small>'+sh+'–'+eh+'시 · 진행 방향 '+Math.round(H)+'° 기준 · 위 = 앞'+srcLab+'</small></span>'
          +'<span class="wxwsum">'+sum+' · 평균 '+Math.round(avg)+' · 최대 '+Math.round(maxS)+' km/h</span></div><div class="wxwcells">';
     cells.forEach(function(c,k){
       if(!c){ h+='<span class="wxwc na"><i>'+(sh+k)+'</i>–</span>'; return; }
