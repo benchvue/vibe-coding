@@ -1808,7 +1808,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         s+='<text x="'+Xp(h+0.5)+'" y="'+WIND_TXT+'" font-size="7.2" text-anchor="middle" fill="'+col+'"'+(g>=25?' font-weight="700"':'')+'>'
           +Math.round(WS[h])+(WG[h]!=null&&WG[h]-WS[h]>=8?'<tspan font-size="6">/'+Math.round(WG[h])+'</tspan>':'')+'</text>';
       });
-      s+='<text x="'+(XR)+'" y="'+(WIND_TXT)+'" font-size="6" text-anchor="end" fill="#8A8A8A">km/h · /돌풍</text>';
+      s+='<text x="'+(XR)+'" y="'+(WIND_TXT+8)+'" font-size="6" text-anchor="end" fill="#8A8A8A">풍속/돌풍 km/h · 화살표 = 바람이 가는 방향</text>';
     }
 
     /* 시간축 */
@@ -1884,7 +1884,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         +'<svg viewBox="0 0 20 20"><g transform="rotate('+Math.round(c.rel+180)+' 10 10)"><line x1="10" y1="17" x2="10" y2="6" stroke="'+col+'" stroke-width="'+(c.ws>=20?3:2)+'"/><polygon points="10,2 5.5,9 14.5,9" fill="'+col+'"/></g></svg>'
         +'<b style="color:'+col+'">'+Math.round(c.ws)+'</b></span>';
     });
-    return h+'</div></div>';
+    return h+'</div><div class="wxwleg">숫자 = 그 시각 풍속 km/h(출발·고개·도착 평균) · 화살표 = 바람이 가는 방향, 위가 내 진행 방향 → <span style="color:#B91C1C">↓ 맞바람</span> · <span style="color:#1E7A46">↑ 뒷바람</span> · 회색 옆바람 · 20 km/h 이상 맞바람이면 붉게</div></div>';
   }
 
   function cardHTML(role, loc, day, uid, ride){
