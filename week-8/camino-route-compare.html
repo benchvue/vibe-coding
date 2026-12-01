@@ -1518,7 +1518,7 @@ function riderState(){
   var recv=agoText(v.at), spdTxt = pr.spd>0 ? " · "+Math.round(pr.spd)+" km/h → +"+(pr.ahead*1000).toFixed(0)+" m" : " · 정지";
   if(pr.mode==="km"){
     var p=kmToPos(pr.km); if(!p) return null;
-    out={lat:p[0], lon:p[1], hdg:idxHeading(pr.km), km:pr.km, pct:pr.km/(IDX[IDX.length-1][2]||793.5)};
+    out={lat:p[0], lon:p[1], hdg:idxHeading(pr.km), km:pr.km, pct:pr.km/(IDX[IDX.length-1][2]||793.8)};
     out.ele=nearestEleAt(out.lat,out.lon)*OPT.exag+OPT.lift;
     var lp=kmToPos(b.km); out.last={lat:lp[0],lon:lp[1]}; out.trail=trailBetween("km",b.km,pr.km);
   }else if(pr.mode==="d0"){

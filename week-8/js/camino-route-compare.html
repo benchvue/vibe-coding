@@ -1,0 +1,3442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>도보 vs 자전거 경로 비교 · Camino Francés 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/cesium@1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5EE; --card:#FFFFFF; --ink:#2B2B29; --soft:#6B6B66;
+    --line:#E3E0D6; --line2:#EFEDE5;
+    --blue:#152A55; --rioja:#8E2C3A; --flecha:#F5B917; --ok:#1E7A46;
+    --walk:#1F6FD0; --bike:#E0670F; --off:#C92A2A; --offw:#0B4C9E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden}
+  body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;background:var(--paper);
+    color:var(--ink);-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit}
+  #cesium{position:absolute;inset:0}
+  .cesium-viewer-bottom{display:none!important}
+
+  #gate{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;
+    align-items:center;justify-content:center;padding:22px}
+  #gate.hide{display:none}
+  .gcard{max-width:560px;width:100%;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(21,42,85,.10)}
+  .gcard h1{font-family:'Gowun Batang',serif;font-size:1.5rem;margin-bottom:6px;color:var(--blue)}
+  .gcard h1 em{font-style:normal;color:var(--rioja)}
+  .gcard p{font-size:.84rem;color:var(--soft);line-height:1.85;margin-bottom:16px}
+  .gcard input{width:100%;background:#FBFAF5;border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:13px 14px;font-size:.86rem;font-family:'IBM Plex Mono',monospace}
+  .gcard input:focus{outline:none;border-color:var(--flecha);
+    box-shadow:0 0 0 3px rgba(245,185,23,.25)}
+  .grow{display:flex;gap:9px;margin-top:12px}
+  .gbtn{flex:1;border:none;background:var(--blue);color:#fff;border-radius:10px;
+    padding:13px;font-size:.9rem;font-weight:700;cursor:pointer}
+  .gbtn:hover{background:var(--flecha);color:#3B2E00}
+  .gbtn.sub{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--soft)}
+  .gbtn.sub:hover{background:var(--line2);color:var(--ink)}
+  .gnote{margin-top:14px;font-size:.75rem;color:var(--soft);line-height:1.9;
+    background:#FBFAF5;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .gnote a{color:var(--blue)}
+  .gnote code{font-family:'IBM Plex Mono',monospace;font-size:.72rem;background:#F1EEE4;
+    border-radius:4px;padding:1px 5px}
+  .gerr{margin-top:10px;font-size:.78rem;color:var(--rioja);display:none}
+  .gerr.on{display:block}
+
+  .panel{position:absolute;top:0;bottom:0;width:334px;background:rgba(247,245,238,.96);
+    backdrop-filter:blur(10px);display:flex;flex-direction:column;z-index:20;
+    border-right:1px solid var(--line);box-shadow:2px 0 16px rgba(21,42,85,.07)}
+  .panel.right{left:auto;right:0;border-right:none;border-left:1px solid var(--line);
+    width:304px;box-shadow:-2px 0 16px rgba(21,42,85,.07)}
+  .ph{flex:0 0 auto;padding:13px 15px;border-bottom:1px solid var(--line);background:var(--blue)}
+  .ph h2{font-family:'Gowun Batang',serif;font-size:1.02rem;color:#fff}
+  .ph small{display:block;font-size:.7rem;color:#B9C7DF;margin-top:2px;line-height:1.6}
+  .pb{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 20px;overscroll-behavior:contain}
+  .pb::-webkit-scrollbar{width:8px}
+  .pb::-webkit-scrollbar-thumb{background:#D6D2C5;border-radius:4px}
+
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+  .sc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .sc small{display:block;font-size:.66rem;color:var(--soft)}
+  .sc b{display:block;font-family:'Gowun Batang',serif;font-size:1.3rem;margin-top:2px;
+    font-variant-numeric:tabular-nums;color:var(--blue)}
+  .sc.walk b{color:var(--walk)} .sc.bike b{color:var(--bike)}
+  .sc i{display:block;font-style:normal;font-size:.63rem;color:#A79E86;margin-top:1px}
+
+  .lead{font-size:.78rem;color:var(--soft);line-height:1.85;margin-bottom:12px;
+    background:#FBF7E9;border:1px solid #E7D9A8;border-radius:10px;padding:10px 12px}
+  .lead b{color:var(--rioja)}
+
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    margin-bottom:9px;overflow:hidden}
+  .dcard.same{background:#FBFAF5}
+  .dh{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#F1EEE4;
+    border-bottom:1px solid var(--line)}
+  .dh b{font-family:'Gowun Batang',serif;font-size:.94rem;color:var(--blue)}
+  .dh span{font-size:.68rem;color:var(--soft)}
+  .dh .tag{margin-left:auto;font-size:.6rem;font-weight:700;border-radius:999px;padding:2px 8px}
+  .dh .tag.diff{background:#FBE3D4;color:#8E3A0F}
+  .dh .tag.same{background:#E6F3EA;color:var(--ok)}
+  .db{padding:9px 12px 11px}
+  .row2{display:flex;justify-content:space-between;font-size:.76rem;padding:3px 0;
+    color:var(--soft);font-variant-numeric:tabular-nums}
+  .row2 b{color:var(--ink)}
+  .row2 .w{color:var(--walk)} .row2 .b{color:var(--bike)}
+  .bar{height:8px;border-radius:4px;background:#EFEDE5;overflow:hidden;margin:7px 0 4px;display:flex}
+  .bar i{display:block;height:100%}
+  .bar i.same{background:#C3BFB2}
+  .bar i.off{background:var(--off)}
+  .barl{display:flex;justify-content:space-between;font-size:.63rem;color:#A79E86}
+  .gobtn{width:100%;margin-top:8px;border:1px solid var(--line);background:#fff;
+    color:var(--blue);border-radius:9px;padding:8px;font-size:.76rem;cursor:pointer;font-weight:600}
+  .gobtn:hover{background:var(--flecha);color:#3B2E00;border-color:var(--flecha)}
+
+  .grp{margin-bottom:16px}
+  .grp > h3{font-size:.7rem;color:#A79E86;letter-spacing:.08em;margin-bottom:8px;
+    text-transform:uppercase;font-weight:700}
+  .chk{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);
+    border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;font-size:.8rem}
+  .chk:hover{border-color:var(--flecha)}
+  .chk input{width:17px;height:17px;accent-color:var(--blue);flex:0 0 auto}
+  .chk .sw{width:16px;height:4px;border-radius:2px;flex:0 0 auto}
+  .chk .sw.walk{background:var(--walk)} .sw.walk2{background:#7A5EA8} .chk .sw.bike{background:var(--bike)}
+  .chk .sw.off{background:var(--off)}
+  .chk span{flex:1;min-width:0;color:var(--ink)}
+  .chk small{display:block;font-size:.66rem;color:var(--soft);margin-top:1px}
+  .selrow{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.76rem;color:var(--soft)}
+  .selrow input[type=range]{flex:1;accent-color:var(--flecha)}
+  .selrow b{flex:0 0 52px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mini{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:9px;
+    padding:9px 6px;font-size:.74rem;cursor:pointer;font-weight:600}
+  .mini:hover{background:var(--flecha);color:#3B2E00;border-color:var(--flecha)}
+  .legend{font-size:.72rem;color:var(--soft);line-height:1.9;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .legend b{color:var(--ink)}
+  .legend i{display:inline-block;width:15px;height:4px;border-radius:2px;margin-right:6px;
+    vertical-align:2px}
+
+  /* 아이콘 위에 올렸을 때 나오는 말풍선 */
+  .wtip{position:fixed;z-index:60;pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .12s, transform .12s;max-width:290px;
+    background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:11px;
+    box-shadow:0 6px 22px rgba(21,42,85,.18);overflow:hidden}
+  .wtip.on{opacity:1;transform:translateY(0)}
+  .wt-h{display:flex;align-items:center;gap:6px;padding:5px 10px;color:#fff;
+    font-size:.68rem;font-weight:700}
+  .wt-h i{margin-left:auto;font-style:normal;font-size:.62rem;font-weight:600;
+    background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px}
+  .wtip b{display:block;padding:8px 11px 0;font-size:.84rem;color:var(--ink);line-height:1.45}
+  .wtip small{display:block;padding:3px 11px 9px;font-size:.73rem;color:var(--soft);
+    line-height:1.65}
+  .wtip b:last-child{padding-bottom:9px}
+
+  #load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;
+    background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;
+    padding:20px 26px;text-align:center;min-width:270px;box-shadow:0 8px 30px rgba(21,42,85,.15)}
+  #load.hide{display:none}
+  #load b{display:block;font-size:.9rem;margin-bottom:8px;color:var(--blue)}
+  #load small{display:block;font-size:.74rem;color:var(--soft);margin-bottom:10px}
+  .pbar{height:6px;background:#EFEDE5;border-radius:3px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--flecha);width:0;transition:width .25s}
+
+  .toggle{position:absolute;top:10px;z-index:25;border:1px solid var(--line);
+    background:rgba(255,255,255,.95);color:var(--blue);border-radius:9px;padding:8px 11px;
+    font-size:.76rem;cursor:pointer;backdrop-filter:blur(6px);font-weight:600;
+    box-shadow:0 2px 8px rgba(21,42,85,.10)}
+  .toggle:hover{background:var(--flecha);color:#3B2E00}
+  .toggle.l{left:344px} .toggle.r{right:314px}
+  .panel.off{display:none}
+  .toggle.l.off{left:10px} .toggle.r.off{right:10px}
+
+  /* ── DAY 0 · 주행 시험 카드 (통계 패널 맨 위) ── */
+  .dcard.d0{border:1.5px dashed var(--flecha);background:#FFFBEC}
+  .dcard.d0 .dh{background:#FBF1CC}
+  .dcard.d0 .dh b{color:#7A5A00}
+  .dcard.d0 .tag.test{background:var(--flecha);color:#3B2E00}
+  .d0file{display:block;border:1px dashed #D9C77A;border-radius:9px;padding:10px;
+    text-align:center;font-size:.76rem;color:#7A5A00;cursor:pointer;background:#fff}
+  .d0file:hover{border-color:var(--flecha);background:#FFF7DC}
+  .d0file input{display:none}
+  .d0row{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .d0row .mini{flex:1;padding:8px 4px}
+  .d0row .mini.play{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .d0row .mini.play:hover{background:var(--flecha);color:#3B2E00;border-color:var(--flecha)}
+  .d0row select{flex:0 0 74px;border:1px solid var(--line);border-radius:9px;padding:8px 6px;
+    background:#fff;font-size:.74rem;color:var(--ink)}
+  .d0slide{margin-top:8px}
+  .d0slide input{width:100%;accent-color:var(--flecha)}
+  .d0slide .barl b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .d0note{font-size:.7rem;color:#8A7A4A;line-height:1.7;margin-top:6px}
+
+  /* ── BIN / JIN 선택 ── */
+  .who{display:flex;gap:6px;margin-bottom:8px}
+  .who button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:9px;
+    padding:9px 6px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--soft)}
+  .who button.on{color:#fff;border-color:transparent}
+  .who button.bin.on{background:#1E5FB4} .who button.jin.on{background:#C92A2A}
+  .who.mode button{font-size:.72rem;font-weight:600} .who.mode button.on{background:var(--blue)}
+
+  /* ── 네비게이션 주행 모드 HUD ── */
+  body.navmode .panel, body.navmode .toggle, body.navmode .cesium-viewer-toolbar,
+  body.navmode .cesium-infoBox{display:none}
+  #hud{display:none;position:absolute;inset:0;z-index:40;pointer-events:none}
+  body.navmode #hud{display:block}
+  #hud > *{pointer-events:auto}
+  .hud-top{position:absolute;left:10px;right:10px;top:max(2px,env(safe-area-inset-top));
+    display:flex;align-items:stretch;gap:8px}
+  .hud-who{display:flex;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(21,42,85,.18);
+    border:1px solid rgba(255,255,255,.7)}
+  .hud-who button{border:none;padding:0 15px;font-size:.86rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.94);color:var(--soft);min-height:46px}
+  .hud-who button.on.bin{background:#1E5FB4;color:#fff}
+  .hud-who button.on.jin{background:#C92A2A;color:#fff}
+  .hud-info{flex:1;min-width:0;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);
+    border-radius:12px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 2px 10px rgba(21,42,85,.18);backdrop-filter:blur(6px)}
+  .hud-info b{font-family:'Gowun Batang',serif;font-size:1.12rem;color:var(--blue);
+    font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud-info small{display:none}                                   /* 수신 시각은 아래 띠에 있으니 위에선 뺌 */
+  .hud-info{padding:4px 12px}
+  .hud-top{gap:6px}
+  .hud-who button,.hud-exit{min-height:40px}
+  .hud-exit{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.94);color:var(--rioja);
+    border-radius:12px;padding:0 13px;font-size:.8rem;font-weight:700;cursor:pointer;
+    box-shadow:0 2px 10px rgba(21,42,85,.18)}
+  .hud-zoom{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:10px}
+  .hud-zoom button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+    background:rgba(255,255,255,.94);color:var(--blue);font-size:1.7rem;font-weight:700;cursor:pointer;
+    box-shadow:0 3px 12px rgba(21,42,85,.22);line-height:1;touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent}
+  .hud-zoom button:active{background:var(--flecha);color:#3B2E00}
+  .hud-zoom button:disabled{opacity:.35}
+  .hud-zoom small{text-align:center;font-size:.66rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);
+    font-variant-numeric:tabular-nums}
+  .hud-bot{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);
+    background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);border-radius:14px 14px 0 0;
+    padding:5px 8px 3px;box-shadow:0 2px 12px rgba(21,42,85,.18);backdrop-filter:blur(6px)}
+  .hud-bot.hide{display:none}
+  /* 출처 단추 세 개 — 같은 폭으로 한 줄에. 글이 길면 … 로 줄임
+     (10/4: "실시간 위치 · 15시간 전 (…)" 이 길어 폰 GPS 단추가 화면 밖으로 밀려났음) */
+  .hud-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px}
+  .hud-src button{min-width:0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 4px;
+    font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud-src button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .hud-stat{font-size:.68rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:center;padding:1px 0 2px;min-height:1em}
+  .hud-stat:empty{display:none}
+  .hud-play{display:flex;align-items:center;gap:8px}
+  .hud-play button{width:44px;height:40px;border-radius:10px;border:none;background:var(--blue);
+    color:#fff;font-size:1rem;cursor:pointer;flex:0 0 auto}
+  .hud-play input[type=range]{flex:1;accent-color:var(--flecha);min-width:0}
+  .hud-play select{flex:0 0 66px;border:1px solid var(--line);border-radius:8px;padding:8px 4px;
+    background:#fff;font-size:.74rem}
+  .hud-play b{flex:0 0 66px;text-align:right;font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+  /* 진행 막대 — 오디오 플레이어처럼. 위 띠 바로 아래, 좌우 꽉 차게 */
+  .hud-prog{position:absolute;left:10px;right:10px;top:calc(max(2px,env(safe-area-inset-top)) + 46px);
+    background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);border-radius:10px;padding:5px 12px 2px;
+    box-shadow:0 2px 10px rgba(21,42,85,.18)}
+  .hp-track{position:relative;height:8px;border-radius:4px;background:#E4DFD0;overflow:visible}
+  .hp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#1E5FB4,#3B82F6);width:0%}
+  .hp-knob{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #1E5FB4;
+    transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.3);left:0%}
+  .hp-ticks{position:absolute;inset:0}
+  .hp-ticks i{position:absolute;top:-3px;width:2px;height:14px;background:#7A5EA8;opacity:.7;transform:translateX(-50%)}
+  .hp-ticks i.pass{background:#8E2C3A}
+  .hp-lbl{display:flex;justify-content:space-between;font-size:.62rem;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
+  .hp-lbl #hpc{color:var(--blue);font-weight:700}
+  .hud-turn{position:absolute;right:10px;top:calc(max(2px,env(safe-area-inset-top)) + 46px + 34px);z-index:3;
+    display:flex;align-items:center;gap:10px;background:rgba(20,24,36,.62);backdrop-filter:blur(6px);
+    color:#fff;border-radius:14px;padding:8px 14px 8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+  .hud-turn.hide{display:none}
+  /* 명소 띠가 떠 있으면 회전 카드는 띠 아래로 (아래 10/5 규칙) */
+  .wpx-banner.compact{padding:7px 10px}
+  .wb-row{display:flex;align-items:center;gap:7px;white-space:nowrap;min-width:0}
+  .wb-row .k{color:#F5B917;font-size:1.02rem;flex:0 0 auto}
+  .wb-row .nm{font-weight:700;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+  .wb-row .sd{font-size:.72rem;opacity:.75;flex:0 0 auto}
+  .wb-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.14);border-radius:14px;
+    padding:1px 8px 1px 2px;font-weight:700;font-size:.82rem;color:#fff}
+  .wb-chip svg{width:26px;height:26px}
+  .wb-c1{font-size:.76rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .wb-turn{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.18)}
+  .wb-turn svg{width:40px;height:40px;flex:0 0 40px}
+  .wb-turn b{font-size:1.05rem;color:#fff;font-variant-numeric:tabular-nums} .wb-turn small{font-size:.78rem;opacity:.85}
+  .wb-here{margin-left:auto;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#FFF3C4;
+    border-radius:18px;padding:4px 10px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .wb-here:active{background:var(--flecha);color:#3B2E00}
+  .wb-mark{font-size:.74rem;margin-top:4px;color:#CDEBD9}
+  /* 휴식 */
+  .hud-rest{display:flex;gap:6px;margin-bottom:4px}
+  .hud-rest button{flex:1;border:1px solid #D4B35A;background:#FFF8E1;color:#6B4E00;border-radius:8px;padding:7px 4px;
+    font-size:.78rem;font-weight:700;cursor:pointer}
+  .hud-rest button.on{background:#1E7A46;border-color:#1E7A46;color:#fff}
+  .hud-restchip{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(2px,env(safe-area-inset-top)) + 46px + 40px);
+    background:rgba(107,78,0,.92);color:#FFF3C4;border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:700;z-index:4;
+    box-shadow:0 2px 10px rgba(0,0,0,.3);white-space:nowrap}
+  .hud-restchip.hide{display:none}
+  #hud.resting .hud-turn,#hud.resting .wpx-banner{display:none}
+  .hud-turn b{display:block;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .hud-turn small{display:block;font-size:.78rem;opacity:.85;margin-top:2px}
+  .hud-turn svg{width:72px;height:72px}
+  /* 노선 이탈 · 역주행 경고 */
+  .hud-off{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-140%);z-index:5;
+    background:rgba(185,28,28,.9);color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;
+    box-shadow:0 4px 16px rgba(0,0,0,.35)}
+  .hud-off.hide{display:none}
+  .hud-off b{display:block;font-size:1.1rem} .hud-off small{display:block;font-size:.78rem;opacity:.9}
+  .hud-off .arr{font-size:2rem;line-height:1;display:inline-block}
+  .hud-wp{position:absolute;left:10px;top:calc(max(2px,env(safe-area-inset-top)) + 46px + 34px);max-width:min(58vw,380px);z-index:2}
+  #hud.banner-on .hud-wp{top:calc(max(2px,env(safe-area-inset-top)) + 46px + 34px + var(--bh,104px) + 8px)}
+  .hud-wp > button.mini-arrow{padding:6px 9px;font-size:.9rem}
+  .hud-wp > button{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.94);color:var(--ink);
+    border-radius:10px;padding:8px 12px;font-size:.78rem;font-weight:700;cursor:pointer;
+    box-shadow:0 2px 10px rgba(21,42,85,.18);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud-wp > button.on{background:var(--flecha);color:#3B2E00;border-color:var(--flecha)}
+  .wpx-panel{margin-top:6px;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.7);
+    border-radius:12px;padding:6px 8px;box-shadow:0 2px 12px rgba(21,42,85,.18);backdrop-filter:blur(6px)}
+  .wpx-panel.hide{display:none}
+  .wpx{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line)}
+  .wpx:last-of-type{border-bottom:none}
+  .wpx.near{background:#FFF3C4;border-radius:8px;padding-left:6px;padding-right:6px}
+  .wpx-ico{flex:0 0 22px;text-align:center;font-size:1rem}
+  .wpx-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+  .wpx-txt b{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wpx-txt i{font-style:normal;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wpx-d{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;line-height:1.3}
+  .wpx-d b{font-size:.8rem;color:var(--blue);font-variant-numeric:tabular-nums}
+  .wpx-d i{font-style:normal;font-size:.66rem;color:var(--soft)}
+  .wpx-none{font-size:.72rem;color:var(--soft);padding:6px 2px}
+  .wpx-voice{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--soft);padding:6px 2px 2px;cursor:pointer}
+  .wpx-voice input{accent-color:var(--flecha)}
+  .wpx-banner{position:absolute;left:10px;right:10px;max-height:168px;overflow:hidden;
+    top:calc(max(2px,env(safe-area-inset-top)) + 46px + 34px);
+    background:#3B2E00;color:#FFF3C4;border-radius:14px;padding:10px 14px 11px;
+    box-shadow:0 4px 18px rgba(0,0,0,.4);line-height:1.35}
+  #hud.has-bot .wpx-banner{}
+  .wpx-banner.hide{display:none}
+  .wpx-banner.passed{background:#4A4A4A;color:#EEE}
+  .wb-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .wb-head b{font-size:1.3rem;color:var(--flecha);font-variant-numeric:tabular-nums}
+  .wpx-banner.passed .wb-head b{color:#FFD166;font-size:1.05rem}
+  .wb-head span{font-size:.92rem;font-weight:700}
+  .wb-name{font-size:1rem;font-weight:700;margin-top:2px}
+  .wb-cmt{font-size:.82rem;opacity:.9;margin-top:1px}
+  .wb-next{font-size:.74rem;opacity:.75;margin-top:5px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud-north{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:42px;height:42px;
+    border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 2px 8px rgba(21,42,85,.18);display:flex;align-items:center;justify-content:center;
+    font-size:.72rem;font-weight:700;color:var(--rioja);pointer-events:none}
+  .hud-north i{display:block;font-style:normal;transform-origin:50% 50%}
+  /* 10/5: 나침반 — 원 고리 + 빨간 북쪽 표시만 (시계 바늘처럼 돌아감) */
+  .hud-north{background:rgba(255,255,255,.55);width:46px;height:46px}
+  .hud-north svg{width:44px;height:44px;display:block;transform-origin:50% 50%;transition:transform .4s linear}
+  /* 확대 · 축소 — 평소 숨김, 오른쪽 ‹ 단추로 펼침 */
+  .hud-zoom.hide{display:none}
+  .hud-ztog{position:absolute;right:0;top:50%;transform:translateY(-50%);width:26px;height:58px;border:none;
+    border-radius:12px 0 0 12px;background:rgba(255,255,255,.85);color:var(--blue);font-size:1.3rem;font-weight:700;
+    box-shadow:0 2px 8px rgba(21,42,85,.2);cursor:pointer;padding:0}
+  .hud-ztog.open{right:76px}
+  /* 🌙 화면 끄기 — 아이폰 OLED 는 검은 점이 거의 전기를 안 씀. 지도 그리기도 멈추고 GPS · 음성만 계속 */
+  #hblack{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:14px;color:#5a1a14;-webkit-tap-highlight-color:transparent}
+  #hblack.hide{display:none}
+  /* 10/6: 검은 화면 — 회전은 위에서 25 % 높이, 주행 거리(%)는 75 % 높이에 파란 글씨 */
+  #hblack .bk-turn{position:absolute;left:0;right:0;top:10%;transform:translateY(-50%);display:flex;align-items:center;
+    justify-content:center;gap:10px;font-size:1.8rem;font-weight:700;color:#8a3226;white-space:nowrap}
+  #hblack .bk-turn svg{width:2.43em;height:2.43em;opacity:.6;flex:0 0 auto}
+  #hblack .bk-turn .lr{font-size:2em;line-height:1}
+  #hblack .bk-km{position:absolute;left:0;right:0;top:75%;transform:translateY(-50%);text-align:center;
+    font-size:3.2rem;font-weight:800;color:#2F7FE0;font-variant-numeric:tabular-nums;line-height:1.1}
+  #hblack .bk-km small{display:block;font-size:1em}
+  #hblack .u{font-size:.5em;margin-left:.12em}                       /* 단위(m · km · % · °C)는 반 크기 */
+  #hblack .bk-turn .num{font-size:2em;line-height:1}                 /* 남은 거리 숫자 — "우 · 좌" 와 같은 크기 */
+  #hblack .bk-turn .u{font-size:1em}                                 /* 회전 거리의 m 은 그대로 */
+  #hblack .bk-temp{position:absolute;left:0;right:0;top:91%;transform:translateY(-50%);text-align:center;
+    font-size:3.2rem;font-weight:800;color:#2FA35A;font-variant-numeric:tabular-nums;line-height:1}
+  #hblack .bk-temp small{display:block;font-size:.22em;font-weight:600;color:#1f6b3b;margin-top:2px}
+  /* 10/10: 다음 명소 — 항상 다음 명소까지 남은 거리(위에서 30 %)에 남은 거리, 다음 줄에 한글 이름과 방향 화살표. 어두운 노랑 */
+  #hblack .bk-poi{position:absolute;left:0;right:0;top:30%;transform:translateY(-50%);text-align:center;padding:0 16px;
+    color:#B8901A;font-weight:800;line-height:1.15;font-size:1rem}
+  #hblack .bk-poi .pd{font-size:3.2em;font-variant-numeric:tabular-nums;display:block}
+  #hblack .bk-poi .pn{font-size:1.7em;font-weight:700;display:block;margin-top:4px;word-break:keep-all}
+  #hblack .bk-poi .pn{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:nowrap}
+  #hblack .bk-poi .ar{width:1.3em;height:1.3em;flex:0 0 auto}
+  /* 10/17: 검은 화면을 5칸으로 나눔 — 회전 · 명소 · 바람 · 주행 거리 · 기온. 칸 높이가 정해져 있어 화면이 짧아도 안 겹치고,
+     안내가 없는 칸은 비어 있어도 다른 줄이 움직이지 않음 */
+  #hblack{display:grid;grid-template-rows:12fr 24fr 26fr 26fr 12fr;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-items:center;gap:0}
+  #hblack.hide{display:none}
+  #hblack > div{position:static !important;transform:none !important;top:auto !important;min-height:0}
+  /* 바람 — 원 안에서 화살표가 바람이 불어오는 쪽(내 진행 방향 기준, 위 = 앞)에서 가운데로. 숫자는 바람 속도만 */
+  #hblack .bk-wind{display:flex;justify-content:center;align-items:center;color:#F25FE6;position:relative}
+  /* 습도 (10/17) — 바람 원 오른쪽. 하늘색 물방울 아이콘 위, 숫자 아래 (단위 % 는 작게) */
+  #hblack .bk-hum{position:absolute;left:calc(50% + min(70px,11vh) + 14px);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:2px;color:#4FC3F7;font-weight:800;
+    font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
+  #hblack .bk-wind .bk-hum svg{width:1.4em;height:1.4em}
+  /* 속도 (11/29) — 바람 원 왼쪽. 숫자는 바람 숫자와 같은 크기, 단위 km/h 는 작게. 파스텔 라벤더 */
+  #hblack .bk-spd{position:absolute;right:calc(50% + min(70px,11vh) + 14px);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:0;color:#C9B6F2;font:800 46px system-ui,-apple-system,sans-serif;
+    line-height:1;font-variant-numeric:tabular-nums}
+  #hblack .bk-spd .u{font-size:20px;font-weight:500;margin-top:2px}
+  #hblack .bk-wind svg{width:min(140px,22vh);height:min(140px,22vh);overflow:visible}
+  #hblack .bk-wind .ws{font:800 46px system-ui,-apple-system,sans-serif;fill:currentColor}
+  #hblack .bk-wind .wu{font:500 20px system-ui,-apple-system,sans-serif;fill:currentColor}
+  .hud-src #hblk{background:#111;color:#ddd;border-color:#111}
+  /* 위쪽 BIN · JIN — 고른 사람만 보임. 누르면 다른 사람으로 */
+  .hud-who button:not(.on){display:none}
+  /* 회전 안내 — 예전처럼 크게, 조금 아래로 · 명소 띠가 있으면 그 아래 */
+  /* 10/5: 회전 카드 — 화면 위에서 25 % 높이에 가운데. 명소 띠가 있으면 그 아래로 */
+  .hud-turn{top:max(25%, calc(max(2px,env(safe-area-inset-top)) + 46px + 34px + 70px)) !important;transform:translateY(-50%)}
+  #hud.banner-on .hud-turn{display:flex !important;top:max(25%, calc(max(2px,env(safe-area-inset-top)) + 46px + 34px + var(--bh,60px) + 70px)) !important}
+  .hud-turn em{display:block;font-style:normal;font-size:1.56rem;font-weight:800;color:#F5B917;line-height:1.15;margin-top:2px}
+  .hud-turn em .lr{font-size:2em;line-height:1}            /* "우" · "좌" 만 2배 */
+  /* 화면 아래 75 % 에 주행 거리 (%) — 검은 바탕 · 파란 글씨 · 가운데 */
+  .hud-km2{position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);background:rgba(0,0,0,.82);color:#4FA3FF;
+    font-size:1.35rem;font-weight:800;padding:6px 16px;border-radius:12px;font-variant-numeric:tabular-nums;white-space:nowrap;
+    pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .hud-km2:empty{display:none}
+  #hud.banner-on .hud-turn.hide{display:none !important}
+  @media(prefers-reduced-motion:reduce){ .wtip{transition:none} }
+
+  @media(max-width:900px){
+    .panel{width:284px} .panel.right{width:266px}
+    .toggle.l{left:294px} .toggle.r{right:276px}
+  }
+  @media(max-width:680px){
+    .panel{width:100%;height:52%;top:auto;bottom:0;border-right:none;border-top:1px solid var(--line)}
+    .panel.right{height:48%;top:0;bottom:auto;border-left:none;border-bottom:1px solid var(--line)}
+    .toggle.l{left:10px;top:auto;bottom:10px} .toggle.r{right:10px}
+  }
+</style>
+</head>
+<body>
+
+<div id="cesium"></div>
+
+<div id="gate">
+  <div class="gcard">
+    <h1>도보 vs 자전거 <em>경로 비교</em></h1>
+    <p>Cesium Ion 토큰이 필요합니다. 지형(3D)과 위성 영상을 불러오는 데 씁니다.</p>
+    <input id="tok" type="text" placeholder="eyJhbGciOi… 로 시작하는 Ion access token" autocomplete="off" spellcheck="false">
+    <div class="grow">
+      <button class="gbtn" id="go">시작하기</button>
+      <button class="gbtn sub" id="clr">지우기</button>
+    </div>
+    <div class="gerr" id="gerr"></div>
+    <div class="gnote"><b>토큰을 찾는 순서</b><br>
+      ① 같은 폴더의 <code>camino-token.js</code> &nbsp;②&nbsp;주소의 <code>?token=…</code><br>
+      ③ 공유 드라이브의 <code>cesium-token.txt</code> &nbsp;④&nbsp;이 브라우저에 저장된 값<br>
+      드라이브에는 <code>cesium-token.txt</code> 라는 이름으로 토큰만 한 줄 적어 올리면 됩니다.
+      토큰은 <a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">ion.cesium.com</a>
+      의 Access Tokens 에서 만듭니다.</div>
+  </div>
+</div>
+
+<div id="load" class="hide">
+  <b id="lmsg">경로를 불러오는 중…</b>
+  <small id="lsub">GPX 24개</small>
+  <div class="pbar"><i id="lbar"></i></div>
+</div>
+
+<button class="toggle l" id="tl">◀ 통계</button>
+<button class="toggle r" id="tr">설정 ▶</button>
+
+<aside class="panel" id="pl">
+  <div class="ph">
+    <h2>두 길은 얼마나 다른가</h2>
+    <small>도보 노선과 자전거 노선이 갈라지는 구간을 재서 보여 줍니다</small>
+  </div>
+  <div class="pb" id="stats"></div>
+</aside>
+
+<aside class="panel right" id="pr">
+  <div class="ph">
+    <h2>보기 설정</h2>
+    <small>표시할 것과 카메라를 조절합니다</small>
+  </div>
+  <div class="pb" id="ctrl"></div>
+</aside>
+
+<!-- 네비게이션 주행 모드 — 지도 위에만 뜨는 조작부 -->
+<div id="hud">
+  <div class="hud-top">
+    <div class="hud-who">
+      <button class="bin" data-who="bin">BIN</button>
+      <button class="jin" data-who="jin">JIN</button>
+    </div>
+    <div class="hud-info"><b id="hkm">—</b><small id="hsub">위치를 기다리는 중</small></div>
+    <button class="hud-exit" id="hexit">주행 끝</button>
+  </div>
+  <div class="hud-prog" id="hprog">
+    <div class="hp-track"><div class="hp-ticks" id="hpticks"></div><div class="hp-fill" id="hpfill"></div><div class="hp-knob" id="hpknob"></div></div>
+    <div class="hp-lbl"><span id="hp0">0</span><span id="hpc">—</span><span id="hp1">—</span></div>
+  </div>
+  <div class="hud-turn hide" id="hturn"></div>
+  <div class="hud-off hide" id="hoff"></div>
+  <div class="hud-wp">
+    <button id="hwp">📍 명소</button>
+    <div id="hwpp" class="wpx-panel hide">
+      <div id="hwpl"></div>
+      <label class="wpx-voice"><input type="checkbox" id="hwpv"> 음성 안내 (300 m · 도착)</label>
+      <label class="wpx-voice"><input type="checkbox" id="hpush" checked> 📡 내 위치를 사이트로 보내기 (15초마다 · 가족이 보는 지도) <small id="hpushSt" style="color:var(--soft)"></small></label>
+    </div>
+  </div>
+  <div id="hwpb" class="wpx-banner hide"></div>
+  <div class="hud-north" id="hnorthw"><svg viewBox="0 0 44 44" id="hnorth" aria-label="북쪽">
+    <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(21,42,85,.55)" stroke-width="3"/>
+    <path d="M22 1 L27 11 L17 11 Z" fill="#D7261E"/><circle cx="22" cy="22" r="2.2" fill="rgba(21,42,85,.6)"/></svg></div>
+  <button class="hud-ztog" id="hztog" type="button" aria-label="확대 축소 단추 보이기">‹</button>
+  <div class="hud-zoom hide" id="hzoomw">
+    <button id="hzin" aria-label="확대">＋</button>
+    <small id="hzlv">600 m</small>
+    <button id="hzout" aria-label="축소">－</button>
+  </div>
+  <div class="hud-restchip hide" id="hrchip"></div>
+  <div id="hblack" class="hide" role="button" aria-label="화면 켜기">
+    <div class="bk-turn" id="bkTurn"></div>
+    <div class="bk-poi" id="bkPoi"></div>
+    <div class="bk-wind" id="bkWind"></div>
+    <div class="bk-km" id="bkKm"></div>
+    <div class="bk-temp" id="bkTemp"></div>
+  </div>
+  <div class="hud-bot hide" id="hbot">
+    <div class="hud-rest" id="hrestrow"><button id="hrest" type="button">☕ 휴식 — 예측 멈춤</button></div>
+    <div class="hud-src">
+      <button data-src="day0" id="hsrc0">DAY 0 시험</button>
+      <button data-src="live" id="hsrcL">실시간 위치</button>
+      <button data-src="gps" id="hsrcG">📍 폰 GPS</button>
+      <button id="hblk" type="button">🌙 화면 끄기</button>
+    </div>
+    <div class="hud-stat" id="hstat"></div>
+    <div class="hud-play" id="hplay">
+      <button id="hpp">▶</button>
+      <input type="range" id="hsl" min="0" max="1000" value="0">
+      <b id="hpos">0.0 km</b>
+      <select id="hspd"><option value="1">1×</option><option value="5" selected>5×</option>
+        <option value="20">20×</option><option value="60">60×</option></select>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/cesium@1.119/Build/Cesium/Cesium.js"></script>
+<script>window.CESIUM_BASE_URL = "https://unpkg.com/cesium@1.119/Build/Cesium/";</script>
+<script src="camino-token.js" onerror="window.__noTokenFile=1"></script>
+<!-- 보기 페이지와 함께 쓰는 부분 (DAY 0 저장 형식 · GPX 읽기 · 오차 로그 계산 · 7일 그래프) -->
+<script src="js/camino-shared.js"></script>
+<!-- 좌표로 가서 위성 사진 보기 — 여기서는 지도가 뜬 뒤 boot() 에서 붙입니다 -->
+<script>window.CAMINO_GOTO_MANUAL=1;</script>
+<script src="js/camino-goto.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   도보 vs 자전거 경로 비교 · Camino Francés 2027
+   · 자전거  route/camino-2027-dayNN.gpx        (12일 · DAY 8 휴식)
+   · 도보    route/walking/camino-dayNN.gpx     (11일 · DAY 8·13 없음)
+   두 트랙의 갈라지는 구간을 재고 3D 지형 위에 그립니다.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+var BIKE_DAYS = [1,2,3,4,5,6,7,9,10,11,12,13];
+var WALK_DAYS = [1,2,3,4,5,6,7,9,10,11,12,13];
+var DIFF_DAYS = [2,10,11,12];               /* 우회로를 넣은 날 */
+var START = new Date(2027,4,9);
+
+var C_WALK = "#1F6FD0", C_BIKE = "#E0670F", C_OFF = "#C92A2A", C_OFFW = "#0B4C9E", C_WALK2 = "#7A5EA8";
+var DAY_HUE = [null,8,32,52,72,100,128,152,null,176,200,224,268,300];
+
+var $ = function(id){ return document.getElementById(id); };
+var viewer=null, DATA={}, ENT={walk:[],walk2:[],off2:[],bike:[],offW:[],offB:[],wpt:[],day:[],live:[],day0:[],nav:[]};
+var LIVE={}, IDX=null, liveTimer=null;
+/* 네비게이션 주행 모드 상태 */
+var ZOOM_M=[60,120,250,500,1000,2000,4000,8000,16000,32000,64000];   /* 카메라 거리 단계 (m) */
+/* 폰 GPS (브라우저 geolocation) — 5초에 한 번 받아들입니다 */
+var GPS_ENABLED=true;      /* 폰 GPS 출처 (10/3 JIN 주행 뒤 다시 켬)
+   서버(OwnTracks) 위치는 35초~3분 간격 + 15초 늦게 와서, 신호 대기 · 끌바 · 육교처럼 속도가 바뀌면
+   화면이 80~180 m 앞서거나 뒤처졌습니다. 내 자리는 이 폰 GPS 로 2초마다 직접 읽습니다. */
+var GPS={watch:null, fix:null, last:null, err:"", acceptEvery:2000};
+var NAV={on:false, who:"bin", src:"live", zi:3, timer:null, posMode:"gps",
+         hdg:null, last:null, pos:null, ents:null};
+/* DAY 0 · 가져온 GPX 로 하는 시험 주행 */
+var D0_VER="v20261129-65";
+/* 10/5 JIN 과 정리: 폰 GPS 로 위치가 거의 실시간이라
+   · 휴식 단추 — 서버 위치 예측을 멈추려던 것이라 이제 쓸모 없음
+   · "여기예요" — 화면 오차는 GPS 자취 + 오늘 주행 GPX 로 저절로 채점되므로 뺌
+   다시 쓰려면 아래를 true 로 */
+var REST_BTN=false, HERE_BTN=false;
+/* OwnTracks(서버 위치) 를 쓰지 않습니다 (10/4). 내 위치는 폰 GPS, 나머지 점검은 "오늘 주행 GPX" 로.
+   true 로 바꾸면 서버 위치 단추 · BIN·JIN 보기가 다시 나타납니다 */
+var LIVE_ENABLED=false;
+var CS=window.CaminoShared||null;   /* js/camino-shared.js — 없으면 예전 방식대로 */
+try{ var _pm=localStorage.getItem("caminoPosMode"); if(_pm==="server") NAV.posMode="server"; if(!GPS_ENABLED) NAV.posMode="server"; }catch(e){}
+try{ var _m2=localStorage.getItem("caminoMap2d"); if(_m2==="0") OPT_MAP2D_INIT=false; }catch(e){}
+var OPT_BASE_INIT="map";
+var OPT_ECO_INIT=true;
+try{ if(localStorage.getItem("caminoEco")==="0") OPT_ECO_INIT=false; }catch(e){}
+try{ var _bs=localStorage.getItem("caminoBase"); if(_bs==="sat") OPT_BASE_INIT="sat"; }catch(e){}     /* DAY 0 카드에 표시 — 옛 판이 캐시돼 있는지 확인용 */
+var D0={pts:[], cum:[], hasTime:false, name:"", total:0,
+        playing:false, speed:5, km:0, raf:null, tPrev:0, fixedKmh:15};
+var WHO={bin:{n:"BIN", c:"#1E5FB4"}, jin:{n:"JIN", c:"#C92A2A"}};
+/* 기존 DRIVE(토큰 읽기용)와 이름이 겹치지 않도록 따로 둡니다 */
+var LIVEDRV={apiKey:"AIzaSyDzahk0Yhz3faRfMhDS2vQzQ2oADYXhPRg",
+             folder:"1z6EJEVanJ_Hal3gIzqeAc0eOUfr1EOAK",
+  /* 앱스 스크립트에서 바로 읽으면 Drive·프록시 캐시를 거치지 않아 늘 최신입니다.
+     비우면("") 예전처럼 Drive 의 live.json 만 읽습니다. */
+  exec:"https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec",
+  key:"camino2027-bin-jin-x7k2m9"};
+var OPT_MAP2D_INIT=true;
+var OPT={map2d:true, base:"map", eco:true, walk:true, walk2:true,bike:true,off:true,wpt:true,live:false,dayColor:false,
+         thresh:100, exag:1.0, lift:80, xray:true};
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   BIN · JIN 주행 위치 — 지면까지 내려오는 선과 이름표
+   좌표는 저장하지 않으므로 누적 km 를 노선 색인으로 되돌려 찍습니다.
+   시험 중(노선 밖)이면 남겨 둔 좌표를 그대로 씁니다.
+   ══════════════════════════════════════════════════════════════════════ */
+function loadIndex(){
+  if(IDX) return Promise.resolve(IDX);
+  return fetch("tool/camino-route-index.json",{cache:"force-cache"})
+    .then(function(r){ if(!r.ok) throw new Error("색인 없음"); return r.json(); })
+    .then(function(j){ IDX=j.points; return IDX; });
+}
+function kmToPos(km){
+  if(!IDX||!IDX.length) return null;
+  var lo=0, hi=IDX.length-1;
+  if(km<=IDX[0][2]) return [IDX[0][0],IDX[0][1]];
+  if(km>=IDX[hi][2]) return [IDX[hi][0],IDX[hi][1]];
+  while(hi-lo>1){ var m=(lo+hi)>>1; if(IDX[m][2]<=km) lo=m; else hi=m; }
+  var a=IDX[lo], b=IDX[hi], t=(km-a[2])/((b[2]-a[2])||1);
+  return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+}
+function nearestEleAt(lat,lon){
+  var best=null, bd=1e18;
+  Object.keys(DATA).forEach(function(d){
+    var arr=(DATA[d]&&DATA[d].bike)||[];
+    for(var i=0;i<arr.length;i+=6){
+      var dd=(arr[i].lat-lat)*(arr[i].lat-lat)+(arr[i].lon-lon)*(arr[i].lon-lon);
+      if(dd<bd){ bd=dd; best=arr[i]; }
+    }
+  });
+  return best ? best.ele : 0;
+}
+/* 사이트와 같은 방식으로 부릅니다 — fields 값도 인코딩해야 400 이 안 납니다. */
+function driveList(q){
+  return fetch("https://www.googleapis.com/drive/v3/files?q="+encodeURIComponent(q)
+      +"&fields="+encodeURIComponent("files(id,name,mimeType,modifiedTime)")
+      +"&pageSize=1000&key="+LIVEDRV.apiKey+"&_="+Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("드라이브 "+r.status); return r.json(); })
+    .then(function(d){ return d.files||[]; });
+}
+/* 본문은 여러 경로로 시도합니다 — 프록시가 막히는 곳이 있어서요. */
+function driveText(id){
+  /* 매번 다른 꼬리표를 붙여 브라우저·프록시 캐시를 피합니다 — 안 붙이면 집 위치가 계속 남습니다 */
+  var bust="&_="+Date.now();
+  var uc="https://drive.google.com/uc?export=download&id="+id+bust;
+  var c=["https://www.googleapis.com/drive/v3/files/"+id+"?alt=media&key="+LIVEDRV.apiKey+bust,
+         "https://api.allorigins.win/raw?url="+encodeURIComponent(uc),
+         "https://corsproxy.io/?url="+encodeURIComponent(uc)];
+  function tryK(k){
+    if(k>=c.length) return Promise.reject(new Error("위치 파일을 받을 수 없습니다"));
+    var ac=("AbortController" in window)?new AbortController():null;
+    var to=ac?setTimeout(function(){ac.abort();},8000):null;
+    var fo={cache:"no-store"}; if(ac) fo.signal=ac.signal;
+    return fetch(c[k], fo).then(function(r){
+      if(to) clearTimeout(to);
+      if(!r.ok) throw 0;
+      return r.text();
+    }).catch(function(){ if(to) clearTimeout(to); return tryK(k+1); });
+  }
+  return tryK(0);
+}
+var LIVEDIAG={src:"", err:"", read:null};
+function fetchLive(){
+  LIVEDIAG.err="";
+  if(LIVEDRV.exec) return fetchLiveExec()
+    .catch(function(e){ LIVEDIAG.err="스크립트 직독 실패: "+(e.message||e)+" → Drive"; return fetchLiveDrive(); })
+    .then(function(r){ LIVEDIAG.read=Date.now(); return r; });
+  return fetchLiveDrive().then(function(r){ LIVEDIAG.read=Date.now(); return r; });
+}
+/* 앱스 스크립트 ?k=암호 → 현재 위치. 응답 모양이 live.json 과 같지 않아도 riders / bin / jin 을 찾아 씁니다. */
+function fetchLiveExec(){
+  var ac=("AbortController" in window)?new AbortController():null;
+  var to=ac?setTimeout(function(){ac.abort();},9000):null;
+  var fo={cache:"no-store", redirect:"follow"}; if(ac) fo.signal=ac.signal;
+  return fetch(LIVEDRV.exec+"?k="+encodeURIComponent(LIVEDRV.key)+"&_="+Date.now(), fo)
+    .then(function(r){ if(to) clearTimeout(to); if(!r.ok) throw new Error("exec "+r.status); return r.text(); })
+    .then(function(t){
+      var j=JSON.parse(t);
+      var riders = j.riders || ((j.bin||j.jin) ? j : null);
+      if(!riders) throw new Error("모양 다름");
+      LIVE=riders; LIVE._src="exec"; return LIVE;
+    });
+}
+function fetchLiveDrive(){
+  return driveList("'"+LIVEDRV.folder+"' in parents and trashed=false")
+    .then(function(items){
+      var db=items.filter(function(f){
+        return f.mimeType==="application/vnd.google-apps.folder"
+            && f.name.toLowerCase()==="db"; })[0];
+      if(!db) throw new Error("db 폴더가 없습니다");
+      return driveList("'"+db.id+"' in parents and trashed=false");
+    })
+    .then(function(files){
+      /* live.json 이 여러 개면(스크립트가 덮어쓰지 않고 새로 만들면 생김) 가장 최근 것 */
+      var fs=files.filter(function(x){ return x.name==="live.json"; })
+                  .sort(function(a,b){ return (b.modifiedTime||"")<(a.modifiedTime||"")?-1:1; });
+      var f=fs[0]; LIVEDIAG.dup=fs.length;
+      if(!f){ LIVE={}; return LIVE; }
+      return driveText(f.id).then(function(t){
+        var j=null; try{ j=JSON.parse(t); }catch(e){}
+        LIVE=(j&&j.riders)||{}; LIVE._src="drive";
+        return LIVE;
+      });
+    });
+}
+/* 마지막으로 받은 위치(DAY 0 궤적과 상관없이)로 카메라를 보냅니다 */
+function liveLatLon(w){
+  var v=LIVE[w]; if(!v) return null;
+  if(typeof v.lat==="number" && typeof v.lon==="number") return [v.lat,v.lon];
+  if(typeof v.km==="number"){ var p=kmToPos(v.km); if(p) return p; }
+  return null;
+}
+function flyToLive(w){
+  var p=liveLatLon(w||NAV.who);
+  if(!p){ alert(WHO[w||NAV.who].n+" 위치가 아직 없습니다."); return; }
+  if(NAV.on){ NAV.src="live"; NAV.hdg=null; NAV.dispKm=null; syncHud(); return; }
+  viewer.camera.flyTo({ destination:Cesium.Cartesian3.fromDegrees(p[1],p[0],2500),
+    orientation:{ heading:0, pitch:Cesium.Math.toRadians(-55), roll:0 }, duration:1.6 });
+}
+function agoText(at){
+  var t=new Date(at).getTime();
+  if(isNaN(t)) return "";
+  var sec=Math.round((Date.now()-t)/1000), m=Math.round(sec/60), r;
+  if(sec<10) r="방금";
+  else if(sec<120) r=sec+"초 전";
+  else if(m<60) r=m+"분 전";
+  else { var h=Math.round(m/60); r = h<24 ? h+"시간 전" : Math.round(h/24)+"일 전"; }
+  return r+" ("+fmt12(t)+")";
+}
+function fmt12(ms){ var d=new Date(ms), h=d.getHours(), mm=String(d.getMinutes()).padStart(2,"0"), ss=String(d.getSeconds()).padStart(2,"0");
+  return ((h%12)||12)+":"+mm+(h<12?" am":" pm")+" "+ss+"s"; }
+function drawLive(){
+  liveHistPush();
+  var ds=viewer.entities;
+  ENT.live.forEach(function(e){ ds.remove(e); });
+  ENT.live=[];
+  if(!OPT.live) return;
+  var msg=[];
+  ["bin","jin"].forEach(function(w,i){
+    var v=LIVE[w]; if(!v) return;
+    if(NAV.on && NAV.src==="live" && w===NAV.who) return;   /* 따라가는 사람은 주행 표지가 맡습니다 */
+    var m=WHO[w], col=Cesium.Color.fromCssColorString(m.c);
+    var lat, lon, sub;
+    if(v.test && typeof v.lat==="number" && typeof v.lon==="number"){
+      lat=v.lat; lon=v.lon;
+      sub="시험 중 · "+(v.zone==="am"?"아메리카":v.zone==="as"?"아시아":"유럽");
+    }else if(v.test && IDX){
+      var p0=kmToPos(0); if(!p0) return;
+      lat=p0[0]; lon=p0[1];
+      sub="시험 중 · 생장";
+    }else if(typeof v.km==="number" && !v.test){
+      var p=kmToPos(v.km); if(!p) return;
+      lat=p[0]; lon=p[1]; sub=v.km.toFixed(1)+" km";
+    }else return;
+    var base=v.test ? 0 : nearestEleAt(lat,lon)*OPT.exag;
+    var top=base+(NAV.on ? Math.max(40, navRange()*0.25) : 3400+i*900);
+    ENT.live.push(ds.add({
+      name:m.n+" 주행 위치",
+      position:Cesium.Cartesian3.fromDegrees(lon,lat,top),
+      polyline:{ positions:Cesium.Cartesian3.fromDegreesArrayHeights(
+          [lon,lat,0, lon,lat,top]),
+        width:4, material:col.withAlpha(.95) },
+      label:{ text:m.n+"  "+sub,
+        font:"700 15px 'IBM Plex Sans KR', sans-serif",
+        fillColor:Cesium.Color.WHITE, showBackground:true,
+        backgroundColor:col.withAlpha(.95),
+        backgroundPadding:new Cesium.Cartesian2(11,7),
+        verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset:new Cesium.Cartesian2(0,-6),
+        disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
+    ENT.live.push(ds.add({
+      position:Cesium.Cartesian3.fromDegrees(lon,lat,base+60),
+      point:{ pixelSize:15, color:col, outlineColor:Cesium.Color.WHITE,
+        outlineWidth:3, disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
+    msg.push(m.n+" "+sub+" · "+agoText(v.at)+(v.at?" ("+fmtClock(new Date(v.at).getTime())+")":""));
+  });
+  var el=document.getElementById("livemsg");
+  var diag=(LIVE._src==="exec"?"스크립트 직독":"Drive"+(LIVEDIAG.dup>1?" (live.json "+LIVEDIAG.dup+"개!)":""))
+          +(LIVEDIAG.read?" · 읽음 "+fmtClock(LIVEDIAG.read):"")
+          +(LIVEDIAG.err?" · "+LIVEDIAG.err:"");
+  var raw=["bin","jin"].map(function(w){ var v=LIVE[w]; return v&&v.at ? w+" at="+String(v.at).replace(/^\d{4}-\d{2}-\d{2}T?/,"").slice(0,8) : ""; })
+             .filter(Boolean).join(" · ");
+  if(el) el.innerHTML = (msg.length ? esc(msg.join("   ·   ")) : "아직 들어온 위치가 없습니다.")
+    +'<br><span style="color:#8A7A4A">'+esc(diag)+(raw?"<br>"+esc(raw):"")+'</span>'
+    +' <button class="mini" id="liveNow" style="padding:3px 8px;font-size:.68rem;margin-left:4px">지금 읽기</button>'
+    +' <button class="mini" id="liveGo" style="padding:3px 8px;font-size:.68rem">수신 위치로</button>';
+  on("liveNow","click",function(){ refreshLive(); });
+  on("liveGo","click",function(){ flyToLive(NAV.who); });
+}
+/* 읽는 간격 — 주행 모드에서 실시간을 따라갈 때는 15초, 평소엔 60초.
+   OwnTracks 를 30초로 보내도 페이지가 60초에 한 번만 읽으면 중간 수신을 버리게 됩니다 (9/21 발견). */
+var LIVE_POLL_NAV=15000, LIVE_POLL_IDLE=60000, liveTimerMs=0;
+function liveTimerStart(){
+  var ms = (NAV.on && NAV.src==="live") ? LIVE_POLL_NAV : LIVE_POLL_IDLE;
+  if(liveTimer && liveTimerMs===ms) return;
+  if(liveTimer) clearInterval(liveTimer);
+  liveTimerMs=ms;
+  liveTimer=setInterval(function(){ if(!document.hidden && OPT.live) refreshLive(); }, ms);
+}
+function liveTimerStop(){ if(liveTimer){ clearInterval(liveTimer); liveTimer=null; liveTimerMs=0; } }
+function refreshLive(){
+  var el=document.getElementById("livemsg");
+  if(el) el.textContent="위치를 읽는 중…";
+  return Promise.all([loadIndex().catch(function(){ return null; }), fetchLive()])
+    .then(function(){ drawLive(); })
+    .catch(function(e){ if(el) el.textContent="읽지 못했습니다 — "+(e.message||e); });
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   네비게이션 주행 모드
+   · 선택한 사람(BIN / JIN, 기본 BIN)의 현재 위치를 따라 카메라가 갑니다.
+   · 화면 위쪽이 항상 자전거 진행 방향입니다. 지도 회전은 막고 줌 + − 만 둡니다.
+   · 위치 출처 두 가지 — 실시간(live.json) · DAY 0 시험(가져온 GPX 재생)
+   ══════════════════════════════════════════════════════════════════════ */
+function bearing(a,b){
+  var r=Math.PI/180, la1=a.lat*r, la2=b.lat*r, dl=(b.lon-a.lon)*r;
+  var y=Math.sin(dl)*Math.cos(la2);
+  var x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dl);
+  return ((Math.atan2(y,x)/r)+360)%360;
+}
+function lerpAngle(a,b,t){ var d=((b-a+540)%360)-180; return (a+d*t+360)%360; }
+function offsetLL(lat,lon,hdgDeg,m){
+  var r=Math.PI/180;
+  return [lat + m*Math.cos(hdgDeg*r)/111320,
+          lon + m*Math.sin(hdgDeg*r)/(111320*Math.cos(lat*r))];
+}
+/* 노선 색인에서 누적 km 지점의 진행 방향 */
+function idxHeading(kmv){
+  var a=kmToPos(Math.max(0,kmv-0.05)), b=kmToPos(kmv+0.12);
+  if(!a||!b||(a[0]===b[0]&&a[1]===b[1])) return null;
+  return bearing({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]});
+}
+
+/* ── DAY 0 · GPX 가져오기 ── */
+function parseGpxTimed(txt){
+  if(CS) return CS.parseGpx(txt);          /* 가민 기온(atemp) · <n> 이름까지 읽음 */
+  var doc=new DOMParser().parseFromString(txt,"application/xml");
+  if(doc.querySelector("parsererror")) throw new Error("GPX 형식 오류");
+  var pts=[], nodes=doc.getElementsByTagName("trkpt");
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    var la=parseFloat(n.getAttribute("lat")), lo=parseFloat(n.getAttribute("lon"));
+    if(isNaN(la)||isNaN(lo)) continue;
+    var e=n.getElementsByTagName("ele")[0], t=n.getElementsByTagName("time")[0];
+    var tm=t?Date.parse(t.textContent.trim()):NaN;
+    pts.push({lat:la, lon:lo, ele:e?(parseFloat(e.textContent)||0):0, t:isNaN(tm)?null:tm});
+  }
+  var nm=doc.querySelector("trk > name");
+  var wpts=[], wn=doc.getElementsByTagName("wpt");
+  for(var j=0;j<wn.length;j++){
+    var W=wn[j], wla=parseFloat(W.getAttribute("lat")), wlo=parseFloat(W.getAttribute("lon"));
+    if(isNaN(wla)||isNaN(wlo)) continue;
+    var g=function(tag){ var el=W.getElementsByTagName(tag)[0]; return el?el.textContent.trim():""; };
+    wpts.push({lat:wla, lon:wlo, name:unmojibake(g("name")), cmt:unmojibake(g("cmt")||g("desc")), sym:g("sym")||"Waypoint"});
+  }
+  return {pts:pts, name:nm?nm.textContent.trim():"", wpts:wpts};
+}
+function loadDay0File(file){
+  if(!file) return;
+  /* accept 속성을 쓰지 않으므로 여기서 이름으로 거릅니다 — 폰에서는 형식이 비어 오기도 합니다 */
+  if(!/\.gpx$/i.test(file.name) && !/gpx|xml/i.test(file.type||"")){
+    if(!confirm("'"+file.name+"' 은 .gpx 이름이 아닙니다. 그래도 GPX 로 읽어 볼까요?")) return;
+  }
+  var rd=new FileReader();
+  rd.onload=function(){ loadDay0Text(rd.result, file.name); };
+  rd.readAsText(file);
+}
+/* 파일 선택기를 못 쓸 때 — 공유 드라이브 폴더의 .gpx 목록에서 고릅니다 */
+function listDriveGpx(){
+  var box=$("d0list"); if(!box) return;
+  box.innerHTML='<div class="d0note">드라이브를 읽는 중…</div>';
+  driveList("'"+LIVEDRV.folder+"' in parents and trashed=false and name contains '.gpx'")
+    .then(function(files){
+      files=files.filter(function(f){ return /\.gpx$/i.test(f.name); })
+                 .sort(function(a,b){ return a.name<b.name?1:-1; });
+      if(!files.length){ box.innerHTML='<div class="d0note">폴더에 .gpx 파일이 없습니다. '
+        +'드라이브 앱에서 공유 폴더에 GPX 를 올린 뒤 다시 누르세요.</div>'; return; }
+      box.innerHTML=files.map(function(f){
+        return '<button class="gobtn" data-did="'+esc(f.id)+'" data-dname="'+esc(f.name)+'">'+esc(f.name)+'</button>';
+      }).join("");
+      box.querySelectorAll("[data-did]").forEach(function(b){
+        b.addEventListener("click",function(){
+          b.textContent="받는 중… "+b.dataset.dname;
+          driveText(b.dataset.did).then(function(t){ loadDay0Text(t, b.dataset.dname); })
+            .catch(function(e){ alert("드라이브에서 받지 못했습니다 — "+(e.message||e)); });
+        });
+      });
+    })
+    .catch(function(e){ box.innerHTML='<div class="d0note">드라이브를 읽지 못했습니다 — '+esc(e.message||e)+'</div>'; });
+}
+/* 사이트의 route/ 폴더 GPX — 시간은 없으니 15 km/h 로 재생됩니다 */
+function listRouteGpx(){
+  var box=$("d0list"); if(!box) return;
+  box.innerHTML='<div class="d0row" style="flex-wrap:wrap">'+BIKE_DAYS.map(function(d){
+    return '<button class="mini" data-rday="'+d+'" style="flex:0 0 calc(25% - 5px)">DAY '+d+'</button>'; }).join("")+'</div>';
+  box.querySelectorAll("[data-rday]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=+b.dataset.rday, D=DATA[d];
+      simDay(d, false);
+    });
+  });
+}
+/* 그 날 자전거 노선을 재생 궤적으로 — 기억해 둔 DAY 0 GPX 는 건드리지 않습니다 */
+function liveHistReproject(){ ["bin","jin"].forEach(function(w){ LIVEHIST[w].forEach(function(f){ delete f.d0km; delete f.d0off; }); }); }
+function simDay(d, enterNav){
+  var D=DATA[d];
+  if(!(D && D.bike && D.bike.length>1)){ alert("DAY "+d+" 자전거 GPX 가 없습니다."); return; }
+  setDay0(D.bike.map(function(q){ return {lat:q.lat,lon:q.lon,ele:q.ele,t:null}; }), "노선 DAY "+d, !!enterNav, d);
+  WPX.key="";
+  if(enterNav){ NAV.src="day0"; gpsStop(); if(NAV.on){ syncHud(); if(!D0.playing) d0Play(true); } else setNav(true); }
+}
+function loadDay0Text(txt,name){
+  try{
+    D0.file=String(name||"");
+    var p=parseGpxTimed(txt);
+    if(p.pts.length<2) throw new Error("트랙 점이 2개 미만입니다");
+    setDay0(p.pts, p.name||String(name||"GPX").replace(/\.gpx$/i,""), false, 0, p.wpts);
+  }catch(e){ alert("GPX 를 읽지 못했습니다 — "+e.message); }
+}
+function setDay0(pts,name,quiet,day,wpts){
+  D0.day=day||0; D0.wpts=wpts||[];
+  var cum=[0];
+  for(var i=1;i<pts.length;i++) cum.push(cum[i-1]+hav(pts[i-1],pts[i])/1000);
+  var hasTime=pts.every(function(p){ return p.t!==null; });
+  for(var j=1;j<pts.length && hasTime;j++) if(pts[j].t<pts[j-1].t) hasTime=false;
+  D0.pts=pts; D0.cum=cum; D0.total=cum[cum.length-1]; D0.hasTime=hasTime;
+  D0.name=name; D0.km=0; D0.playing=false; D0.aReal=null;
+  if(window.LIVEHIST) liveHistReproject();
+  buildSpeedTable(); PRED_CACHE={};
+  if(!quiet && !D0.day) saveDay0();
+  drawDay0();
+  NAV.src="day0"; NAV.hdg=null;
+  syncD0UI();
+  renderStats();
+  if(NAV.on) syncHud();
+  else if(!quiet) flyPts(pts.filter(function(_,k){ return k%Math.max(1,Math.floor(pts.length/400))===0; }), 1.15, -45);
+  ensureLoop();
+}
+/* 브라우저에 저장 — 다음에 열어도 같은 GPX 가 DAY 0 에 있습니다 ("지우기"로 없앰) */
+var D0_KEY="caminoDay0";
+function d0Key(){ return D0_KEY+":"+(NAV.who||"bin"); }      /* 사람마다 따로 기억 · 따로 지움 */
+function saveDay0(){
+  try{
+    if(CS){ CS.saveDay0(NAV.who||"bin", D0.pts, D0.name, D0.wpts||[], {file:D0.file||""}); D0.saved=Date.now(); return; }   /* 보기 페이지 DAY 0 카드가 바로 받아 그림 */
+    var rows=D0.pts.map(function(q){ return [+q.lat.toFixed(6), +q.lon.toFixed(6), Math.round(q.ele), q.t===null?null:Math.round(q.t/1000), q.at===undefined?null:q.at]; });
+    localStorage.setItem(d0Key(), JSON.stringify({name:D0.name, rows:rows, wpts:D0.wpts||[], saved:Date.now()}));
+  }catch(e){ console.warn("DAY 0 저장 실패(용량?)", e); }
+}
+function restoreDay0(){
+  try{
+    var j=JSON.parse(localStorage.getItem(d0Key()) || localStorage.getItem(D0_KEY) || "null");   /* 옛 공용 키도 읽음 */
+    if(!j||!j.rows||j.rows.length<2) return false;
+    D0.saved=j.saved||null;
+    setDay0(j.rows.map(function(r){ return {lat:r[0],lon:r[1],ele:r[2]||0,t:r[3]===null?null:r[3]*1000,at:r[4]===undefined?null:r[4]}; }), j.name||"DAY 0", true, 0, j.wpts||[]);
+    return true;
+  }catch(e){ return false; }
+}
+/* 보기 페이지에서 GPX 를 올리면 여기도 바로 바뀜 (주행 중이 아닐 때) */
+window.addEventListener("storage",function(e){
+  if(!e.key || NAV.on) return;
+  if(e.key===d0Key() && !D0.day){ if(!restoreDay0()){ D0.pts=[]; D0.cum=[]; D0.total=0; D0.name=""; D0.wpts=[]; if(viewer) drawDay0(); } renderStats(); }
+  if(e.key===PLOG_KEY && !PLOG.s){ plogLoad(); renderStats(); }
+  if(CS && e.key===CS.KEY.plogImp) renderStats();
+});
+function clearDay0(){
+  try{ localStorage.removeItem(d0Key()); localStorage.removeItem(D0_KEY); }catch(e){}
+  D0.pts=[]; D0.cum=[]; D0.total=0; D0.km=0; D0.playing=false; D0.name=""; D0.wpts=[];
+  if(NAV.src==="day0"){ NAV.src="live"; if(NAV.on) syncHud(); }
+  drawDay0(); navShow(false); renderStats();
+}
+function d0State(kmv){
+  var c=D0.cum, n=c.length; if(n<2) return null;
+  kmv=Math.max(0,Math.min(D0.total,kmv));
+  var lo=0, hi=n-1;
+  while(hi-lo>1){ var m=(lo+hi)>>1; if(c[m]<=kmv) lo=m; else hi=m; }
+  var a=D0.pts[lo], b=D0.pts[hi], t=(kmv-c[lo])/((c[hi]-c[lo])||1);
+  /* 진행 방향은 앞뒤 몇 점을 함께 봐서 떨림을 줄입니다 */
+  var i0=Math.max(0,lo-2), i1=Math.min(n-1,hi+2);
+  var hd=bearing(D0.pts[i0],D0.pts[i1]);
+  return {lat:a.lat+(b.lat-a.lat)*t, lon:a.lon+(b.lon-a.lon)*t,
+          ele:a.ele+(b.ele-a.ele)*t, hdg:hd,
+          time:D0.hasTime ? a.t+(b.t-a.t)*t : null};
+}
+function d0KmAtTime(ms){
+  var p=D0.pts, n=p.length, lo=0, hi=n-1;
+  if(ms<=p[0].t) return 0;
+  if(ms>=p[hi].t) return D0.total;
+  while(hi-lo>1){ var m=(lo+hi)>>1; if(p[m].t<=ms) lo=m; else hi=m; }
+  var t=(ms-p[lo].t)/((p[hi].t-p[lo].t)||1);
+  return D0.cum[lo]+(D0.cum[hi]-D0.cum[lo])*t;
+}
+function d0Anchor(now){          /* 지금 위치·시각을 기준점으로 삼습니다 */
+  D0.aReal=now;
+  if(D0.hasTime){ var s=d0State(D0.km); D0.aSim=(s&&s.time!==null)?s.time:D0.pts[0].t; }
+  else D0.aSim=D0.km;
+}
+function d0Advance(now){
+  if(D0.aReal===undefined || D0.aReal===null) d0Anchor(now);
+  var el=(now-D0.aReal)*D0.speed;
+  if(D0.hasTime){ D0.simT=D0.aSim+el; D0.km=d0KmAtTime(D0.simT); }
+  else{ D0.km=D0.aSim + el*D0.fixedKmh/3600000; D0.simT=null; }
+  if(D0.km>=D0.total){ D0.km=D0.total; d0Play(false); }
+}
+function d0Play(on){
+  D0.playing=!!on;
+  if(on){ if(D0.km>=D0.total) D0.km=0; D0.aReal=null; ensureLoop(); }
+  syncD0UI();
+}
+function d0Seek(kmv){ D0.km=Math.max(0,Math.min(D0.total,+kmv||0)); D0.aReal=null; D0.simT=null; syncD0UI(); ensureLoop(); }
+function d0SetSpeed(v){ D0.speed=+v||1; D0.aReal=null; syncD0UI(); }
+
+function drawDay0(){
+  var ds=viewer.entities;
+  ENT.day0.forEach(function(e){ ds.remove(e); }); ENT.day0=[];
+  ENT.wpt=ENT.wpt.filter(function(e){ return !(e._wp&&e._wp.day===0); });   /* DAY 0 명소는 여기서 다시 만듦 */
+  if(!D0.pts.length) return;
+  var col=Cesium.Color.fromCssColorString("#F5B917");
+  ENT.day0.push(ds.add({ name:"DAY 0 시험 주행",
+    polyline:{ positions:toCart(D0.pts), width:6, clampToGround:false,
+      material:new Cesium.PolylineOutlineMaterialProperty({
+        color:col.withAlpha(.98), outlineColor:Cesium.Color.fromCssColorString("#3B2E00").withAlpha(.8),
+        outlineWidth:1.5 }),
+      depthFailMaterial:depthMat(col) } }));
+  (D0.wpts||[]).forEach(function(w){
+    var m=symOf(w.sym), h0=OPT.lift+2;
+    var e=ds.add({ name:w.name||"", position:Cesium.Cartesian3.fromDegrees(w.lon,w.lat,h0),
+      billboard:{ image:iconFor(w.sym), width:34, height:34, verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+        disableDepthTestDistance:Number.POSITIVE_INFINITY },
+      label:{ text:(w.cmt||w.name||"").slice(0,18), font:"600 12px 'IBM Plex Sans KR', sans-serif",
+        fillColor:Cesium.Color.fromCssColorString("#3B2E00"), showBackground:true, backgroundColor:Cesium.Color.WHITE.withAlpha(.9),
+        backgroundPadding:new Cesium.Cartesian2(6,4), verticalOrigin:Cesium.VerticalOrigin.TOP, pixelOffset:new Cesium.Cartesian2(0,4),
+        distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,6000), disableDepthTestDistance:Number.POSITIVE_INFINITY } });
+    e._wp={name:w.name||"", cmt:w.cmt||"", sym:w.sym, day:0, lat:w.lat, lon:w.lon};
+    ENT.day0.push(e); ENT.wpt.push(e);
+  });
+  var last=D0.pts[D0.pts.length-1], top=last.ele*OPT.exag+900;
+  ENT.day0.push(ds.add({ name:"DAY 0 끝",
+    position:Cesium.Cartesian3.fromDegrees(last.lon,last.lat,top),
+    polyline:{ positions:Cesium.Cartesian3.fromDegreesArrayHeights([last.lon,last.lat,0,last.lon,last.lat,top]),
+      width:2, material:col.withAlpha(.8) },
+    label:{ text:"DAY 0  "+D0.total.toFixed(1)+" km", font:"600 13px 'IBM Plex Sans KR', sans-serif",
+      fillColor:Cesium.Color.fromCssColorString("#3B2E00"), showBackground:true,
+      backgroundColor:col.withAlpha(.95), backgroundPadding:new Cesium.Cartesian2(9,6),
+      verticalOrigin:Cesium.VerticalOrigin.BOTTOM, pixelOffset:new Cesium.Cartesian2(0,-4),
+      disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
+}
+
+/* ══ 사이트로 내 위치 보내기 (11/29) ══
+   주행 모드(폰 GPS)나 DAY 0 재생 중 15초마다, OwnTracks 와 같은 모양으로 앱스 스크립트에 POST → Drive live.json → 보기 페이지의 BIN·JIN 표지가 움직임.
+   DAY 0 재생은 "시험"이라 재생 중인 자리를 보냅니다 (스크립트 mode:test 면 노선 밖이면 0 km 로 보임). */
+var PUSH={on:true, every:15000, at:0, last:null, ok:0, fail:0};
+try{ PUSH.on = localStorage.getItem("navPush")!=="0"; }catch(e){}
+function pushLive(s, now){
+  if(!PUSH.on || !LIVEDRV.exec || !s || typeof s.lat!=="number") return;
+  if(now-PUSH.at < PUSH.every) return;
+  if(PUSH.last && hav(PUSH.last,s)<15 && now-PUSH.at<120000) return;      /* 서 있으면 2분에 한 번만 */
+  PUSH.at=now; PUSH.last={lat:s.lat,lon:s.lon};
+  var body={_type:"location", lat:+s.lat.toFixed(6), lon:+s.lon.toFixed(6), tst:Math.round(now/1000),
+            tid:(NAV.who==="jin"?"JI":"BI"), acc:(GPS.fix&&NAV.src==="gps")?Math.round(GPS.fix.acc||0):0,
+            vel:(SPD.v!==null?Math.round(SPD.v):0), src:(NAV.src==="gps"?"nav":"day0"), km:(typeof s.km==="number"?+s.km.toFixed(2):null)};
+  fetch(LIVEDRV.exec+"?k="+encodeURIComponent(LIVEDRV.key)+"&u="+NAV.who, {method:"POST", mode:"no-cors", keepalive:true,
+        headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(body)})
+    .then(function(){ PUSH.ok++; pushStat("보냄 "+fmtClock(now)+" · "+PUSH.ok+"회"); })
+    .catch(function(e){ PUSH.fail++; pushStat("실패 "+PUSH.fail+"회"); });
+}
+function pushStat(t){ var el=$("hpushSt"); if(el) el.textContent=t; }
+/* 속도 (11/29) — 폰 GPS 가 주는 속도(m/s). 없으면 마지막 두 위치로 계산. 2초마다 갱신, 검은 화면 바람 원 왼쪽에 km/h 정수 */
+var SPD={v:null, at:0};
+function spdUpdate(c, now){
+  var v=null;
+  if(typeof c.speed==="number" && c.speed>=0) v=c.speed*3.6;
+  else if(GPS.fix && now-GPS.fix.at>500){ var d=hav(GPS.fix,{lat:c.latitude,lon:c.longitude}); v=d/((now-GPS.fix.at)/1000)*3.6; }
+  if(v!==null){ if(v<1.5) v=0; SPD.v=(SPD.v===null)?v:(SPD.v*0.4+v*0.6); SPD.at=now; }
+}
+function spdNow(){ if(SPD.v===null || Date.now()-SPD.at>8000) return null; return SPD.v; }
+
+/* ══ 폰 GPS ══ */
+function gpsStart(){
+  if(GPS.watch!==null) return;
+  if(!("geolocation" in navigator)){ GPS.err="이 브라우저는 위치를 지원하지 않습니다"; return; }
+  GPS.err="";
+  GPS.watch=navigator.geolocation.watchPosition(function(pos){
+    var now=Date.now();
+    if(!SPD.at || now-SPD.at>=1800) spdUpdate(pos.coords, now);    /* 속도는 2초마다 */
+    if(GPS.fix && now-GPS.fix.at < GPS.acceptEvery-500) return;     /* 5초 간격으로만 */
+    var c=pos.coords, f={lat:c.latitude, lon:c.longitude, acc:c.accuracy||0, at:now,
+      spd:(typeof c.speed==="number"&&c.speed>=0)?c.speed:null,
+      hdg:(typeof c.heading==="number"&&!isNaN(c.heading)&&c.speed>1)?c.heading:null};
+    if(f.hdg===null && GPS.fix && hav(GPS.fix,f)>8) f.hdg=bearing(GPS.fix,f);
+    /* 어느 궤적 위에 있나 — DAY 0 궤적 400 m 안이면 그것, 아니면 노선 색인 3 km 안 */
+    f.track=null; f.km=null;
+    if(D0.pts.length){ var p0=projectOn(D0.pts,D0.cum,f.lat,f.lon,(GPS.fix&&GPS.fix.track==="d0")?GPS.fix.km:undefined); if(p0&&p0.off<=400){ f.track="d0"; f.km=p0.km; f.off=p0.off; } }
+    if(!f.track && IDX&&IDX.length){ var pi=projectOn(IDX.map(function(r){return {lat:r[0],lon:r[1]};}), IDX.map(function(r){return r[2];}), f.lat,f.lon);
+      if(pi&&pi.off<=3000){ f.track="idx"; f.km=pi.km; } }
+    GPS.last=GPS.fix; GPS.fix=f;
+    /* 폰 GPS 로 달릴 때도 주행 기록이 남도록 15초마다 자취를 적음 (OwnTracks 없이도 "여기예요" 와 함께 저장) */
+    if(PLOG.s && NAV.on && NAV.src==="gps"){ var tr=PLOG.s.trail=PLOG.s.trail||[], lt=tr.length?tr[tr.length-1][0]:0;
+      if(now-lt>=15000){ tr.push([now, +f.lat.toFixed(6), +f.lon.toFixed(6), Math.round(f.acc||0), f.km!==null?+(+f.km).toFixed(4):null, typeof f.off==="number"?Math.round(f.off):null]); if(tr.length%4===0) plogCurSave(); } }
+  }, function(e){
+    GPS.err = e.code===1 ? "위치 권한이 거부됐습니다 (설정 → Safari → 위치)" : e.code===2 ? "위치를 잡지 못했습니다" : "위치 응답이 늦습니다";
+  }, {enableHighAccuracy:true, maximumAge:GPS.acceptEvery, timeout:20000});
+}
+function gpsStop(){ if(GPS.watch!==null){ try{ navigator.geolocation.clearWatch(GPS.watch); }catch(e){} GPS.watch=null; } }
+
+/* ══ 실시간 위치 예측 (추측 항법) ══
+   받은 위치는 늘 과거입니다. 마지막 두 위치로 속도를 구해 지금 시각의 자리를 매초 추정합니다.
+   화면에는 추정 자리(실선)를 세우고, 마지막 수신 자리(점선 원)와 그 사이 노선을 다른 색으로 덧칠합니다. */
+var LIVEHIST={bin:[], jin:[]};
+function liveHistPush(){
+  ["bin","jin"].forEach(function(w){
+    var v=LIVE[w]; if(!v||!v.at) return;
+    var h=LIVEHIST[w], t=new Date(v.at).getTime(); if(isNaN(t)) return;
+    if(h.length && h[h.length-1].t===t) return;
+    var f={t:t, km:(typeof v.km==="number")?v.km:null, lat:v.lat, lon:v.lon, test:!!v.test,
+           vel:(typeof v.vel==="number"&&v.vel>=0)?v.vel:null, off:(typeof v.off==="number")?v.off:null};
+    /* 시험 좌표는 DAY 0 궤적 위 어디인지도 재 둡니다 */
+    if(f.test && typeof f.lat==="number" && D0.pts.length){
+      /* 앞 수신이 10분 넘게 묵었으면 힌트로 쓰지 않음 — 왕복 궤적에서 지난 주행의 도착점(58.9 km)을
+         이번 출발로 잘못 잡던 문제 (9/26 JIN). 힌트가 없으면 가장 앞 km(출발)를 고릅니다. */
+      var prev=h.length?h[h.length-1]:null, pk=(prev&&prev.d0km!==undefined&&prev.d0km!==null&&t-prev.t<600000)?prev.d0km:undefined;
+      /* 힌트는 "앞 수신 자리 + 순간 속도 × 지난 시간" — 왕복 구간에서 가는 길/오는 길을 시간으로 가름 */
+      if(pk!==undefined){ var vv=(f.vel!==null?f.vel:(prev.vel!==null?prev.vel:0)); pk+=Math.max(0,vv)*(t-prev.t)/3600000; }
+      var pr=projectOn(D0.pts,D0.cum,f.lat,f.lon,pk); if(pr&&pr.off<=400){ f.d0km=pr.km; f.d0off=pr.off; } }
+    /* 예측 로그 — 이 수신이 오기 직전, 수신 시각 기준으로 예측하던 자리와 비교 */
+    if(PLOG.s && w===NAV.who && NAV.on && (NAV.src==="live"||NAV.src==="gps")) plogOnFix(w, f, h);
+    h.push(f); if(h.length>20) h.shift();
+  });
+}
+
+/* ══════════ 휴식 ══════════
+   휴식 단추를 누르면 그 자리에 위치를 고정하고 예측 · 오차 계산을 멈춥니다.
+   재출발을 누르면 그 순간부터 0 km/h 에서 경사표 속도로 다시 붙습니다 (쉬기 전 속도로 앞질러 가지 않게).
+   폰이 잠들어 페이지가 다시 열려도 이어지도록 저장해 둡니다. */
+var REST={who:null, since:null, km:null, resumeAt:null, resumeWho:null};
+try{ var _rs=JSON.parse(localStorage.getItem("caminoRest")||"null"); if(_rs) for(var _k in _rs) REST[_k]=_rs[_k]; }catch(e){}
+if(!REST_BTN){ REST.since=null; REST.resumeAt=null; }
+function restSave(){ try{ localStorage.setItem("caminoRest", JSON.stringify(REST)); }catch(e){} }
+function restOn(w){ return REST_BTN && !!REST.since && REST.who===(w||NAV.who); }
+function restToggle(){
+  var w=NAV.who, now=Date.now();
+  if(restOn(w)){
+    if(PLOG.s && PLOG.s.who===w) (PLOG.s.rests=PLOG.s.rests||[]).push({from:new Date(REST.since).toISOString(), to:new Date(now).toISOString(), km:REST.km});
+    REST.since=null; REST.resumeAt=now; REST.resumeWho=w;
+    wpxBeep(1); if(WPX.voice) wpxSay("다시 출발합니다");
+  }else{
+    var ck=wpxCurKm(); REST.who=w; REST.since=now; REST.km=(typeof ck==="number")?+ck.toFixed(4):null; REST.resumeAt=null;
+    if(WPX.voice) wpxSay("휴식. 위치를 고정합니다");
+  }
+  PRED_CACHE={}; NAV.dispKm=null; restSave(); restUI();
+}
+function restUI(){
+  var b=$("hrest"), row=$("hrestrow"), chip=$("hrchip"), hud=$("hud"); if(!b) return;
+  var live=NAV.on && (NAV.src==="live"||NAV.src==="gps"), on=live && restOn();
+  row.style.display = (live && REST_BTN) ? "" : "none";
+  b.classList.toggle("on", on);
+  b.textContent = on ? "▶ 다시 출발 — 알림 켜기" : "☕ 휴식 — 알림 멈춤";
+  hud.classList.toggle("resting", on);
+  if(on){ var s=Math.round((Date.now()-REST.since)/1000);
+    var t="☕ 휴식 "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+(REST.km!==null?" · "+REST.km.toFixed(1)+" km 에 고정":"");
+    if(chip.textContent!==t) chip.textContent=t; chip.classList.remove("hide"); }
+  else chip.classList.add("hide");
+}
+/* ══════════ 예측 오차 로그 ══════════
+   오차 = |예측 km − 수신으로 보정된 km| 를 수신마다 더한 것.  오차율 = 누적 오차 / 주행 거리 × 100.
+   로그(JSON)와 GPX 를 함께 보내면 알고리즘을 다시 돌려 볼 수 있게 원 자료(t, lat, lon, vel)도 남깁니다. */
+var PLOG={s:null, all:[]};
+var PLOG_KEY="caminoPredLog";
+function plogLoad(){ try{ PLOG.all=JSON.parse(localStorage.getItem(PLOG_KEY)||"[]"); }catch(e){ PLOG.all=[]; } }
+function plogSave(){ try{ localStorage.setItem(PLOG_KEY, JSON.stringify(PLOG.all)); }catch(e){ console.warn("로그 저장 실패",e); } }
+/* 주행 중인 기록을 수시로 저장 — 폰이 페이지를 다시 열어도(배터리 교체 · 잠금) 그때까지의 수신 · "여기예요" 가 남게 */
+var PLOG_CUR_KEY="caminoPredLogCur";
+function plogCurSave(){ if(!PLOG.s) return; try{ localStorage.setItem(PLOG_CUR_KEY, JSON.stringify(PLOG.s)); }catch(e){} }
+function plogCurRecover(){
+  try{ var c=JSON.parse(localStorage.getItem(PLOG_CUR_KEY)||"null"); localStorage.removeItem(PLOG_CUR_KEY);
+    if(!c||!c.start||c.end) return;
+    if(PLOG.all.some(function(x){ return x.id===c.id && x.who===c.who; })) return;
+    c.end=new Date().toISOString(); c.done=false; c.note=(c.note?c.note+" · ":"")+"페이지가 다시 열려 이어 붙이지 못한 기록";
+    PLOG.all.push(c); plogSave(); }catch(e){}
+}
+function plogStart(){
+  if(PLOG.s) plogEnd();
+  PLOG.s={ id:new Date().toISOString().replace(/[:.]/g,"-").slice(0,19), ver:D0_VER, who:NAV.who, vehicle:VEHICLE,
+    track:D0.pts.length?D0.name:"route-index", trackKm:D0.pts.length?+D0.total.toFixed(3):null,
+    params:{algo:PRED_ALGO, wVel:PRED_W_VEL, stopF:PRED_STOP_F, wTable:PRED_W_TABLE, table:SPEED_TABLE.slice(), tableSrc:SPEED_TABLE_SRC,
+            maxMin:PRED_MAX_MIN, minKmh:PRED_MIN_KMH, maxKmh:PRED_MAX_KMH},
+    start:new Date().toISOString(), end:null, fixes:[], marks:[], rests:[], sumErrKm:0, distKm:0, firstKm:null, lastKm:null, done:false, note:"" };
+}
+function plogOnFix(w, f, h){ plogOnFix0(w, f, h); plogCurSave(); }
+function plogOnFix0(w, f, h){
+  var S=PLOG.s, prev=h.length?h[h.length-1]:null;
+  /* 이 수신이 도착한 순간 화면이 보여 주던 자리 — 실제 주행 GPX 를 올리면 이것을 채점합니다 */
+  var disp=prev?predict(w):null, dispKm=(disp&&typeof disp.km==="number")?+disp.km.toFixed(4):null;
+  var fixKm = f.d0km!==undefined&&f.d0km!==null ? f.d0km : (!f.test&&f.km!==null ? f.km : null);
+  var saved=PRED_CACHE[w]; delete PRED_CACHE[w];
+  var pr = prev ? predict(w, f.t) : null;          /* 수신 시각에 예측이 가리키던 자리 */
+  delete PRED_CACHE[w]; if(saved) PRED_CACHE[w]=saved;
+  var e={ i:S.fixes.length, t:new Date(f.t).toISOString(), recv:new Date().toISOString(),
+    gapS: prev ? Math.round((f.t-prev.t)/1000) : null,
+    lat:f.lat, lon:f.lon, vel:f.vel, off:(f.d0off!==undefined?Math.round(f.d0off):null),
+    fixKm: fixKm!==null?+fixKm.toFixed(4):null,
+    predKm: (pr&&pr.km!==undefined)?+pr.km.toFixed(4):null,
+    predSpd: pr?+pr.spd.toFixed(2):null, predAhead: pr?+(pr.ahead*1000).toFixed(0):null, mode: pr?pr.mode:null,
+    errM:null, dispKm:dispKm, rest:restOn(w)||undefined };
+  /* 그림자 예측 — 화면엔 쓰지 않고 로그에만. "직전 2분 실제 속도로 밀기" 와 비교하려고 */
+  (function(){ var fx=S.fixes, j=-1; for(var q=fx.length-1;q>=0;q--) if(typeof fx[q].fixKm==="number"&&!fx[q].jump){ j=q; break; }
+    if(j<0) return; var tj=Date.parse(fx[j].t), k=j;
+    while(k>0 && tj-Date.parse(fx[k].t)<120000) k--;
+    var dts=(tj-Date.parse(fx[k].t))/1000; if(dts<20) return;
+    var R=Math.max(0,(fx[j].fixKm-fx[k].fixKm)/dts);                 /* km/s */
+    e.predKmR=+(fx[j].fixKm+R*(f.t-tj)/1000).toFixed(4); })();
+  /* 궤적 위 자리가 한 번에 튀면(80 km/h 보다 빠른 이동) 오차 합 · 거리에서 뺍니다 */
+  var lastFixKm=null; for(var q=S.fixes.length-1;q>=0;q--) if(S.fixes[q].fixKm!==null){ lastFixKm=S.fixes[q].fixKm; break; }
+  if(e.fixKm!==null && lastFixKm!==null && Math.abs(e.fixKm-lastFixKm)>Math.max(1,80*(e.gapS||60)/3600)) e.jump=true;
+  if(e.fixKm!==null && e.predKm!==null){ e.errM=Math.round(Math.abs(e.fixKm-e.predKm)*1000); }
+  if(e.errM!==null && !e.jump && !e.rest){
+    var gm=(e.gapS||60)/60;                                            /* 수신 간격으로 가중 — 30초 로그와 60초 로그를 같은 잣대로 */
+    S.sumErrKm+=Math.abs(e.fixKm-e.predKm)*gm; S.sumGapS=(S.sumGapS||0)+(e.gapS||60); S.sumErrGap=(S.sumErrGap||0)+e.errM*(e.gapS||60); }
+  if(fixKm!==null){ if(S.firstKm===null) S.firstKm=fixKm;
+    if(lastFixKm!==null && !e.jump) S.segKm=(S.segKm||0)+(fixKm-lastFixKm);
+    if(e.jump){ S.doneKm=(S.doneKm||0)+Math.max(0,S.segKm||0); S.segKm=0; }
+    S.lastKm=fixKm; S.distKm=(S.doneKm||0)+Math.max(0,S.segKm||0); }
+  S.fixes.push(e);
+  if(S.trackKm && fixKm!==null && fixKm>=S.trackKm*0.99 && !S.done){ S.done=true; plogSummaryToast(); }
+  plogStat();
+}
+/* 명소 띠의 "여기예요" — 명소 앞에 실제로 섰을 때 누르면 그 순간 화면 위치와 명소 km 차이를 남깁니다 */
+function plogMark(){
+  var now=Date.now(); if(WPX.markAt && now-WPX.markAt<1500) return; WPX.markAt=now;   /* 두 번 눌림 막기 */
+  var f=WPX.bannerWp, cur=wpxCurKm(); if(!f) return;
+  if(!PLOG.s && NAV.on && NAV.src!=="day0") plogStart();
+  var diff=(typeof cur==="number")?Math.round((cur-f.km)*1000):null;
+  var m={at:new Date().toISOString(), name:f.name, cmt:f.cmt||"", wpKm:+f.km.toFixed(4), dispKm:typeof cur==="number"?+cur.toFixed(4):null, diffM:diff, src:NAV.src,
+    wpLat:typeof f.lat==="number"?f.lat:null, wpLon:typeof f.lon==="number"?f.lon:null, sym:f.sym||""};
+  /* 폰 GPS 가 있으면 그 순간 실제 자리도 같이 (나중에 정확히 채점) */
+  if(GPS.fix && now-GPS.fix.at<15000) m.gps={lat:+GPS.fix.lat.toFixed(6), lon:+GPS.fix.lon.toFixed(6), acc:Math.round(GPS.fix.acc||0), km:GPS.fix.km!==null?+(+GPS.fix.km).toFixed(4):null};
+  var ok=false;
+  if(PLOG.s){ (PLOG.s.marks=PLOG.s.marks||[]).push(m); ok=true; plogCurSave(); }
+  WPX.markMsg={t:now, txt:!ok?"기록 실패 — 주행 기록이 꺼져 있습니다":(diff===null?"기록했습니다":"기록 · 화면이 "+(Math.abs(diff)<15?"정확합니다":(diff>0?fmtM(diff)+" 앞서":fmtM(diff)+" 뒤처져")+" 있었습니다"))};
+  try{ if(navigator.vibrate) navigator.vibrate(ok?[60,40,60]:[400]); }catch(e){}
+  wpxBeep(ok?2:1); if(WPX.voice) wpxSay(ok?"기록했습니다":"기록하지 못했습니다");
+  WPX.lastBanner=""; wpxRender(true);
+}
+function plogErrPct(S){ S=S||PLOG.s; if(!S||S.distKm<0.05) return null; return S.sumErrKm/S.distKm*100; }   /* 60초당 오차 합 ÷ 거리 */
+function plogMeanErr(S){ S=S||PLOG.s; if(!S||!S.sumGapS) return null; return S.sumErrGap/S.sumGapS; }         /* 시간가중 평균 오차 m */
+function sig4(x){ return x===null||x===undefined ? "—" : Number(x).toPrecision(4); }
+function plogEnd(){
+  var S=PLOG.s; if(!S) return;
+  try{ localStorage.removeItem(PLOG_CUR_KEY); }catch(e){}
+  if(restOn(S.who)){ (S.rests=S.rests||[]).push({from:new Date(REST.since).toISOString(), to:new Date().toISOString(), km:REST.km}); REST.since=null; REST.resumeAt=null; restSave(); }
+  S.end=new Date().toISOString(); S.errPct=plogErrPct(S)!==null?+plogErrPct(S).toPrecision(6):null;
+  S.meanErrM=plogMeanErr(S)!==null?Math.round(plogMeanErr(S)):null; S.metric="errPct=Σ|err|·(gap/60s)/dist · meanErrM=시간가중 · 튄 수신 제외";
+  S.gps=gpsStats(S);
+  if(S.gps){ S.distKm=S.gps.km; if(S.trackKm && S.gps.km>=S.trackKm-0.5) S.done=true; }
+  if(!S.done && S.trackKm) S.note=(S.note?S.note+" · ":"")+"중간 멈춤 "+S.distKm.toFixed(1)+"/"+S.trackKm.toFixed(1)+" km";
+  /* 서버 수신이 없어도(폰 GPS 로만 달림) "여기예요" 나 GPS 자취가 있으면 저장 */
+  if(S.fixes.length>=2 || (S.marks&&S.marks.length) || (S.trail&&S.trail.length>=2)){ PLOG.all.push(S); if(PLOG.all.length>30) PLOG.all.shift(); plogSave(); }
+  PLOG.s=null; renderStats();
+  if(S.gps) setTimeout(function(){ alert("오늘 주행 (폰 GPS)\n"+gpsStatText(S.gps)+"\n\n저녁에 가민 GPX 를 올리면 화면 오차를 실제 위치로 채점합니다."); }, 300);
+}
+function plogSummaryToast(){
+  var S=PLOG.s, t=$("hwpb"); if(!S||!t) return;
+  t.className="wpx-banner"; t.innerHTML='<div class="wb-head"><b>완주 · 예측 오차 '+sig4(plogErrPct(S))+' % · 평균 '+(plogMeanErr(S)!==null?Math.round(plogMeanErr(S)):"—")+' m</b></div>'
+    +'<div class="wb-cmt">'+S.fixes.length+'회 수신 · 주행 '+S.distKm.toFixed(2)+' km · '+S.ver+' · '+PRED_ALGO+'</div>'
+    +'<div class="wb-next">주행 끝 → 통계 DAY 0 카드의 "오늘 주행 GPX 올리기" 로 채점 · 보기 갱신</div>';
+  WPX.lastBanner="__summary__"; setTimeout(function(){ if(WPX.lastBanner==="__summary__"){ WPX.lastBanner=""; } },15000);
+}
+/* 아래 띠에 주행 시간 · 오차율 */
+/* 진행 막대 — 현재 km / 궤적 전체. 명소 자리는 보라 눈금, 고개는 적갈 */
+var HP={total:0, key:""};
+function hudProgress(curKm, pct){
+  var f=$("hpfill"), k=$("hpknob"), c=$("hpc"), e=$("hp1"); if(!f) return;
+  var total = (NAV.src==="day0"||(NAV.src==="gps"&&GPS.fix&&GPS.fix.track==="d0")||(NAV.src==="live"&&LIVEHIST[NAV.who].length&&LIVEHIST[NAV.who][LIVEHIST[NAV.who].length-1].d0km!==undefined)) && D0.total
+              ? D0.total : (IDX&&IDX.length ? IDX[IDX.length-1][2] : 0);
+  if(!total){ $("hprog").style.display="none"; return; }
+  $("hprog").style.display="";
+  var p = pct!==null&&pct!==undefined ? pct : (curKm!==null&&curKm!==undefined ? curKm/total : 0);
+  p=Math.max(0,Math.min(1,p));
+  f.style.width=(p*100).toFixed(2)+"%"; k.style.left=(p*100).toFixed(2)+"%";
+  c.textContent=(curKm!==null&&curKm!==undefined?curKm.toFixed(1)+" / ":"")+total.toFixed(1)+" km · "+Math.round(p*100)+" %";
+  e.textContent=total.toFixed(0);
+  /* 눈금은 궤적이 바뀔 때만 다시 */
+  var key=(WPX.key||"")+":"+total.toFixed(2);
+  if(HP.key!==key){ HP.key=key; var t=$("hpticks"), h="";
+    (WPX.list||[]).forEach(function(w){ h+='<i class="'+(w.sym==="Summit"?"pass":"")+'" style="left:'+(w.km/total*100).toFixed(2)+'%" title="'+esc(w.cmt||w.name)+'"></i>'; });
+    t.innerHTML=h; }
+}
+/* 폰 GPS 주행 요약 — 주행 끝에 바로 보이는 "오늘 오차"
+   GPS ±   = 폰이 스스로 알려 준 GPS 오차 중간값
+   경로와  = 길잡이 궤적에서 떨어진 거리 중간값
+   끊김    = 1분 넘게 자취가 빈 횟수 (화면 꺼짐 · 다른 앱) */
+function gpsStats(S){
+  var T=(S&&S.trail)||[]; if(T.length<2) return null;
+  var med=function(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y;}); return b[Math.floor(b.length/2)]; };
+  var acc=[], off=[], gaps=0, gapS=0, dist=0, prevK=null;
+  T.forEach(function(r,i){ if(r[3]!=null) acc.push(r[3]); if(r[5]!=null) off.push(r[5]);
+    if(i){ var dt=(r[0]-T[i-1][0])/1000, mv=(r[4]!=null&&T[i-1][4]!=null)?Math.abs(r[4]-T[i-1][4]):1;
+      if(dt>60 && mv>0.05){ gaps++; gapS+=dt; } }                 /* 출발 전 서 있을 때(거의 안 움직임)는 끊김으로 안 셈 */
+    if(r[4]!=null){ if(prevK!==null){ var dk=r[4]-prevK; if(dk>0 && dk<1.5) dist+=dk; } prevK=r[4]; } });
+  var sec=(T[T.length-1][0]-T[0][0])/1000, offS=off.slice().sort(function(a,b){return a-b;});
+  return { n:T.length, km:+dist.toFixed(2), sec:Math.round(sec), accMed:med(acc), offMed:med(off),
+    offP90:offS.length?offS[Math.floor(offS.length*0.9)]:null, gaps:gaps, gapMin:Math.round(gapS/60) };
+}
+function gpsStatText(g, short){
+  if(!g) return "";
+  var hm=Math.floor(g.sec/3600)+":"+String(Math.floor(g.sec%3600/60)).padStart(2,"0");
+  return (short?"":g.km.toFixed(1)+" km · "+hm+" · ")+"GPS ±"+(g.accMed==null?"—":g.accMed)+" m · 경로와 "+(g.offMed==null?"—":g.offMed)+" m"
+    +(!short&&g.offP90!=null?" (10 % 는 "+g.offP90+" m 넘음)":"")+" · 끊김 "+g.gaps+"회"+(g.gaps?" ("+g.gapMin+"분)":"");
+}
+/* 최근 7일 폰 GPS 오차 그래프 — 막대 = 경로와 거리 중간값(m), 위 숫자 · 아래 GPS ±m
+   (서버 예측이 없어진 뒤의 "오늘 오차율". 1 km 안 되는 시험 켜기는 뺌) */
+function gpsWeekList(who){ var since=Date.now()-7*86400000;
+  PLOG.all.forEach(function(S){ if(S.trail && S.trail.length>=2 && !S._gpsRe){ S.gps=gpsStats(S); S._gpsRe=1; } });   /* 예전 기록도 지금 규칙으로 다시 셈 */
+  return PLOG.all.filter(function(S){ return S.who===who && S.gps && S.gps.km>=1 && Date.parse(S.start)>=since; }); }
+function gpsWeekHas(who){ return gpsWeekList(who).length>0; }
+function gpsWeekChart(who){
+  var tz=(CS&&CS.WHO[who])?CS.WHO[who].tz:undefined, days=[], i, byDay={};
+  var ymd=function(ms){ return CS?CS.ymd(ms,tz):new Date(ms).toISOString().slice(0,10); };
+  gpsWeekList(who).forEach(function(S){ var k=ymd(Date.parse(S.start)); if(!byDay[k]||S.gps.km>byDay[k].gps.km) byDay[k]=S; });
+  var today=ymd(Date.now());
+  for(i=6;i>=0;i--){ var d=new Date(today+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()-i); days.push(d.toISOString().slice(0,10)); }
+  var W=280,H=70,top=16,bw=W/7, mx=10;
+  days.forEach(function(k){ if(byDay[k]) mx=Math.max(mx, byDay[k].gps.offP90||byDay[k].gps.offMed||0); });
+  var h='<div class="row2"><span>최근 7일 폰 GPS 오차 · '+WHO[who].n+'</span><b style="font-size:.64rem;color:var(--soft)">막대 경로와 m · 아래 GPS ±m</b></div>'
+    +'<svg viewBox="0 0 '+W+' '+(H+top+22)+'" style="width:100%;display:block;margin-bottom:4px">';
+  [5,10,20].forEach(function(v){ if(v<=mx){ var y=top+H-v/mx*H; h+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#E4DFD0" stroke-dasharray="3 3"/><text x="'+(W-1)+'" y="'+(y-2)+'" font-size="8" text-anchor="end" fill="#8A8474">'+v+' m</text>'; } });
+  days.forEach(function(k,j){
+    var x=j*bw+6, w=bw-12, cx=x+w/2, S=byDay[k], md=k.slice(5).replace(/^0/,"").replace("-0","-").replace("-","/");
+    if(S){ var g=S.gps, v=g.offMed||0, p9=g.offP90||v, col=g.offMed==null?"#B8B2A2":p9<=5?"#1E7A46":p9<=15?"#D97706":"#B91C1C";
+      var y=top+H-Math.max(2,v/mx*H), y9=top+H-p9/mx*H;
+      h+='<g><title>'+md+' · '+esc(gpsStatText(g))+'</title><line x1="'+cx+'" x2="'+cx+'" y1="'+y9+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"/>'
+        +'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(top+H-y)+'" rx="3" fill="'+col+'"/>'
+        +'<text x="'+cx+'" y="'+(y9-3)+'" font-size="9" font-weight="700" text-anchor="middle" fill="var(--ink)">'+(g.offMed==null?"—":v)+'</text>'
+        +'<text x="'+cx+'" y="'+(top+H+20)+'" font-size="7.5" text-anchor="middle" fill="#8A8474">±'+(g.accMed==null?"—":g.accMed)+' · '+g.km.toFixed(0)+'km</text></g>';
+    } else h+='<rect x="'+x+'" y="'+(top+H-2)+'" width="'+w+'" height="2" rx="1" fill="#E4DFD0"/>';
+    h+='<text x="'+cx+'" y="'+(top+H+10)+'" font-size="9" text-anchor="middle" fill="#8A8474">'+md+'</text>';
+  });
+  return h+'</svg>';
+}
+/* 최근 7일 폰 GPS 주행 */
+function gpsWeekRows(who){
+  var rows=gpsWeekList(who);
+  if(!rows.length) return "";
+  return '<div class="row2" style="margin-top:6px"><span>최근 7일 폰 GPS 주행</span><b></b></div>'
+    +rows.map(function(S){ var d=new Date(S.start); return '<div class="d0note" style="font-variant-numeric:tabular-nums">'
+      +(d.getMonth()+1)+'/'+d.getDate()+' · '+esc(gpsStatText(S.gps))+'</div>'; }).join("");
+}
+function plogStat(){
+  var el=$("hstat"); if(!el) return;
+  var S=PLOG.s, txt="";
+  if(S){ var sec=Math.round((Date.now()-new Date(S.start).getTime())/1000), hms=Math.floor(sec/3600)+":"+String(Math.floor(sec%3600/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+    if(NAV.src==="gps"){ var g=gpsStats(S); txt="주행 "+hms+(g?"  ·  "+gpsStatText(g,true):"  ·  GPS 자취 모으는 중"); }
+    else txt="주행 "+hms
+       +"  ·  수신 "+S.fixes.length+"회  ·  오차 "+sig4(plogErrPct(S))+" % · "+(plogMeanErr(S)!==null?Math.round(plogMeanErr(S)):"—")+" m"+(S.done?"  ·  완주":""); }
+  else if(NAV.src==="day0" && D0.total){ txt="궤적 재생 — 로그 없음"; }
+  else txt="";
+  if(el.textContent!==txt) el.textContent=txt;
+}
+function plogExportText(){
+  var all=PLOG.all.slice(); if(PLOG.s) all.push(PLOG.s);
+  return JSON.stringify({ver:D0_VER, exported:new Date().toISOString(), sessions:all}, null, 1);
+}
+function plogDownload(){
+  var blob=new Blob([plogExportText()],{type:"application/json"}), name="pred-log-"+NAV.who+"-"+new Date().toISOString().slice(0,10)+".json";
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[new File([blob],name)]})){
+    navigator.share({files:[new File([blob],name,{type:"application/json"})], title:name}).catch(function(){}); return; }
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },2000);
+}
+/* 예측 결과 {mode:"km"|"d0"|"xy", km|lat/lon, spd(km/h), ahead(km), last:{...}} — 못 하면 null */
+var PRED_MAX_MIN=20, PRED_MIN_KMH=0.7, PRED_MAX_KMH=160;
+/* 알고리즘 v2 (2026-09-10, 자동차 왕복 2회 로그로 맞춤)
+   v1 은 두 수신의 구간 평균 속도만 썼고 자전거 상한 45 를 넘으면 0 으로 봐서 오차 80~97 %.
+   v2 는 OwnTracks 가 보낸 순간 속도(vel)를 0.9, 구간 평균을 0.1 로 섞고,
+   멈춰 있으면(vel<3) 곧 출발할 것으로 보고 구간 평균의 0.7 을 씁니다. 같은 로그에서 28 % · 19 %. */
+var PRED_ALGO="v5-inertia10s", PRED_W_VEL=0.9, PRED_STOP_F=0.7, PRED_W_TABLE=1.0, PRED_INERTIA_K=0.10;
+/* v5 (2026-09-22, 로그 3개로 검증): 수신 순간 속도에서 출발해 경사표 속도로 "10초 시간상수"로 수렴합니다.
+   가속·감속이 반영돼 시간가중 평균 오차 9/11 38→28 m · 9/21 48→40 m · 9/22 22→17 m.
+   80 kg(사람 60 + 자전거 20)으로 중력·구름저항·공기저항을 푼 물리 모델도 돌려 봤으나 관성 모델과 같은 수준이라 단순한 쪽을 씁니다. */
+/* v4 (2026-09-21, 자전거 로그 두 개로 검증): 움직이는 동안은 경사표 속도만 씁니다(순간 속도는 정지/출발 판정에만).
+   표는 칸 사이를 선형 보간해 계단을 없앴습니다. 9/11 로그 14.9 → 11.6 %, 9/21 로그 20.7 → 16.6 %. */
+/* v3 (2026-09-11, 자전거 왕복 로그로 맞춤): 경사 → 속도 표를 두고 궤적을 따라 1초씩 적분합니다.
+   속도 = 0.7 × 표(그 지점 경사) + 0.3 × v2 속도.  9/9 주행에서 만든 표로 9/11 로그를 맞추면 36.9 → 13.8 %.
+   표는 DAY 0 GPX 에 시간이 있으면 그 주행에서 스스로 만들고, 없으면 아래 기본값(자전거)을 씁니다. */
+var GRADE_BINS=[[-99,-6],[-6,-3],[-3,-1],[-1,1],[1,3],[3,6],[6,99]];
+var SPEED_TABLE_DEFAULT=[38.0,29.2,20.9,16.7,12.8,9.7,8.8];     /* km/h, 9/9 자전거 왕복에서 */
+var SPEED_TABLE=SPEED_TABLE_DEFAULT.slice(), SPEED_TABLE_SRC="기본(자전거)";
+function tableSpeed(g){ for(var i=0;i<GRADE_BINS.length;i++) if(g>=GRADE_BINS[i][0]&&g<GRADE_BINS[i][1]) return SPEED_TABLE[i]; return 15; }
+/* 칸 가운데 경사(-8 · -4.5 · -2 · 0 · 2 · 4.5 · 8 %) 사이를 직선으로 이어 부드럽게 */
+var GRADE_CENTERS=[-8,-4.5,-2,0,2,4.5,8];
+function tableSpeedSmooth(g){
+  g=Math.max(-8,Math.min(8,g));
+  for(var i=0;i<GRADE_CENTERS.length-1;i++) if(g<=GRADE_CENTERS[i+1]){
+    var t=(g-GRADE_CENTERS[i])/(GRADE_CENTERS[i+1]-GRADE_CENTERS[i]); return SPEED_TABLE[i]+(SPEED_TABLE[i+1]-SPEED_TABLE[i])*t; }
+  return SPEED_TABLE[SPEED_TABLE.length-1];
+}
+/* DAY 0 GPX(시간 포함)에서 개인 경사표 만들기 — 100 m 구간마다 경사·속도를 재서 구간별 평균 */
+function buildSpeedTable(){
+  SPEED_TABLE=SPEED_TABLE_DEFAULT.slice(); SPEED_TABLE_SRC="기본(자전거)";
+  if(!D0.pts.length || !D0.hasTime || D0.day) return;
+  var sum=GRADE_BINS.map(function(){return 0;}), n=sum.slice();
+  for(var k=0;k+0.1<D0.total;k+=0.1){
+    var a=d0State(k), b=d0State(k+0.1); if(!a||!b||a.time===null||b.time===null) continue;
+    var g=(b.ele-a.ele)/100*100, dtH=(b.time-a.time)/3600000, v=dtH>0?0.1/dtH:0;
+    if(v<=3||v>=60) continue;
+    for(var i=0;i<GRADE_BINS.length;i++) if(g>=GRADE_BINS[i][0]&&g<GRADE_BINS[i][1]){ sum[i]+=v; n[i]++; break; }
+  }
+  var got=0; GRADE_BINS.forEach(function(_,i){ if(n[i]>=3){ SPEED_TABLE[i]=+(sum[i]/n[i]).toFixed(1); got++; } });
+  if(got) SPEED_TABLE_SRC="DAY 0 GPX ("+D0.name+")";
+}
+/* 궤적 위 km 의 경사(%) — 100 m 단위로 외워 둡니다 */
+var GRADE_CACHE={key:"",d0:{},idx:{}};
+function gradeAt(km,mode){
+  var key=mode+":"+Math.round(km*10), c=GRADE_CACHE[mode==="d0"?"d0":"idx"];
+  if(mode==="d0"){ var k2="d0:"+D0.name+":"+D0.pts.length; if(GRADE_CACHE.key!==k2){ GRADE_CACHE.key=k2; GRADE_CACHE.d0={}; c=GRADE_CACHE.d0; } }
+  if(c[key]!==undefined) return c[key];
+  var g=0;
+  if(mode==="d0"){ var a=d0State(Math.max(0,km-0.05)), b=d0State(Math.min(D0.total,km+0.05)); if(a&&b) g=(b.ele-a.ele)/100*100; }
+  else { var pa=kmToPos(Math.max(0,km-0.05)), pb=kmToPos(km+0.05); if(pa&&pb) g=(nearestEleAt(pb[0],pb[1])-nearestEleAt(pa[0],pa[1]))/100*100; }
+  g=Math.max(-25,Math.min(25,g)); c[key]=g; return g;
+}
+function predSpeedAt(km,base,mode){
+  if(base<PRED_MIN_KMH) return 0;                 /* 정지 중이면 표를 써서 혼자 가지 않음 */
+  if(VEHICLE==="car" || mode==="xy") return base;
+  return PRED_W_TABLE*tableSpeedSmooth(gradeAt(km,mode)) + (1-PRED_W_TABLE)*base;
+}
+/* 마지막 수신부터 시각 t 까지 궤적을 따라 적분 — 프레임마다 처음부터 하지 않고 이어서 합니다 */
+var PRED_CACHE={};
+function integrateKm(w,mode,startKm,fixT,base,toT,v0){
+  var c=PRED_CACHE[w];
+  if(!c || c.fixT!==fixT || c.mode!==mode || c.base!==base || c.t>toT){
+    c={fixT:fixT,mode:mode,base:base,t:fixT,km:startKm, v:(v0!==undefined&&v0!==null?v0:base)}; PRED_CACHE[w]=c; }
+  var lim=mode==="d0"?D0.total:Infinity;
+  while(c.t<toT){
+    var step=Math.min(2000, toT-c.t), sec=step/1000;
+    var target=predSpeedAt(c.km,base,mode);                 /* 이 지점의 목표 속도 (km/h) */
+    if(target<=0){ c.v=0; }
+    else { var f=1-Math.pow(1-PRED_INERTIA_K, sec); c.v = c.v + (target-c.v)*f; }   /* 관성 */
+    c.km=Math.min(lim, c.km + c.v*step/3600000);
+    c.t+=step;
+  }
+  return c.km;
+}
+var VEHICLE="bike";  /* bike | car — 로그에 남기는 용도. 속도 상한은 탈것과 무관하게 160 */
+function setVehicle(v){ VEHICLE = v==="car"?"car":"bike";
+  try{ localStorage.setItem("caminoVehicle",VEHICLE); }catch(e){}
+  document.querySelectorAll("[data-veh]").forEach(function(b){ b.classList.toggle("on", b.dataset.veh===VEHICLE); }); }
+try{ setVehicle(localStorage.getItem("caminoVehicle")||"bike"); }catch(e){}
+function predict(w, atMs){
+  var h=LIVEHIST[w]; if(!h.length) return null;
+  var b=h[h.length-1], a=h.length>1?h[h.length-2]:null, now=atMs||Date.now();
+  /* DAY 0 궤적이 나중에 들어왔으면 그때 재 둡니다 */
+  [a,b].forEach(function(f){ if(f&&f.test&&f.d0km===undefined&&typeof f.lat==="number"&&D0.pts.length){
+    var pk=(f===b&&a&&typeof a.d0km==="number"&&b.t-a.t<600000)?a.d0km+Math.max(0,(b.vel!==null?b.vel:(a.vel||0)))*(b.t-a.t)/3600000:undefined;
+    var pr=projectOn(D0.pts,D0.cum,f.lat,f.lon,pk); f.d0km = (pr&&pr.off<=400) ? pr.km : null; } });
+  if(b.d0km===null) b.d0km=undefined;
+  var dtH=Math.min(now-b.t, PRED_MAX_MIN*60000)/3600000;          /* 너무 오래되면 그 자리에 멈춤 */
+  var mode = (!b.test && b.km!==null) ? "km" : (b.d0km!==undefined ? "d0" : (typeof b.lat==="number" ? "xy" : null));
+  if(!mode) return null;
+  var avg=null, hdg=null;
+  if(a && b.t-a.t>15000 && b.t-a.t<15*60000){
+    var gapH=(b.t-a.t)/3600000;
+    if(mode==="km" && a.km!==null) avg=(b.km-a.km)/gapH;
+    else if(mode==="d0" && a.d0km!==undefined && a.d0km!==null) avg=(b.d0km-a.d0km)/gapH;
+    else if(mode==="xy" && typeof a.lat==="number"){ avg=hav(a,b)/1000/gapH; hdg=bearing(a,b); }
+    if(avg!==null) avg=Math.max(0,Math.min(PRED_MAX_KMH,avg));
+  }
+  var vel=(b.vel!==null&&b.vel!==undefined)?Math.max(0,Math.min(PRED_MAX_KMH,b.vel)):null;
+  var spd;
+  if(vel!==null && avg!==null){ spd=PRED_W_VEL*vel+(1-PRED_W_VEL)*avg; if(vel<3) spd=Math.max(spd, PRED_STOP_F*avg); }
+  else spd = vel!==null ? vel : (avg!==null ? avg : 0);
+  /* 정지 판정 강화 — 순간 속도도, 직전 구간 평균도 3 km/h 미만이면 서 있는 것 (GPS 잡음 1~2 km/h 로 표가 굴러가지 않게) */
+  if(vel!==null && vel<3 && (avg===null || avg<3)) spd=0;
+  if(spd<PRED_MIN_KMH || (mode==="xy"&&hdg===null)) spd=0;
+  /* 휴식 중이면 제자리 · 재출발 뒤 아직 새 수신이 없으면 재출발 시각부터 0 → 표 속도 */
+  var t0=b.t, resting=restOn(w), resumed=false, v0;
+  if(resting){ spd=0; }
+  else if(REST.resumeAt && REST.resumeWho===w && b.t<REST.resumeAt && now>REST.resumeAt && mode!=="xy"){
+    t0=REST.resumeAt; spd=Math.max(spd, 12); resumed=true; }
+  var toT=Math.min(now, t0+PRED_MAX_MIN*60000);
+  var out={mode:mode, spd:spd, last:b, hdg:hdg, stale:!resting && (now-t0)>PRED_MAX_MIN*60000, rest:resting, resumed:resumed};
+  v0 = resumed ? 0 : (spd>0 && vel!==null) ? Math.max(3, vel) : spd;          /* 출발 속도 = 수신 순간 속도 */
+  if(mode==="km"){ out.km=integrateKm(w,"km",b.km,t0,spd,toT,v0); out.ahead=out.km-b.km; }
+  else if(mode==="d0"){ out.km=integrateKm(w,"d0",b.d0km,t0,spd,toT,v0); out.ahead=out.km-b.d0km; }
+  else { var ahead=spd*dtH; out.ahead=ahead; var o=offsetLL(b.lat,b.lon,hdg||0,ahead*1000); out.lat=o[0]; out.lon=o[1]; }
+  return out;
+}
+/* 덧칠할 노선 조각 — 마지막 수신 자리부터 추정 자리까지 */
+function trailBetween(mode,k0,k1){
+  var pts=[], n=Math.max(2,Math.ceil(Math.abs(k1-k0)/0.04));
+  for(var i=0;i<=n;i++){ var k=k0+(k1-k0)*i/n, p;
+    if(mode==="km"){ p=kmToPos(k); if(p) pts.push(p[1],p[0], nearestEleAt(p[0],p[1])*OPT.exag+OPT.lift+3); }
+    else { var st=d0State(k); if(st) pts.push(st.lon,st.lat, st.ele*OPT.exag+OPT.lift+3); } }
+  return pts.length>=6 ? Cesium.Cartesian3.fromDegreesArrayHeights(pts) : [];
+}
+
+/* ── 따라갈 사람의 현재 상태 ── {lat,lon,ele,hdg,km,sub} 또는 null */
+function riderState(){
+  var w=NAV.who, m=WHO[w];
+  if(NAV.src==="gps"){
+    var f=GPS.fix; if(!f) return null;
+    /* 진행 막대 · 위쪽 "km (%)" — 폰 GPS 에서도 (10/5 빠져 있던 것) */
+    var gTot = f.track==="d0" ? (D0.total||0) : (IDX&&IDX.length ? IDX[IDX.length-1][2] : 0);
+    var g={lat:f.lat, lon:f.lon, hdg:f.hdg, km:f.km, pct:(f.km!==null&&gTot)?f.km/gTot:null,
+      sub:"폰 GPS · ±"+Math.round(f.acc)+" m · "+agoText(new Date(f.at).toISOString())+(GPS.err?" · "+GPS.err:"")};
+    g.ele = (f.track==="d0" ? d0State(f.km).ele : nearestEleAt(f.lat,f.lon))*OPT.exag+OPT.lift;
+    return g;
+  }
+  if(NAV.src==="day0" && D0.pts.length){
+    var s=d0State(D0.km); if(!s) return null;
+    if(D0.playing && D0.hasTime && D0.simT) s.time=D0.simT;   /* 재생 중엔 재생 시계를 그대로 */
+    s.km=D0.km; s.sub="DAY 0 시험 · "+D0.name;
+    s.ele=s.ele*OPT.exag+OPT.lift; return s;
+  }
+  var v=LIVE[w]; if(!v) return null;
+  if(!LIVEHIST[w].length) liveHistPush();
+  var pr=predict(w); if(!pr) return null;
+  var out=null, b=pr.last, where=(v.test?("시험 중 · "+(v.zone==="am"?"아메리카":v.zone==="as"?"아시아":"유럽")):m.n);
+  var recv=agoText(v.at), spdTxt = pr.spd>0 ? " · "+Math.round(pr.spd)+" km/h → +"+(pr.ahead*1000).toFixed(0)+" m" : " · 정지";
+  if(pr.mode==="km"){
+    var p=kmToPos(pr.km); if(!p) return null;
+    out={lat:p[0], lon:p[1], hdg:idxHeading(pr.km), km:pr.km, pct:pr.km/(IDX[IDX.length-1][2]||793.8)};
+    out.ele=nearestEleAt(out.lat,out.lon)*OPT.exag+OPT.lift;
+    var lp=kmToPos(b.km); out.last={lat:lp[0],lon:lp[1]}; out.trail=trailBetween("km",b.km,pr.km);
+  }else if(pr.mode==="d0"){
+    var st=d0State(pr.km); if(!st) return null;
+    out={lat:st.lat, lon:st.lon, hdg:st.hdg, km:pr.km, pct:pr.km/(D0.total||1)};
+    out.ele=st.ele*OPT.exag+OPT.lift;
+    var ls=d0State(b.d0km); out.last={lat:ls.lat,lon:ls.lon}; out.trail=trailBetween("d0",b.d0km,pr.km);
+    where+=" · DAY 0 궤적 위";
+  }else{
+    out={lat:pr.lat, lon:pr.lon, hdg:pr.hdg, km:null, pct:null, ele:OPT.lift, last:{lat:b.lat,lon:b.lon}, trail:[]};
+    if(out.hdg===null && NAV.last && NAV.last.who===w && hav(NAV.last,out)>8) out.hdg=bearing(NAV.last,out);
+    if(!NAV.last || NAV.last.who!==w || hav(NAV.last,out)>8) NAV.last={who:w,lat:out.lat,lon:out.lon};
+  }
+  if(pr.rest) spdTxt=" · 휴식 중 (고정)"; else if(pr.resumed) spdTxt=" · 재출발 → +"+(pr.ahead*1000).toFixed(0)+" m";
+  out.sub=where+" · 수신 "+recv+spdTxt+(pr.stale?" · 오래돼 멈춤":"");
+  out.pred=pr;
+  return out;
+}
+function groundAt(lat,lon,fallback){
+  try{
+    var h=viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(lon,lat));
+    if(typeof h==="number" && isFinite(h)) return Math.max(h*OPT.exag+OPT.lift, fallback||0);
+  }catch(e){}
+  return fallback||0;
+}
+
+/* ── 주행 표지 (세로선 + 점 + 이름표) — 위치는 CallbackProperty 로 매 프레임 갱신 ── */
+var NAVP={base:null, top:null, text:""};
+function navEnts(){
+  if(ENT.nav.length) return;
+  var ds=viewer.entities;
+  var colProp=new Cesium.CallbackProperty(function(){
+    return Cesium.Color.fromCssColorString(WHO[NAV.who].c); }, false);
+  ENT.nav.push(ds.add({ name:"주행 위치",
+    show:false,
+    position:new Cesium.CallbackProperty(function(){ return NAVP.top; }, false),
+    polyline:{ positions:new Cesium.CallbackProperty(function(){
+        return NAVP.base ? [NAVP.base, NAVP.top] : []; }, false),
+      width:4, material:new Cesium.ColorMaterialProperty(colProp) },
+    label:{ text:new Cesium.CallbackProperty(function(){ return NAVP.text; }, false),
+      font:"700 15px 'IBM Plex Sans KR', sans-serif",
+      fillColor:Cesium.Color.WHITE, showBackground:true,
+      backgroundColor:new Cesium.CallbackProperty(function(){
+        return Cesium.Color.fromCssColorString(WHO[NAV.who].c).withAlpha(.95); }, false),
+      backgroundPadding:new Cesium.Cartesian2(11,7),
+      verticalOrigin:new Cesium.CallbackProperty(function(){ return OPT.map2d?Cesium.VerticalOrigin.TOP:Cesium.VerticalOrigin.BOTTOM; },false),
+      pixelOffset:new Cesium.CallbackProperty(function(){ return OPT.map2d?new Cesium.Cartesian2(0,30):new Cesium.Cartesian2(0,-6); },false),
+      disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
+  ENT.nav.push(ds.add({ show:false,
+    position:new Cesium.CallbackProperty(function(){ return NAVP.base; }, false),
+    point:{ pixelSize:new Cesium.CallbackProperty(function(){ return OPT.map2d?22:16; },false),
+      color:colProp, outlineColor:Cesium.Color.WHITE, outlineWidth:3,
+      disableDepthTestDistance:Number.POSITIVE_INFINITY } }));
+  /* 300 m 알림 반경 — 지면에 붙는 고리 */
+  ENT.nav.push(ds.add({ show:false, name:"알림 반경 300 m",
+    polyline:{ positions:new Cesium.CallbackProperty(function(){ return NAVP.ring||[]; }, false),
+      width:3, clampToGround:true,
+      material:new Cesium.PolylineDashMaterialProperty({
+        color:Cesium.Color.fromCssColorString("#F5B917").withAlpha(.9), dashLength:24 }) } }));
+  navPredEnts();
+}
+function navPredEnts(){
+  var ds=viewer.entities;
+  var V=Cesium.Color.fromCssColorString("#7C3AED");
+  ENT.nav.push(ds.add({ show:false, name:"수신 위치 → 추정 위치",
+    polyline:{ positions:new Cesium.CallbackProperty(function(){ return NAVP.trail||[]; }, false),
+      width:11, material:new Cesium.PolylineOutlineMaterialProperty({ color:V.withAlpha(.9), outlineColor:Cesium.Color.WHITE, outlineWidth:2 }),
+      depthFailMaterial:V.withAlpha(.6) } }));
+  ENT.nav.push(ds.add({ show:false, name:"마지막 수신 위치",
+    polyline:{ positions:new Cesium.CallbackProperty(function(){ return NAVP.pastRing||[]; }, false),
+      width:4, material:new Cesium.PolylineDashMaterialProperty({ color:V, gapColor:Cesium.Color.WHITE.withAlpha(.6), dashLength:14 }),
+      depthFailMaterial:V.withAlpha(.6) } }));
+}
+var WPX_R=300;   /* 알림 반경 (m) */
+function ringAround(lat,lon,rm,h){
+  var out=[], r=Math.PI/180, cl=Math.cos(lat*r);
+  for(var i=0;i<=48;i++){ var a=i/48*2*Math.PI;
+    out.push(lon+rm*Math.sin(a)/(111320*cl), lat+rm*Math.cos(a)/111320);
+    if(h!==undefined) out.push(h); }
+  return h!==undefined ? Cesium.Cartesian3.fromDegreesArrayHeights(out) : Cesium.Cartesian3.fromDegreesArray(out);
+}
+function navShow(on){ navEnts(); ENT.nav.forEach(function(e,i){ e.show = on && (i<2 || NAV.on); }); }
+/* NAV.src 나 사람이 바뀌면 예측 흔적을 지웁니다 */
+function navPredReset(){ NAVP.trail=[]; NAVP.pastRing=[]; NAVP.pastAt=null; }
+
+/* ── 카메라 ── */
+function navRange(){ return ZOOM_M[NAV.zi]; }
+function navCamera(s){
+  var range=navRange(), hd=NAV.hdg;
+  /* 자전거를 화면 아래쪽에 두려고 조금 앞을 바라봅니다 */
+  var ahead=offsetLL(s.lat,s.lon,hd,range*(OPT.map2d?0.22:(range>=16000?0.18:0.28)));
+  var gnd=groundAt(s.lat,s.lon,s.ele);
+  var target=Cesium.Cartesian3.fromDegrees(ahead[1],ahead[0],gnd);
+  var p0 = OPT.map2d ? -89 : (range>=16000 ? -70 : range>=4000 ? -58 : -46);   /* 2D 는 늘 위에서 */
+  var pitches=[p0, Math.min(p0-16,-80), -89], cam=viewer.camera;
+  for(var k=0;k<pitches.length;k++){
+    cam.lookAt(target, new Cesium.HeadingPitchRange(
+      Cesium.Math.toRadians(hd), Cesium.Math.toRadians(pitches[k]), range));
+    var cc=Cesium.Cartographic.fromCartesian(cam.positionWC);
+    var th=viewer.scene.globe.getHeight(cc);
+    if(typeof th!=="number" || cc.height > th+25) break;    /* 지형 아래로 안 들어가면 됨 */
+  }
+}
+function navTick(now){
+  if(!NAV.on && NAV.src!=="day0"){ navShow(false); return; }   /* 평소엔 실시간 표지는 drawLive 가 맡음 · 폰 GPS 는 주행 모드에서만 */
+  if(NAV.on && viewer.trackedEntity) viewer.trackedEntity=undefined;
+  var s=riderState();
+  if(!s){ navShow(false); setHudText("—", NAV.src==="gps" ? (GPS.err||"폰 GPS 를 잡는 중…") : "위치를 기다리는 중"); return; }
+  if(s.hdg===null||s.hdg===undefined) s.hdg = (NAV.hdg===null?0:NAV.hdg);
+  var dtF=Math.min(30, Math.max(1, (now-(NAV._tn||now))/16.7)); NAV._tn=now;      /* 화면 몇 번 분량이 지났나 — 4 Hz 에서도 같은 속도로 돌게 */
+  NAV.hdg = NAV.hdg===null ? s.hdg : lerpAngle(NAV.hdg, s.hdg, 1-Math.pow(1-0.12, dtF));
+  var gnd=groundAt(s.lat,s.lon,s.ele);
+  var tall = NAV.on ? Math.max(35, navRange()*0.22) : 600;
+  NAVP.base=Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+2);
+  NAVP.top =Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+tall);
+  NAV.cur={lat:s.lat,lon:s.lon};
+  if(!NAV.on && NAV.src==="day0" && D0.playing) pushLive(s, Date.now());
+  if(NAV.on && (!NAVP.ringAt || hav(NAVP.ringAt,s)>4)){ NAVP.ring=ringAround(s.lat,s.lon,WPX_R); NAVP.ringAt={lat:s.lat,lon:s.lon}; }
+  /* 예측 중이면 마지막 수신 자리(점선 원)와 덧칠 노선 */
+  if(NAV.on && s.last && s.pred && s.pred.ahead>0.005){
+    NAVP.trail=s.trail||[];
+    if(!NAVP.pastAt || hav(NAVP.pastAt,s.last)>2 || NAVP.pastR!==navRange()){
+      var lg=groundAt(s.last.lat,s.last.lon,s.ele);
+      NAVP.pastRing=ringAround(s.last.lat,s.last.lon,Math.max(14,navRange()*0.06), lg+3); NAVP.pastAt=s.last; NAVP.pastR=navRange(); }
+  }else{ NAVP.trail=[]; NAVP.pastRing=[]; NAVP.pastAt=null; }
+  NAVP.text=WHO[NAV.who].n+(s.km!==null&&s.km!==undefined?"  "+s.km.toFixed(1)+" km":"");
+  navShow(true);
+  if(NAV.on){
+    navCamera(s);
+    var sub=s.sub;
+    if(NAV.src==="day0"&&D0.hasTime&&s.time){
+      var e=Math.max(0,Math.round((s.time-D0.pts[0].t)/1000));
+      sub=fmtClock(s.time)+"  ·  경과 "+Math.floor(e/3600)+":"+String(Math.floor(e%3600/60)).padStart(2,"0")+":"+String(e%60).padStart(2,"0")
+         +"  ·  "+D0.speed+"×";
+    }
+    var pct = (s.pct!==null&&s.pct!==undefined) ? s.pct : (NAV.src==="day0"&&D0.total ? D0.km/D0.total : null);
+    setHudText((s.km!==null&&s.km!==undefined?s.km.toFixed(2)+" km":"— km")+(pct!==null?"  ("+Math.round(pct*100)+" %)":""), sub);
+    if(!HP._t || Date.now()-HP._t>500){ HP._t=Date.now(); hudProgress(s.km, pct); }
+    var n=$("hnorth"); if(n) n.style.transform="rotate("+(-NAV.hdg)+"deg)";
+    if(NAV.src==="gps" || NAV.src==="day0") pushLive(s, Date.now());
+    hudLiveLabel();
+    wpxRender(false);
+    if(!PLOG._t || Date.now()-PLOG._t>1000){ PLOG._t=Date.now(); plogStat(); }
+  }
+}
+function fmtClock(ms){ var d=new Date(ms); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function setHudText(a,b){ var k=$("hkm"), s=$("hsub"); if(k) k.textContent=a; if(s) s.textContent=b; BLK.km=(a&&a!=="—")?a.replace(/\s+/g," "):""; }
+
+/* 한 개의 rAF 루프 — 주행 모드거나 DAY 0 재생 중일 때만 돕니다 */
+var LOOP=null;
+/* 주행 모드(폰 GPS)에서는 초당 4번만 계산 — 위치는 2초마다 바뀌는데 매 화면(초당 60번)마다 계산하던 것을 줄여 배터리 절약 (10/5)
+   DAY 0 재생 중에는 부드럽게 보이도록 예전처럼 매 화면 */
+var LOOP_T=null;
+function ensureLoop(){
+  if(LOOP || LOOP_T) return;
+  var step=function(now){
+    LOOP=null; LOOP_T=null;
+    if(D0.playing) d0Advance(now);
+    navTick(now);
+    if(D0.playing) syncD0UI(true);
+    if(D0.playing){ LOOP=requestAnimationFrame(step); }
+    else if(NAV.on){ LOOP_T=setTimeout(function(){ step(performance.now()); }, 250); }
+  };
+  LOOP=requestAnimationFrame(step);
+}
+
+/* ── 주행 모드 켜고 끄기 ── */
+function setNav(on){
+  on=!!on; if(on===NAV.on) return;
+  NAV.on=on;
+  var ssc=viewer.scene.screenSpaceCameraController;
+  ssc.enableInputs=!on;                         /* 손가락 제스처 전부 차단 — 줌은 ＋ − 만 */
+  ["enableRotate","enableTranslate","enableZoom","enableTilt","enableLook"].forEach(function(k){ ssc[k]=!on; });
+  viewer.trackedEntity=undefined; viewer.selectedEntity=undefined;
+  document.body.classList.toggle("navmode",on);
+  var c=$("cNav"); if(c) c.checked=on;
+  if(on){
+    NAV.hdg=null; NAV.dispKm=null; NAV.last=null;
+    var def = (!LIVE_ENABLED || (GPS_ENABLED && NAV.posMode==="gps")) ? "gps" : "live";
+    if(!D0.pts.length || NAV.src!=="day0") NAV.src=def;
+    if(NAV.src==="gps") gpsStart();
+    if(NAV.src==="live"||NAV.src==="gps") plogStart();
+    if(OPT.live) liveTimerStart();
+    if(LIVE_ENABLED && NAV.src==="live" && !OPT.live){ var cl=$("cLive"); if(cl){ cl.checked=true; cl.dispatchEvent(new Event("change")); } }
+    if(NAV.src==="day0" && !D0.playing) d0Play(true);
+    navPower(true);
+    syncHud(); ensureLoop();
+  }else{
+    viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+    navPower(false); blkSet(false);
+    NAV.hdg=null; gpsStop(); plogEnd(); if(OPT.live) liveTimerStart();
+    /* 날짜 노선을 재생하던 중이었으면 기억해 둔 DAY 0 GPX 로 되돌립니다 */
+    if(D0.day){ D0.playing=false; if(!restoreDay0()) clearDay0(); WPX.key=""; }
+    if(!D0.pts.length) navShow(false);
+    drawLive();
+    syncD0UI();
+  }
+}
+/* 주행 모드 배터리 절약 (10/5 BIN: 1시간 52분에 96 → 12 %)
+   폰 GPS 는 2초마다 한 번 바뀌는데 3D 지도는 초당 24번 그리고 있었습니다.
+   주행 중에는 초당 6번 · 화면 해상도도 낮춥니다. 주행 끝이면 원래대로. */
+/* ── 🌙 화면 끄기 (검은 화면) ──
+   웹 페이지는 폰 화면을 잠그면 GPS · 음성이 멈춥니다(아이폰 규칙). 그래서 화면은 켜 둔 채 검게 칠하고
+   3D 지도 그리기를 멈춥니다. 위치 계산 · 명소 · 회전 음성은 계속. 누르면 20초 동안 지도가 보였다가 다시 검게. */
+var BLK={on:false, wakeT:null};
+function blkSet(on){
+  BLK.on=!!on; clearTimeout(BLK.wakeT);
+  var b=$("hblack"); if(!b) return;
+  b.classList.toggle("hide", !BLK.on);
+  if(viewer) viewer.useDefaultRenderLoop = !BLK.on;
+  var btn=$("hblk"); if(btn) btn.textContent="🌙 화면 끄기";   /* 켜기는 검은 화면을 톡 치면 됨 */
+  if(BLK.on && WPX && !WPX.voice){ var v=$("hwpv"); if(v && !v.checked){ v.checked=true; WPX.voice=true; wpxSay("화면을 끕니다. 음성으로 안내합니다"); } }
+}
+function blkWake(){
+  if(!BLK.on) return;
+  $("hblack").classList.add("hide"); if(viewer) viewer.useDefaultRenderLoop=true;
+  clearTimeout(BLK.wakeT);
+  BLK.wakeT=setTimeout(function(){ if(BLK.on && NAV.on){ $("hblack").classList.remove("hide"); if(viewer) viewer.useDefaultRenderLoop=false; } }, 20000);
+}
+/* 기온 — 폰에는 웹 페이지가 읽을 수 있는 온도계가 없어서, 지금 GPS 자리의 기상 기온(Open-Meteo)을 10분마다 받아 씀 */
+var TEMP={t:null, at:0, lat:null, lon:null, busy:false};
+function blkTemp(){
+  var el=$("bkTemp"); if(!el || !BLK.on) return;
+  /* 폰 GPS 가 없을 때(DAY 0 다시 보기 · 실시간 보기)는 화면에 보이는 현재 위치로 (10/17: 집에서 시험할 때 날씨가 비던 문제) */
+  var f=(GPS.fix && Date.now()-GPS.fix.at<120000) ? GPS.fix : (NAV.cur || GPS.fix), now=Date.now();
+  if(f && typeof f.lat==="number" && !TEMP.busy && (now-TEMP.at>600000 || (TEMP.lat!==null && hav({lat:TEMP.lat,lon:TEMP.lon},f)>5000))){
+    TEMP.busy=true;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude="+f.lat.toFixed(3)+"&longitude="+f.lon.toFixed(3)+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh")
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j&&j.current&&typeof j.current.temperature_2m==="number"){ TEMP.t=j.current.temperature_2m; TEMP.ws=j.current.wind_speed_10m; TEMP.wd=j.current.wind_direction_10m; TEMP.rh=j.current.relative_humidity_2m; TEMP.at=Date.now(); TEMP.lat=f.lat; TEMP.lon=f.lon; } })
+      .catch(function(){}).then(function(){ TEMP.busy=false; });
+  }
+  var h = TEMP.t===null ? "" : Math.round(TEMP.t)+'<span class="u">°C</span>';
+  if(el._h!==h){ el._h=h; el.innerHTML=h; BLK.dirty=true; }
+  blkWind();   /* 바람 · 습도도 같은 4 Hz 박자로 (10/17: 예전엔 명소 갱신 때만 불려서 안 보였음) */
+}
+/* 다음 명소 (검은 화면, 10/10 BIN·JIN) — 거리 제한 없이 항상 다음 명소까지 남은 거리.
+   명소를 지나 "지나쳤습니다" 음성(30 m 지난 뒤)이 나오기 전까지는 -10 m, -20 m 로 보이고, 그 뒤 다음 명소로 바뀜.
+   1 km 이상은 12.34 km (10 m 단위), 그 아래는 980 m. 이름은 한글 부분만, 명소가 있는 쪽에 그림 화살표 하나 */
+function poiKo(w){
+  var has=function(t){ return /[\uAC00-\uD7A3]/.test(t||""); };
+  var t = has(w.name) ? w.name : (has(w.cmt) ? w.cmt : (w.cmt||w.name||""));
+  if(has(t)) t=t.replace(/\([^)]*\)/g,function(x){ return has(x)?x:""; })
+               .split(/\s+/).filter(function(x){ return !/^[A-Za-zÀ-ÿ'’.\-]+$/.test(x); }).join(" ");
+  return t.replace(/\s*·\s*$/,"").replace(/^\s*·\s*/,"").trim();
+}
+var POI_AR={
+  L:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 L19 3 L15 12 L19 21 Z" fill="currentColor"/></svg>',
+  R:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12 L5 3 L9 12 L5 21 Z" fill="currentColor"/></svg>'};
+function blkPoi(cur, up){
+  var el=$("bkPoi"); if(!el || !BLK.on) return;
+  var w=(cur!==null && cur!==undefined && up && up.length) ? up[0] : null, h="";
+  if(w){
+    var a=Math.round((w.km-cur)*100)*10, ds;                  /* 10 m 단위 */
+    if(Math.abs(a)>=1000) ds='<span>'+(a/1000).toFixed(2)+'</span><span class="u">km</span>';
+    else ds='<span>'+(a<0?"−":"")+Math.abs(a)+'</span><span class="u">m</span>';
+    var nm='<span>'+esc(poiKo(w))+'</span>';
+    var lab = w.side>0 ? POI_AR.L+nm : nm+POI_AR.R;
+    h='<span class="pd">'+ds+'</span><span class="pn">'+lab+'</span>';
+  }
+  if(el._h!==h){ el._h=h; el.innerHTML=h; BLK.dirty=true; }
+}
+/* 바람 (10/17) — Open-Meteo 의 바람 방향은 "불어오는 쪽"(북=0°, 시계 방향). 내 진행 방향(NAV.hdg)을 빼면
+   0° = 앞에서 오는 맞바람(화살표가 원 위에서 아래로), 180° = 뒤에서 미는 뒷바람(아래에서 위로) */
+function blkWind(){
+  var el=$("bkWind"); if(!el || !BLK.on) return;
+  var h="";
+  if(typeof TEMP.ws==="number" && typeof TEMP.wd==="number"){
+    var hd = (NAV.hdg===null||NAV.hdg===undefined) ? 0 : NAV.hdg;
+    var rel = Math.round((((TEMP.wd-hd)%360)+360)%360/5)*5;          /* 5° 단위로만 다시 그림 */
+    var sp = Math.round(TEMP.ws);
+    h='<svg viewBox="0 0 140 140" aria-label="바람 '+sp+' km/h">'
+     +'<circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="5"/>'
+     /* 진북 (11/29) — 원 위의 빨간 점. 화면 위 = 내 진행 방향이므로 -진행방향 만큼 돌리면 항상 북극을 가리킴. 점 둘레는 검게 비워 원 선과 떨어뜨림 */
+     +'<g transform="rotate('+(-Math.round(hd))+' 70 70)"><circle cx="70" cy="8" r="14" fill="#000"/><circle cx="70" cy="8" r="7" fill="#E53935"/></g>'
+     +(sp>0?(function(){
+       /* 11/29: 20 km/h 부터 화살표가 바람에 비례해 굵고 길어짐 — 20→1.0배, 45 km/h 에서 1.6배로 상한 (원 안 글자·원 밖 속도/습도와 안 겹치게) */
+       var k=Math.max(1, Math.min(1.6, 1+(sp-20)/25*0.6));
+       var hw=16*k, tip=28+10*(k-1), sw=11*k, shaft=10+8*(k-1);
+       return '<g transform="rotate('+rel+' 70 70)">'
+       /* 검은 테두리 먼저 (원 선과 화살표를 갈라 줌) → 그 위에 분홍 화살표 */
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="#000" stroke-width="'+(sw+8)+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
+       +'<path d="M70 -10 L70 '+shaft+'" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round"/>'
+       +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>'; })():'')
+     +'<text class="ws" x="70" y="78" text-anchor="middle">'+sp+'</text>'
+     +'<text class="wu" x="70" y="100" text-anchor="middle">km/h</text></svg>';
+  }
+  var sv=spdNow();
+  if(sv!==null && NAV.src==="gps"){
+    h+='<div class="bk-spd" aria-label="속도 '+Math.round(sv)+' km/h"><span>'+Math.round(sv)+'</span><span class="u">km/h</span></div>';
+  }
+  if(typeof TEMP.rh==="number"){
+    h+='<div class="bk-hum" aria-label="습도 '+Math.round(TEMP.rh)+' %">'
+      +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 5.5 10.6 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 10.6 15 7 12 2.5Z" fill="currentColor"/>'
+      +'<path d="M9 15.2a3.2 3.2 0 0 0 2.6 3" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/></svg>'
+      +'<span>'+Math.round(TEMP.rh)+'<span class="u">%</span></span></div>';
+  }
+  if(el._h!==h){ el._h=h; el.innerHTML=h; BLK.dirty=true; }
+}
+/* 글자 넘침 막기 (10/17) — 평소 크기는 그대로. 폰의 글자 확대 설정 등으로 글이 제 칸(회전 12 · 명소 24 · 바람 26 ·
+   거리 26 · 기온 12 %)을 넘거나 옆으로 잘릴 때만 그 칸 글자를 딱 맞을 만큼 줄입니다. 내용이 바뀔 때만 계산 */
+var BLK_ROWS=[12,24,26,26,12];
+function blkFitAll(force){
+  if(!BLK.on || (!BLK.dirty && !force)) return; BLK.dirty=false;
+  var b=$("hblack"); if(!b || b.classList.contains("hide")) { BLK.dirty=true; return; }
+  var H=b.clientHeight, kids=b.children, tot=BLK_ROWS.reduce(function(a,c){return a+c;},0);
+  for(var i=0;i<kids.length && i<BLK_ROWS.length;i++){
+    var el=kids[i]; if(el.id==="bkWind") continue;            /* 바람 원은 화면 높이에 맞춰 이미 줄어듦 */
+    el.style.fontSize=""; if(!el.innerHTML) continue;
+    var avail=H*BLK_ROWS[i]/tot - 4, fs0=parseFloat(getComputedStyle(el).fontSize), k=1;
+    for(var r=0;r<4;r++){
+      var sh=el.scrollHeight, cw=el.clientWidth, sw=el.scrollWidth;
+      var kk=Math.min(1, avail/Math.max(1,sh), cw/Math.max(1,sw));
+      if(kk>=0.99) break;
+      k*=kk*0.98; el.style.fontSize=(fs0*k).toFixed(1)+"px";
+    }
+  }
+}
+window.addEventListener("resize",function(){ BLK.dirty=true; blkFitAll(); });
+function blkTurn(nxt, m){
+  if(!BLK.on) return;
+  var t=$("bkTurn"), k=$("bkKm"); if(!t) return;
+  var dm=fmtM(m), dmm=dm.match(/^([\d.,]+)\s*(\S+)$/);
+  var dh=dmm ? '<span class="num">'+dmm[1]+'</span><span class="u">'+dmm[2]+'</span>' : dm;
+  var h = nxt ? turnGlyph(nxt, nxt.km-m/1000)+'<span>'+dh+' '+turnTextHtml(nxt.ang)+'</span>' : '';
+  if(t._h!==h){ t._h=h; t.innerHTML=h; BLK.dirty=true; }
+  /* 글자가 2배라 한 줄에 다 안 들어감 — "22.42 km" / "90 %" 두 줄로 */
+  var kt=BLK.km||"", mm=kt.match(/^(.*?)\s*\((.*)\)\s*$/);
+  var un=function(t){ var q=String(t).match(/^([\d.,]+)\s*(.*)$/); return q ? esc(q[1])+(q[2]?'<span class="u">'+esc(q[2])+'</span>':'') : esc(t); };
+  var kh=mm ? un(mm[1])+'<small>'+un(mm[2])+'</small>' : un(kt);
+  blkTemp();
+  if(k._h!==kh){ k._h=kh; k.innerHTML=kh; BLK.dirty=true; }
+  blkFitAll();
+}
+/* 주행 모드에서는 지도 위 글자(명소 이름 · BIN/JIN 표지 · DAY 표시)를 모두 숨김 — 위성 사진 위에서 잘 안 보여서 (10/5)
+   주행 중 새로 생긴 표지도 3초마다 다시 숨기고, 주행 끝이면 되돌립니다 */
+var LBL={timer:null};
+function navLabels(hide){
+  if(!viewer) return;
+  var each=function(ents){ ents.values.forEach(function(e){ if(!e.label) return;
+    if(hide){ if(!e._lblHid){ e._lblHid=true; e._lblWas=e.label.show; } e.label.show=false; }
+    else if(e._lblHid){ e.label.show=(e._lblWas===undefined?true:e._lblWas); e._lblHid=false; } }); };
+  each(viewer.entities);
+  for(var i=0;i<viewer.dataSources.length;i++) each(viewer.dataSources.get(i).entities);
+}
+function navPower(on){
+  if(!viewer) return;
+  clearInterval(LBL.timer); LBL.timer=null;
+  navLabels(on);
+  if(on) LBL.timer=setInterval(function(){ if(NAV.on) navLabels(true); }, 3000);
+  if(on){ var dpr=window.devicePixelRatio||1;
+    viewer.targetFrameRate = 6;
+    viewer.resolutionScale = Math.min(1, 1.2/dpr);
+    viewer.scene.globe.maximumScreenSpaceError = 4; }
+  else setEco(OPT.eco);
+}
+/* 화면 절전 — 발열의 대부분은 WebGL 이 초당 60번 그리는 데서 나옵니다 */
+function setEco(on){
+  OPT.eco=!!on;
+  try{ localStorage.setItem("caminoEco",OPT.eco?"1":"0"); }catch(e){}
+  if(!viewer) return;
+  var sc=viewer.scene, dpr=window.devicePixelRatio||1;
+  viewer.targetFrameRate = OPT.eco ? 24 : undefined;
+  viewer.resolutionScale = OPT.eco ? Math.min(1, 1.6/dpr) : 1;   /* 3배 화면이면 0.53, 2배면 0.8 */
+  sc.globe.maximumScreenSpaceError = OPT.eco ? 3 : 2;            /* 타일을 덜 불러옴 */
+  sc.fog.enabled = !OPT.eco;
+  sc.skyAtmosphere.show = !OPT.eco;
+  sc.globe.showGroundAtmosphere = !OPT.eco;
+  sc.postProcessStages.fxaa.enabled = !OPT.eco;
+  sc.globe.tileCacheSize = OPT.eco ? 60 : 100;
+}
+/* 바탕 지도 — "map" 은 OpenStreetMap 이 그린 지도, "sat" 은 Cesium ion 위성 사진 */
+function setBase(kind){
+  OPT.base = kind==="sat" ? "sat" : "map";
+  try{ localStorage.setItem("caminoBase",OPT.base); }catch(e){}
+  document.querySelectorAll("[data-base]").forEach(function(b){ b.classList.toggle("on", b.dataset.base===OPT.base); });
+  if(!viewer) return;
+  var L=viewer.imageryLayers;
+  var add=function(prov){ L.removeAll(); L.addImageryProvider(prov); };
+  if(OPT.base==="map"){
+    add(new Cesium.OpenStreetMapImageryProvider({ url:"https://tile.openstreetmap.org/",
+      credit:"© OpenStreetMap contributors" }));
+  }else{
+    Cesium.createWorldImageryAsync().then(add).catch(function(){
+      add(new Cesium.OpenStreetMapImageryProvider({ url:"https://tile.openstreetmap.org/" })); });
+  }
+}
+/* 2D 지도 = 위에서 똑바로 내려다보는 카메라. 위쪽이 진행 방향인 주행 모드는 그대로 됩니다.
+   (Cesium 의 진짜 2D 장면은 지도를 돌릴 수 없어 쓰지 않습니다) */
+function setMap2d(on){
+  OPT.map2d=!!on;
+  try{ localStorage.setItem("caminoMap2d", OPT.map2d?"1":"0"); }catch(e){}
+  document.querySelectorAll("[data-map]").forEach(function(b){ b.classList.toggle("on", (b.dataset.map==="2d")===OPT.map2d); });
+  if(!NAV.on){
+    /* 지금 보고 있는 곳을 그대로 두고 각도만 바꿉니다 */
+    var c=viewer.camera, pick=c.pickEllipsoid(new Cesium.Cartesian2(viewer.canvas.clientWidth/2, viewer.canvas.clientHeight/2));
+    if(pick){ var dist=Cesium.Cartesian3.distance(c.positionWC,pick);
+      c.flyToBoundingSphere(new Cesium.BoundingSphere(pick,1),{duration:.8,
+        offset:new Cesium.HeadingPitchRange(OPT.map2d?0:c.heading, Cesium.Math.toRadians(OPT.map2d?-89:-45), dist)}); }
+  }
+}
+function setPosMode(m){
+  NAV.posMode = m==="gps" ? "gps" : "server";
+  try{ localStorage.setItem("caminoPosMode",NAV.posMode); }catch(e){}
+  document.querySelectorAll("[data-mode]").forEach(function(b){ b.classList.toggle("on", b.dataset.mode===NAV.posMode); });
+  if(NAV.on && NAV.src!=="day0"){ NAV.src = NAV.posMode==="gps" ? "gps" : "live"; NAV.hdg=null; WPX.key="";
+    if(NAV.src==="gps") gpsStart(); else gpsStop(); syncHud(); }
+}
+function setWho(w){
+  if(!WHO[w]) return;
+  if(PLOG.s && PLOG.s.who!==w){ plogEnd(); }
+  var prevWho=NAV.who;
+  NAV.who=w; NAV.hdg=null; NAV.dispKm=null; NAV.last=null; navPredReset();
+  if(prevWho!==w && !D0.day){ D0.playing=false; if(!restoreDay0()){ D0.pts=[]; D0.cum=[]; D0.total=0; D0.km=0; D0.name=""; D0.wpts=[]; if(viewer) drawDay0(); renderStats(); } WPX.key=""; }
+  if(NAV.on && (NAV.src==="live"||NAV.src==="gps") && !PLOG.s) plogStart();
+  try{ localStorage.setItem("caminoNavWho",w); }catch(e){}
+  document.querySelectorAll("[data-who]").forEach(function(b){ b.classList.toggle("on", b.dataset.who===w); });
+  drawLive();
+  if(NAV.on||D0.pts.length) ensureLoop();
+}
+function setZoom(d){
+  NAV.zi=Math.max(0,Math.min(ZOOM_M.length-1,NAV.zi+d));
+  var l=$("hzlv"); if(l) l.textContent=navRange()>=1000?(navRange()/1000)+" km":navRange()+" m";
+  var zi=$("hzin"), zo=$("hzout");     /* 끝단에서도 단추는 그대로 두고 살짝만 흐리게 */
+  if(zi) zi.style.opacity=NAV.zi===0?".55":"";
+  /* 60 m 에서는 표지가 카메라를 가리지 않게 세로선을 짧게 — navTick 의 tall 계산이 range 를 따릅니다 */
+  if(zo) zo.style.opacity=NAV.zi===ZOOM_M.length-1?".55":"";
+}
+function wpxCollapse(){ WPX.open=false; var p=$("hwpp"), b=$("hwp"); if(p) p.classList.add("hide"); if(b) b.classList.remove("on"); }
+function syncHud(){
+  wpxCollapse(); navPredReset();
+  var has=D0.pts.length>0;
+  $("hbot").classList.remove("hide");                 /* 출처 전환은 늘 보입니다 */
+  $("hud").classList.add("has-bot");
+  $("hsrc0").style.display = has ? "" : "none";
+  $("hsrcG").style.display = GPS_ENABLED ? "" : "none";
+  $("hsrcL").style.display = LIVE_ENABLED ? "" : "none";
+  $("hsrcG").classList.toggle("on",NAV.src==="gps");
+  $("hsrc0").classList.toggle("on",NAV.src==="day0");
+  $("hsrc0").textContent=(D0.day?"DAY "+D0.day+" 재생":"DAY 0 시험");
+  $("hsrcL").classList.toggle("on",NAV.src==="live");
+  hudLiveLabel(); restUI();
+  $("hplay").style.display = NAV.src==="day0" ? "" : "none";
+  document.querySelectorAll("[data-who]").forEach(function(b){ b.classList.toggle("on", b.dataset.who===NAV.who); });
+  setZoom(0);
+  syncD0UI();
+}
+/* 통계 카드와 HUD 의 재생 조작부를 같은 값으로 맞춥니다 */
+function syncD0UI(light){
+  var pct=D0.total? Math.round(D0.km/D0.total*1000) : 0, kmt=D0.km.toFixed(1)+" km";
+  ["hsl","d0sl"].forEach(function(id){ var e=$(id); if(e && document.activeElement!==e) e.value=pct; });
+  ["hpos","d0pos"].forEach(function(id){ var e=$(id); if(e) e.textContent=kmt; });
+  ["hpp","d0pp"].forEach(function(id){ var e=$(id); if(e) e.textContent=D0.playing?"❚❚":"▶"; });
+  if(light) return;
+  ["hspd","d0spd"].forEach(function(id){ var e=$(id); if(e) e.value=String(D0.speed); });
+}
+/* 아래 띠 "실시간 위치 · N분 전" — 위 띠와 같은 값이 되도록 매초 새로 씁니다 */
+var _hudLbl="";
+function hudLiveLabel(){
+  var b=$("hsrcL"); if(!b) return;
+  var lv=LIVE[NAV.who], t="서버"+(lv&&lv.at?" · "+agoText(lv.at).replace(/\s*\(.*$/,""):"");
+  if(t!==_hudLbl){ _hudLbl=t; b.textContent=t; }
+  /* 폰 GPS 단추에 상태 — 켜져 있으면 정확도, 문제가 있으면 짧게 */
+  var g=$("hsrcG"); if(g){ var gt="📍 폰 GPS";
+    if(NAV.src==="gps"){ if(GPS.err) gt="⚠ GPS 권한"; else if(GPS.fix) gt="📍 GPS ±"+Math.round(GPS.fix.acc||0)+"m"; else gt="📍 GPS 찾는 중"; }
+    if(g.textContent!==gt) g.textContent=gt; }
+}
+function setupHud(){
+  document.querySelectorAll("#hud [data-who]").forEach(function(b){
+    b.addEventListener("click",function(){ setWho(b.dataset.who===NAV.who ? (NAV.who==="bin"?"jin":"bin") : b.dataset.who); }); });
+  on("hblk","click",function(){ blkSet(true); });             /* 잠깐 깨운 상태에서 누르면 바로 다시 검게 */
+  /* 검은 화면 손짓 (10/17 빗방울 대책) — 한 번 톡은 무시.
+     · 두 번 톡 (0.5초 안, 같은 자리 60 px 안, 각각 0.35초 안에 뗌) → 20초 동안 지도
+     · 2초 길게 누름 (움직임 20 px 안) → 화면 끄기 끝
+     · 손가락이 두 개 이상 동시에 닿으면(물이 번지면 흔함) 그 손짓 전체를 버림 */
+  (function(){ var b=$("hblack"); if(!b) return;
+    var act={}, n=0, spoiled=false, hold=null, last=null, x0=0, y0=0, t0=0;
+    var cancelHold=function(){ if(hold){ clearTimeout(hold); hold=null; } };
+    b.addEventListener("pointerdown",function(e){
+      act[e.pointerId]=1; n++;
+      if(n>1){ spoiled=true; cancelHold(); last=null; return; }
+      spoiled=false; x0=e.clientX; y0=e.clientY; t0=Date.now();
+      hold=setTimeout(function(){ hold=null; if(!spoiled){ spoiled=true; last=null; blkSet(false); wpxBeep(1); } }, 2000);
+    });
+    b.addEventListener("pointermove",function(e){ if(act[e.pointerId] && Math.hypot(e.clientX-x0,e.clientY-y0)>20){ spoiled=true; cancelHold(); } });
+    var up=function(e){
+      if(!act[e.pointerId]) return; delete act[e.pointerId]; n=Math.max(0,n-1);
+      cancelHold(); if(n>0) return;
+      var now=Date.now(), ok=!spoiled && e.type==="pointerup" && now-t0<=350;
+      if(!ok){ last=null; return; }
+      if(last && now-last.t<=500 && Math.hypot(x0-last.x,y0-last.y)<=60){ last=null; blkWake(); }
+      else last={t:now, x:x0, y:y0};
+    };
+    b.addEventListener("pointerup",up); b.addEventListener("pointercancel",up);
+    b.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+    b.style.touchAction="none"; })();
+  on("hztog","click",function(){ var z=$("hzoomw"), open=!z.classList.toggle("hide"); this.classList.toggle("open",open); this.textContent=open?"›":"‹"; });
+  on("hexit","click",function(){ setNav(false); });
+  on("hrest","click",restToggle);
+  /* "여기예요" — 띠는 1초 남짓마다 새로 그려져 단추도 새로 생깁니다. click 은 손가락을 떼는 순간에
+     단추가 바뀌어 있으면 사라져서(10/3 JIN: 25곳 중 12곳만 기록) 손가락이 닿는 순간(pointerdown)에 기록 */
+  (function(){ var hb=$("hwpb"); if(!hb) return;
+    var fire=function(e){ var t=e.target&&e.target.closest&&e.target.closest("[data-here]"); if(!t) return;
+      e.preventDefault(); e.stopPropagation(); plogMark(); };
+    if(window.PointerEvent) hb.addEventListener("pointerdown",fire); else hb.addEventListener("touchstart",fire,{passive:false});
+    hb.addEventListener("click",function(e){ if(e.target&&e.target.closest&&e.target.closest("[data-here]")) e.preventDefault(); }); })();
+  setInterval(restUI, 1000);
+  on("hzin","click",function(){ setZoom(-1); });
+  on("hzout","click",function(){ setZoom(1); });
+  on("hsrc0","click",function(){ NAV.src="day0"; NAV.hdg=null; gpsStop(); plogEnd(); if(OPT.live) liveTimerStart(); if(!D0.playing) d0Play(true); syncHud(); });
+  on("hwp","click",function(){ WPX.open=!WPX.open; $("hwpp").classList.toggle("hide",!WPX.open); $("hwp").classList.toggle("on",WPX.open); wpxRender(true); });
+  on("hwpv","change",function(){ WPX.voice=$("hwpv").checked; if(WPX.voice) wpxSay("음성 안내를 켰습니다"); });
+  var hp=$("hpush"); if(hp){ hp.checked=PUSH.on; hp.addEventListener("change",function(){ PUSH.on=hp.checked; PUSH.at=0; try{ localStorage.setItem("navPush",PUSH.on?"1":"0"); }catch(e){} pushStat(PUSH.on?"켬":"끔"); }); }
+  on("hsrcG","click",function(){ NAV.src="gps"; NAV.hdg=null; WPX.key=""; gpsStart(); if(!PLOG.s) plogStart(); setPosMode("gps"); syncHud(); });
+  on("hsrcL","click",function(){ NAV.src="live"; NAV.hdg=null; NAV.dispKm=null; gpsStop(); plogStart(); if(OPT.live) liveTimerStart();
+    if(!OPT.live){ var cl=$("cLive"); if(cl){ cl.checked=true; cl.dispatchEvent(new Event("change")); } }
+    syncHud(); });
+  on("hpp","click",function(){ d0Play(!D0.playing); });
+  on("hsl","input",function(){ d0Seek($("hsl").value/1000*D0.total); });
+  on("hspd","change",function(){ d0SetSpeed($("hspd").value); });
+  try{ var w=localStorage.getItem("caminoNavWho"); if(w&&WHO[w]) setWho(w); }catch(e){}
+  try{ var pm=localStorage.getItem("caminoPosMode"); if(pm) setPosMode(pm); }catch(e){}
+  setZoom(0);
+}
+
+/* ══════════ 다음 회전 안내 ══════════
+   궤적을 10 m 간격으로 다시 찍어 30 m 앞뒤 방향 변화가 40° 넘는 곳을 "회전"으로 잡습니다. 궤적이 바뀔 때 한 번만. */
+var TURNS={list:[], key:"", show:[]};
+/* 회전 안내는 "갈림길에서 방향을 바꾸는 곳" 에만 (JIN 피드백 9/26)
+   1. 모양: 앞 20~60 m 와 뒤 20~60 m 의 방향 차가 60° 이상이고, 그 앞뒤 구간은 각각 곧아야(25° 미만) 함
+      → 한 길이 크게 휘어 도는 굽이(강변 자전거길 등)는 앞뒤가 계속 휘므로 빠짐. "살짝" 안내는 없앰.
+   2. 길 지도(OpenStreetMap)로 그 자리에 실제로 길이 셋 이상 만나는지 확인 — 되면 갈림길만 남김.
+      지도를 못 받으면(오프라인) 1번 모양만으로. 결과는 궤적마다 저장해 두고 다시 묻지 않음.
+   3. 유턴(150° 이상 · 회차 지점)은 늘 안내. */
+var TURN_MIN=60, TURN_STRAIGHT=25;
+function turnsBuild(tr){
+  if(!tr){ TURNS.list=[]; TURNS.show=[]; TURNS.key=""; return; }
+  if(TURNS.key===tr.key) return;
+  TURNS.key=tr.key; TURNS.list=[]; TURNS.show=[];
+  var pts=tr.pts, cum=tr.cum, n=pts.length; if(n<3) return;
+  if(cum[n-1]*1000/n > 60) return;              /* 점 간격이 60 m 넘게 성기면(노선 색인) 회전을 잡을 수 없음 */
+  var samp=[], k=0, i=0, total=cum[n-1];
+  while(k<=total){ while(i<n-2 && cum[i+1]<k) i++;
+    var t=(k-cum[i])/((cum[i+1]-cum[i])||1e-9); samp.push({km:k, lat:pts[i].lat+(pts[i+1].lat-pts[i].lat)*t, lon:pts[i].lon+(pts[i+1].lon-pts[i].lon)*t}); k+=0.01; }
+  var S=samp, hb=function(a,b){ return bearing(S[a],S[b]); }, ad=function(x,y){ return ((y-x+540)%360)-180; };
+  /* 10/5 BIN: 유턴 바로 뒤 우회전을 놓치고 다음 회전을 보여 줌 —
+     유턴 · 연속 회전 옆에서는 "앞뒤가 곧다" 조건이 깨져서 버려졌음.
+     · 80° 넘는 회전은 곧음 조건 없이 받음 (강변 굽이는 ±60 m 안에서 80° 를 넘지 않음)
+     · 60~80° 는 곧음 조건을 보되, 창 안에서 조건을 만족하는 자리를 찾음
+     · 유턴 뒤에는 간격을 50 m 만 띄움 */
+  for(var j=10;j<S.length-10;j++){
+    var d=ad(hb(j-6,j-2),hb(j+2,j+6)); if(Math.abs(d)<TURN_MIN) continue;
+    var best=j, bd=d, okq=-1, okd=0;
+    for(var q=j;q<Math.min(S.length-10,j+6);q++){
+      var d2=ad(hb(q-6,q-2),hb(q+2,q+6)); if(Math.abs(d2)>Math.abs(bd)){ bd=d2; best=q; }
+      var pr2=Math.abs(ad(hb(q-10,q-6),hb(q-6,q-2))), po2=Math.abs(ad(hb(q+2,q+6),hb(q+6,q+10)));
+      if(Math.abs(d2)>=TURN_MIN && pr2<TURN_STRAIGHT && po2<TURN_STRAIGHT && Math.abs(d2)>Math.abs(okd)){ okq=q; okd=d2; }
+    }
+    var last=TURNS.list[TURNS.list.length-1], at=-1, ang=0;
+    if(Math.abs(bd)>=80){ at=best; ang=bd; } else if(okq>=0){ at=okq; ang=okd; }
+    if(at>=0){
+      var gap=(last && Math.abs(last.ang)>=150 && Math.abs(ang)<120) ? 0.05 : 0.08;   /* 유턴 꼬리가 또 유턴으로 잡히지 않게 */
+      if(!last || S[at].km-last.km>gap) TURNS.list.push(mk(at,ang));
+    }
+    j=best+4;
+  }
+  function mk(ix,ang){ var shape=samp.slice(Math.max(0,ix-7), Math.min(samp.length,ix+8));
+    return {km:samp[ix].km, ang:Math.round(ang), shape:shape, hin:bearing(samp[Math.max(0,ix-3)],samp[ix]), lat:samp[ix].lat, lon:samp[ix].lon, jx:null}; }
+  turnsFilter();
+  turnsJunction(tr.key);
+}
+/* 길 지도(OSM) 확인은 60~80° 회전에만 — 80° 넘는 회전은 늘 안내.
+   (10/5 BIN: 같은 갈림길을 여러 바퀴 도는 코스에서 회전점이 몇 m 씩 다르게 잡혀
+    어떤 바퀴는 갈림길 25 m 안, 어떤 바퀴는 밖 → 한 번은 안내하고 한 번은 빠짐)
+   같은 자리(30 m 안)의 회전 중 하나라도 갈림길이면 모두 갈림길로 봄 */
+function turnsFilter(){
+  var L=TURNS.list;
+  L.forEach(function(t){ if(t.jx===false && L.some(function(u){ return u!==t && u.jx===true && hav(t,u)<30; })) t.jx=true; });
+  TURNS.show=L.filter(function(t){ return Math.abs(t.ang)>=80 || t.jx!==false; }); }
+var JX_SKIP=/^(footway|steps|corridor|elevator|platform|proposed|construction|bus_stop|services|rest_area|via_ferrata)$/;
+function turnsJunction(key){
+  var list=TURNS.list; if(!list.length) return;
+  var ck="caminoJx2:"+key.slice(0,80), cached=null;
+  try{ cached=JSON.parse(localStorage.getItem(ck)||"null"); }catch(e){}
+  if(cached && cached.length===list.length){ list.forEach(function(t,i){ t.jx=cached[i]; }); turnsFilter(); return; }
+  var q="[out:json][timeout:25];("+list.map(function(t){ return "way(around:40,"+t.lat.toFixed(6)+","+t.lon.toFixed(6)+")[highway];"; }).join("")+");out body geom;";
+  fetch("https://overpass-api.de/api/interpreter",{method:"POST", body:"data="+encodeURIComponent(q)})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(j){
+      if(TURNS.key!==key) return;
+      var deg={}, pos={};
+      (j.elements||[]).forEach(function(w){ if(w.type!=="way"||!w.nodes||!w.geometry) return;
+        if(JX_SKIP.test((w.tags&&w.tags.highway)||"")) return;
+        var L=w.nodes.length; w.nodes.forEach(function(id,i){ deg[id]=(deg[id]||0)+((i===0||i===L-1)?1:2); pos[id]=w.geometry[i]; }); });
+      var res=list.map(function(t){ for(var id in deg){ if(deg[id]>=3 && pos[id] && hav(t,{lat:pos[id].lat,lon:pos[id].lon})<=40) return true; } return false; });
+      list.forEach(function(t,i){ t.jx=res[i]; }); turnsFilter();
+      try{ localStorage.setItem(ck, JSON.stringify(res)); }catch(e){}
+      console.log("회전 안내: 모양으로 "+list.length+"곳 → 갈림길 "+TURNS.show.length+"곳");
+    }).catch(function(e){ console.warn("길 지도 확인 못함 — 모양으로만 안내", e); });
+}
+function turnText(a){ var s=Math.abs(a); return (s>=150?"유턴":(a<0?"좌":"우")+"회전"); }
+function turnTextHtml(a){ var s=Math.abs(a); return s>=150?"유턴":'<span class="lr">'+(a<0?"좌":"우")+'</span>회전'; }      /* "급" 은 뺌 (10/5 BIN) */
+var TURN_SHOW_KM=1.0;     /* 1 km 안으로 다가온 갈림길만 */
+function turnNext(cur){
+  if(cur===null||cur===undefined||!TURNS.show.length) return null;
+  for(var i=0;i<TURNS.show.length;i++) if(TURNS.show[i].km-cur>-0.01){ var t=TURNS.show[i]; return t.km-cur<=TURN_SHOW_KM ? {t:t, n2:TURNS.show[i+1]||null} : null; }
+  return null;
+}
+/* 회전 그림 — 실제 궤적 140 m 를 그대로 그립니다. 들어오는 방향이 위쪽. 회색 = 길, 노랑 = 진행. */
+function turnGlyph(tn, curKm){
+  var pts=tn.shape||[], n=pts.length; if(n<3) return '';
+  var c=pts[Math.floor(n/2)], cl=Math.cos(c.lat*Math.PI/180), r=(tn.hin||0)*Math.PI/180;   /* 들어오는 방향을 북(위)으로 돌림 */
+  var xy=pts.map(function(p){ var x=(p.lon-c.lon)*111320*cl, y=(p.lat-c.lat)*111320;
+    return [x*Math.cos(r)-y*Math.sin(r), x*Math.sin(r)+y*Math.cos(r)]; });
+  var mx=0; xy.forEach(function(q){ mx=Math.max(mx,Math.abs(q[0]),Math.abs(q[1])); }); var sc=22/(mx||1);
+  var P=xy.map(function(q){ return [(32+q[0]*sc).toFixed(1),(32-q[1]*sc).toFixed(1)]; });
+  var d="M"+P.map(function(q){ return q[0]+" "+q[1]; }).join("L");
+  var e=P[P.length-1], f=P[P.length-2], ang=Math.atan2(e[0]-f[0], -(e[1]-f[1]));      /* 화살촉 */
+  /* 화살촉 — 길이 13 · 폭 9 (전보다 4배 면적) */
+  var hx=(+e[0]+13*Math.sin(ang)).toFixed(1), hy=(+e[1]-13*Math.cos(ang)).toFixed(1);
+  var lx=(+e[0]+9*Math.cos(ang)).toFixed(1), ly=(+e[1]+9*Math.sin(ang)).toFixed(1), rx=(+e[0]-9*Math.cos(ang)).toFixed(1), ry=(+e[1]-9*Math.sin(ang)).toFixed(1);
+  return '<svg viewBox="0 0 64 64">'
+    +'<path d="'+d+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="'+d+'" fill="none" stroke="#F5B917" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<polygon points="'+hx+','+hy+' '+lx+','+ly+' '+rx+','+ry+'" fill="#F5B917"/>'
+    +dotAt(P, pts, curKm)+'</svg>';
+}
+/* 흰 점 = 지금 자리. 궤적을 따라 회전점 쪽으로 움직입니다 (70 m 밖이면 시작점에) */
+function dotAt(P, pts, curKm){
+  var i=0, t=0;
+  if(typeof curKm==="number"){
+    for(i=0;i<pts.length-1;i++) if(curKm<pts[i+1].km) break;
+    i=Math.max(0,Math.min(pts.length-2,i));
+    t=(curKm-pts[i].km)/((pts[i+1].km-pts[i].km)||1e-9); t=Math.max(0,Math.min(1,t));
+    if(curKm<pts[0].km){ i=0; t=0; }
+  }
+  var x=(+P[i][0]+(+P[i+1][0]-P[i][0])*t).toFixed(1), y=(+P[i][1]+(+P[i+1][1]-P[i][1])*t).toFixed(1);
+  return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff" stroke="#1E5FB4" stroke-width="2.5"/>';
+}
+/* 회전 음성 — 화면을 꺼 두고(검은 화면) 소리로만 달릴 수 있게 (10/5 JIN)
+   200 m 앞에서 한 번, 바로 앞(40 m)에서 한 번 */
+var TURN_SAID={};
+function turnVoice(nxt, m){
+  var k=nxt.km.toFixed(3), now=Date.now();
+  if(m<=230 && m>120 && !TURN_SAID[k+":a"]){ TURN_SAID[k+":a"]=now; wpxBeep(1);
+    try{ if(navigator.vibrate) navigator.vibrate([100,60,100]); }catch(e){}
+    if(WPX.voice) wpxSay("200 미터 앞 "+turnText(nxt.ang)); }
+  if(m<=45 && m>-10 && !TURN_SAID[k+":b"]){ TURN_SAID[k+":b"]=now; wpxBeep(2);
+    try{ if(navigator.vibrate) navigator.vibrate([250]); }catch(e){}
+    if(WPX.voice) wpxSay("지금 "+turnText(nxt.ang)); }
+}
+function turnRender(cur){
+  var box=$("hturn"); if(!box) return;
+  var nt=turnNext(cur); if(!nt){ box.classList.add("hide"); box.dataset.key=""; blkTurn(null); return; }
+  var nxt=nt.t, m=(nxt.km-cur)*1000, key=nxt.km+":"+Math.round(m/5);
+  if(NAV.on && NAV.src!=="day0") turnVoice(nxt, m);
+  blkTurn(nxt, m);
+  if(box.dataset.key===key) return; box.dataset.key=key;
+  box.classList.remove("hide");
+  box.innerHTML=turnGlyph(nxt, cur)+'<div><b>'+(m<1000?Math.round(m/10)*10+" m":(m/1000).toFixed(1)+" km")+'</b><em>'+turnTextHtml(nxt.ang)+'</em>'
+    +(nt.n2&&nt.n2.km-cur<=2?'<small>다음 '+fmtM((nt.n2.km-cur)*1000)+' '+turnText(nt.n2.ang)+'</small>':'')+'</div>';
+}
+function turnChipHtml(cur){
+  var nt=turnNext(cur); if(!nt) return "";
+  return '<span class="wb-chip">'+turnGlyph(nt.t,cur)+fmtM((nt.t.km-cur)*1000)+' '+turnText(nt.t.ang)+'</span>';
+}
+function turnMiniHtml(cur){
+  var nt=turnNext(cur); if(!nt) return "";
+  var m=(nt.t.km-cur)*1000;
+  return '<div class="wb-turn">'+turnGlyph(nt.t,cur)+'<div><b>'+fmtM(m)+' '+turnText(nt.t.ang)+'</b></div></div>';
+}
+
+/* ══════════ 이탈 · 역주행 감시 ══════════
+   · 노선에서 100 m 넘게 벗어나면: 어느 쪽으로 얼마나 돌아가야 하는지 (진행 방향 기준 좌·우·뒤) + 음성
+   · 궤적 위인데 km 가 줄고 있으면(속도 5 km/h 이상): 반대 방향 경고 */
+var OFF={said:0, wrongSaid:0};
+function offRouteCheck(){
+  var box=$("hoff"); if(!box || !NAV.on || NAV.src!=="live"){ if(box) box.classList.add("hide"); return; }
+  var h=LIVEHIST[NAV.who], b=h[h.length-1], a=h.length>1?h[h.length-2]:null; if(!b){ box.classList.add("hide"); return; }
+  var now=Date.now(), msg=null;
+  /* 이탈 거리: 시험 좌표는 DAY 0 궤적 투영 거리, 스페인은 스크립트가 준 off */
+  var offM = (b.test && D0.pts.length) ? (typeof b.d0off==="number" ? b.d0off : (b.d0km===undefined||b.d0km===null ? 9999 : null)) : b.off;
+  if(offM!==null && offM!==undefined && offM>=100 && typeof b.lat==="number"){
+    /* 가장 가까운 궤적 점으로 가는 방향 */
+    var tgt=null;
+    if(b.test && D0.pts.length){ var pr=projectOn(D0.pts,D0.cum,b.lat,b.lon); if(pr){ var st=d0State(pr.km); if(st) tgt={lat:st.lat,lon:st.lon}; offM=pr.off; } }
+    else if(typeof b.km==="number"){ var pp=kmToPos(b.km); if(pp) tgt={lat:pp[0],lon:pp[1]}; }
+    var dirTxt="", arrow="↩";
+    if(tgt && NAV.hdg!==null){
+      var rel=((bearing(b,tgt)-NAV.hdg+540)%360)-180;
+      if(Math.abs(rel)<30){ dirTxt="앞쪽"; arrow="↑"; } else if(Math.abs(rel)>150){ dirTxt="뒤쪽"; arrow="↓"; }
+      else if(rel<0){ dirTxt=(rel<-110?"왼쪽 뒤":"왼쪽"); arrow=rel<-110?"↙":"←"; } else { dirTxt=(rel>110?"오른쪽 뒤":"오른쪽"); arrow=rel>110?"↘":"→"; }
+    }
+    msg={cls:"", arrow:arrow, b:"노선 이탈 "+fmtM(offM), s:(dirTxt?dirTxt+" "+fmtM(offM)+" 지점에 노선":"가까운 노선으로 돌아가세요")};
+    if(now-OFF.said>60000){ OFF.said=now; wpxBeep(3); if(WPX.voice) wpxSay("노선에서 "+Math.round(offM/10)*10+" 미터 벗어났습니다. "+(dirTxt?dirTxt+"으로 돌아가세요":"")); }
+  }else if(a && typeof b.vel==="number" && b.vel>=5){
+    /* 한 번 뒤로 잡힌 건 투영이 왕복 구간에서 잠깐 튄 것일 수 있어, 두 수신 연속으로 120 m 넘게 뒤로 갈 때만 */
+    var a0=h.length>2?h[h.length-3]:null;
+    var kb = (b.test? b.d0km : b.km), ka = (a.test? a.d0km : a.km), k0 = a0 ? (a0.test? a0.d0km : a0.km) : null;
+    if(typeof kb==="number" && typeof ka==="number" && typeof k0==="number" && ka-kb>0.05 && k0-ka>0.05 && k0-kb>0.12 && b.t-a0.t<300000){
+      msg={cls:"", arrow:"⟲", b:"반대 방향", s:"노선을 거꾸로 가고 있습니다 ("+fmtM((k0-kb)*1000)+" 뒤로)"};
+      if(now-OFF.wrongSaid>60000){ OFF.wrongSaid=now; wpxBeep(3); if(WPX.voice) wpxSay("반대 방향입니다. 돌아가세요."); }
+    }
+  }
+  if(!msg){ box.classList.add("hide"); box.dataset.k=""; return; }
+  var k=msg.b+msg.s; if(box.dataset.k!==k){ box.dataset.k=k; box.innerHTML='<span class="arr">'+msg.arrow+'</span><div><b>'+msg.b+'</b><small>'+msg.s+'</small></div>'; }
+  box.classList.remove("hide");
+}
+
+/* ══════════ 다가올 명소 안내 ══════════
+   지금 따라가는 궤적(DAY 0 · 날짜 노선 · 실시간 색인) 위에 모든 날의 웨이포인트를 투영해
+   누적 km · 길에서 벗어난 거리 · 왼쪽/오른쪽을 구합니다. 궤적이 바뀔 때 한 번만 계산합니다. */
+var WPX={list:[], key:"", open:false, voice:false, said:{}, said1k:{}, lastT:0, lastHtml:""};
+function wpxTrack(){
+  if(NAV.src==="gps" && GPS.fix && GPS.fix.track==="d0" && D0.pts.length)
+    return {key:"d0:"+D0.name+":"+D0.pts.length, pts:D0.pts, cum:D0.cum};
+  if(NAV.src==="day0" && D0.pts.length)
+    return {key:"d0:"+D0.name+":"+D0.pts.length, pts:D0.pts, cum:D0.cum};
+  /* 실시간인데 위치가 DAY 0 궤적 위(시험 좌표)면 그 궤적의 명소를 씁니다 */
+  if(NAV.src==="live" && D0.pts.length){ var h=LIVEHIST[NAV.who], b=h&&h[h.length-1];
+    if(b && b.test && typeof b.d0km==="number") return {key:"d0:"+D0.name+":"+D0.pts.length, pts:D0.pts, cum:D0.cum}; }
+  if(IDX&&IDX.length)
+    return {key:"idx", pts:IDX.map(function(r){ return {lat:r[0],lon:r[1]}; }), cum:IDX.map(function(r){ return r[2]; })};
+  return null;
+}
+/* 점을 궤적에 투영 — {km, off(m), side(+1 왼쪽 / -1 오른쪽)}
+   왕복 궤적처럼 같은 길을 두 번 지나면 후보가 여럿 생깁니다. prefKm(직전 위치)에 가장 가까운
+   후보를 고르고, 직전이 없으면 작은 km 쪽(출발 방향)을 고릅니다. */
+function projectOn(pts,cum,lat,lon,prefKm){
+  /* 궤적 위 자리 찾기 (v2, 2026-09-26)
+     한 번 지나가는 곳마다 "가장 가까운 점(거리의 골짜기)" 하나씩을 후보로 둡니다.
+     예전에는 km 가 1 km 안에 있는 후보를 하나로 합쳐, 짧은 왕복 구간(유턴 · 회차)에서 가는 길과 오는 길이
+     한 후보로 섞였고 GPS 잡음에 따라 200~300 m 뒤로 튀었습니다 (9/26 BIN 로그의 ±300 m 가시 · JIN 명소 어긋남).
+     후보가 여럿이면 prefKm(= 앞 수신 + 속도×시간, 곧 "지금쯤 여기" ) 에 가장 가까운 것. 없으면 가장 앞 km. */
+  var r=Math.PI/180, cl=Math.cos(lat*r), n=pts.length-1, D=new Array(n), K=new Array(n), SD=new Array(n), best=Infinity;
+  for(var i=0;i<n;i++){
+    var a=pts[i], b=pts[i+1];
+    var ax=(a.lon-lon)*111320*cl, ay=(a.lat-lat)*111320;
+    var bx=(b.lon-lon)*111320*cl, by=(b.lat-lat)*111320;
+    var sx=bx-ax, sy=by-ay, L2=sx*sx+sy*sy;
+    var t=L2? Math.max(0,Math.min(1,-(ax*sx+ay*sy)/L2)) : 0;
+    var px=ax+sx*t, py=ay+sy*t;
+    D[i]=Math.sqrt(px*px+py*py); K[i]=cum[i]+(cum[i+1]-cum[i])*t; SD[i]=(sx*(0-ay)-sy*(0-ax))>0?1:-1;
+    if(D[i]<best) best=D[i];
+  }
+  var mins=[];
+  for(var j=0;j<n;j++){
+    if(D[j]>250) continue;
+    if((j===0||D[j]<=D[j-1]) && (j===n-1||D[j]<=D[j+1])){
+      var m=mins[mins.length-1];
+      if(m && K[j]-m.km<0.03){ if(D[j]<m.off){ m.km=K[j]; m.off=D[j]; m.side=SD[j]; } }
+      else mins.push({km:K[j], off:D[j], side:SD[j]});
+    }
+  }
+  if(!mins.length) return null;
+  var lim=Math.max(40, best*3);
+  var ok=mins.filter(function(g){ return g.off<=lim; });
+  if(!ok.length) ok=mins;
+  if(typeof prefKm==="number") ok.sort(function(a,b){ return Math.abs(a.km-prefKm)-Math.abs(b.km-prefKm); });
+  else ok.sort(function(a,b){ return a.km-b.km; });
+  return ok[0];
+}
+/* 명소 구분 열쇠 — 이름만 쓰면 같은 이름("주의")이 둘일 때 상태가 섞여,
+   10/3 여의도 "주의" 를 지난 뒤 "지나쳤습니다" 안내가 1초마다 되풀이되며 한참 이어졌습니다. km 까지 붙여 구분 */
+function wid(w){ return w.day+":"+w.name+":"+(+w.km).toFixed(3); }
+function wpxBuild(){
+  var tr=wpxTrack(); if(!tr){ WPX.list=[]; WPX.key=""; return; }
+  if(tr.key===WPX.key) return;
+  WPX.key=tr.key; WPX.list=[]; WPX.said={}; WPX.said1k={};
+  var total=tr.cum[tr.cum.length-1], loop=tr.pts.length>1 && hav(tr.pts[0],tr.pts[tr.pts.length-1])<300;
+  (D0.wpts||[]).forEach(function(w){
+    var p=projectOn(tr.pts,tr.cum,w.lat,w.lon);
+    /* 출발점으로 돌아오는 궤적: "도착" 명소는 처음이 아니라 끝에 둠 */
+    if(p && loop && p.km<0.5 && /도착|arriv|finish|goal|end/i.test((w.name||"")+" "+(w.cmt||""))){ var pe=projectOn(tr.pts,tr.cum,w.lat,w.lon,total); if(pe) p=pe; }
+    if(p && p.off<=400) WPX.list.push({name:w.name||"", cmt:w.cmt||"", sym:w.sym, day:0, km:p.km, off:p.off, side:p.side, lat:w.lat, lon:w.lon});
+  });
+  BIKE_DAYS.forEach(function(d){
+    (DATA[d]&&DATA[d].wpts||[]).forEach(function(w){
+      var p=projectOn(tr.pts,tr.cum,w.lat,w.lon);
+      if(p && p.off<=400) WPX.list.push({name:w.name||"", cmt:w.cmt||"", sym:w.sym, day:d, km:p.km, off:p.off, side:p.side, lat:w.lat, lon:w.lon});
+    });
+  });
+  WPX.list.sort(function(a,b){ return a.km-b.km; });
+}
+function wpxCurKm(){
+  if(NAV.src==="gps") return GPS.fix ? GPS.fix.km : null;
+  if(NAV.src==="day0" && D0.pts.length) return D0.km;
+  /* 실시간: 예측 위치의 km (노선 색인 또는 DAY 0 궤적) */
+  var pr=predict(NAV.who); if(pr && (pr.mode==="km"||pr.mode==="d0") && typeof pr.km==="number") return pr.km;
+  return null;
+}
+function wpxSideText(w){
+  if(w.off<20) return "길 위";
+  return (w.side>0?"왼쪽 ":"오른쪽 ")+(w.off<100?Math.round(w.off/5)*5:Math.round(w.off/10)*10)+" m";
+}
+function fmtM(m){ m=Math.abs(m); return m<1000 ? Math.round(m/10)*10+" m" : (m/1000).toFixed(1)+" km"; }
+function wpxRender(force){
+  if(!NAV.on) return;
+  var now=Date.now(); if(!force && now-WPX.lastT<700) return; WPX.lastT=now;
+  wpxBuild();
+  var cur=wpxCurKm(), box=$("hwpl"), btn=$("hwp"); if(!box) return;
+  var html="", up=[], passed=null;
+  if(cur===null||cur===undefined){ html='<div class="wpx-none">위치를 아직 모릅니다</div>'; offRouteCheck(); }
+  else{
+    WPX.list.forEach(function(w){
+      var a=(w.km-cur)*1000, id=wid(w);
+      /* 수신으로 위치가 뒤로 잡혀 명소가 다시 "멀리" 앞에 놓이면 알림을 되돌립니다.
+         예측이 앞뒤로 흔들리는 폭(수백 m)보다 넉넉히 — 600 m / 150 m. 같은 명소는 3분 안에 다시 안 울림 */
+      if(a>600 && WPX.said[id]) delete WPX.said[id];
+      else if(a>150 && WPX.said[id]>=2) WPX.said[id]=1;
+      if(a>-30) up.push(w);
+      else if(a>-250 && (!passed || w.km>passed.km)) passed=w;      /* 방금 지나친 것 (250 m 안) */
+    });
+    up=up.slice(0,4);
+    if(!up.length) html='<div class="wpx-none">'+(WPX.list.length?"남은 명소가 없습니다":"이 궤적 근처(400 m)에 명소가 없습니다 — 노선 DAY 로 시험해 보세요")+'</div>';
+    up.forEach(function(w){
+      var ahead=(w.km-cur)*1000, near=ahead<=WPX_R;
+      html+='<div class="wpx'+(near?" near":"")+'">'
+        +'<span class="wpx-ico">'+symOf(w.sym).e+'</span>'
+        +'<span class="wpx-txt"><b>'+esc(w.name)+'</b>'+(w.cmt?'<i>'+esc(w.cmt)+'</i>':'')+'</span>'
+        +'<span class="wpx-d"><b>'+fmtM(ahead)+'</b><i>'+wpxSideText(w)+'</i></span></div>';
+      /* 소리·음성 — 300 m 안에 처음 들어올 때, 60 m 안에서, 지나쳤을 때 각 한 번 */
+      var id=wid(w);
+      if(ahead>1300) delete WPX.said1k[id];
+      if(near && !WPX.said[id]){ WPX.said[id]=1; wpxAlert(w, Math.round(ahead/10)*10); }
+      if(ahead<=60 && WPX.said[id]===1){ WPX.said[id]=2; wpxAlert(w, 0); }
+    });
+    /* 단추: 다음 두 개 */
+    if(WPX.open){
+      if(up.length){
+        var t0="📍 "+fmtM((up[0].km-cur)*1000)+" "+(up[0].cmt||up[0].name).slice(0,12);
+        if(up[1]) t0+="  ·  "+fmtM((up[1].km-cur)*1000)+" "+(up[1].cmt||up[1].name).slice(0,10);
+        btn.textContent=t0;
+      }else btn.textContent="📍 명소";
+      btn.classList.remove("mini-arrow");
+    }else{ btn.textContent="📍 ▸"+(up.length?" "+fmtM((up[0].km-cur)*1000):""); btn.classList.add("mini-arrow"); }
+  }
+  if(html!==WPX.lastHtml){ WPX.lastHtml=html; box.innerHTML=html; }
+  turnsBuild(wpxTrack());
+  wpxBanner(cur, up, passed);
+  wpxEarly(cur, up, passed);
+  blkPoi(cur, up);
+  wpxTint();
+  turnRender(cur);
+  offRouteCheck();
+}
+/* 화면 아래 꽉 찬 안내 띠 — 300 m 안에 들어오면 지나칠 때까지 거리를 바꿔 가며 보이고,
+   지나친 뒤 250 m 까지는 "방금 지나침" 으로 남습니다 */
+function wpxBanner(cur, up, passed){
+  var b=$("hwpb"); if(!b) return;
+  var f=up&&up[0], a=f?(f.km-cur)*1000:null, h="";
+  WPX.bannerWp=null;
+  if(restOn()){ b.className="wpx-banner hide"; WPX.lastBanner=""; $("hud").classList.remove("banner-on"); return; }
+  /* 10/5 BIN: 지도를 더 보이게 — 명소 · 회전을 한 줄로, 설명은 작은 한 줄, "다음" 줄은 뺌 */
+  if(f && a<=WPX_R){
+    WPX.bannerWp=f;
+    h='<div class="wb-row"><b class="k">'+(a>15?fmtM(a):"지금")+'</b><span class="nm">'+esc(f.name)+'</span>'
+     +'<span class="sd">'+wpxSideText(f)+'</span></div>'
+     +(f.cmt&&f.cmt!==f.name?'<div class="wb-c1">'+esc(f.cmt)+'</div>':'');
+    b.className="wpx-banner compact";
+  }else if(passed){
+    var back=(cur-passed.km)*1000, id=wid(passed);
+    WPX.bannerWp=passed;
+    h='<div class="wb-row"><b class="k">지나침 '+fmtM(back)+'</b><span class="nm">'+esc(passed.name)+'</span></div>';
+    b.className="wpx-banner compact passed";
+    if(WPX.said[id]!==3){ WPX.said[id]=3;
+      var pk=id+":passed", nw=Date.now();
+      if(!WPX_LAST[pk] || nw-WPX_LAST[pk]>180000){ WPX_LAST[pk]=nw;
+        wpxBeep(1); if(WPX.voice) wpxSay("지나쳤습니다. "+(passed.side>0?"왼쪽":"오른쪽")+" 뒤, "+(passed.cmt||passed.name)); } }
+  }else{ b.className="wpx-banner hide"; WPX.lastBanner=""; }
+  if(h!==WPX.lastBanner){ WPX.lastBanner=h; b.innerHTML=h; }
+  $("hud").classList.toggle("banner-on", !!h);
+  if(h) $("hud").style.setProperty("--bh", b.offsetHeight+"px");
+}
+/* 원 안(300 m)에 들어온 명소 아이콘은 노랗게 키웁니다 */
+function wpxTint(){
+  if(!NAV.cur) return;
+  var Y=Cesium.Color.fromCssColorString("#F5B917"), W=Cesium.Color.WHITE;
+  ENT.wpt.forEach(function(e){
+    var w=e._wp; if(!w||w.lat===undefined) return;
+    var inside=hav(NAV.cur,w)<=WPX_R;
+    if(e._in!==inside){ e._in=inside;
+      if(e.billboard){ e.billboard.color=inside?Y:W; e.billboard.scale=inside?1.5:1; }
+      if(e.polyline) e.polyline.width=inside?4:1.6; }
+  });
+}
+/* 미리 알림 (10/10 JIN 1 km · BIN 순서) — "다음 명소" 하나만 알립니다.
+   앞 명소를 아직 안 지났으면 그 뒤 명소는 1 km 안이어도 말하지 않고,
+   앞 명소 "지나쳤습니다" 가 나온 다음에 바로 알립니다 (1 km 안이면 실제 남은 거리로). 300 m 안이면 기존 알림이 맡음 */
+function wpxEarly(cur, up, passed){
+  if(cur===null || cur===undefined || !up || !up.length) return;
+  if(passed && WPX.said[wid(passed)]!==3) return;          /* 지나침 음성이 먼저 */
+  var w=up[0], id=wid(w), ahead=(w.km-cur)*1000;
+  if(ahead>1000 || ahead<=WPX_R || WPX.said1k[id] || WPX.said[id]) return;
+  WPX.said1k[id]=1;
+  wpxAlert(w, ahead>=950 ? 1000 : Math.round(ahead/10)*10, "early");
+}
+var WPX_LAST={};
+function wpxAlert(w, ahead, tag){
+  var id=wid(w)+":"+(tag||(ahead>0?"near":"here")), now=Date.now();
+  if(WPX_LAST[id] && now-WPX_LAST[id]<180000) return;      /* 같은 알림 3분 안 반복 금지 */
+  WPX_LAST[id]=now;
+  var side=wpxSideText(w);
+  var msg=(ahead>=1000? "1 킬로미터 앞 " : ahead>0? ahead+" 미터 앞 " : "지금 ")+side+", "+(w.cmt||w.name);
+  try{ if(navigator.vibrate) navigator.vibrate(ahead>0?[120,80,120]:[300]); }catch(e){}
+  wpxBeep(ahead>0?1:2);
+  if(WPX.voice) wpxSay(msg);
+}
+var _ac=null;
+function wpxBeep(n){
+  try{
+    _ac=_ac||new (window.AudioContext||window.webkitAudioContext)();
+    for(var i=0;i<n;i++){
+      var o=_ac.createOscillator(), g=_ac.createGain();
+      o.frequency.value=880; o.connect(g); g.connect(_ac.destination);
+      var t0=_ac.currentTime+i*0.22; g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(0.4,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+0.18);
+      o.start(t0); o.stop(t0+0.2);
+    }
+  }catch(e){}
+}
+/* 말하던 것을 끊지 않고 뒤에 붙입니다. 밀린 것이 셋 넘으면 오래된 것은 버립니다 */
+var SAYQ=[];
+function wpxSay(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    if(SAYQ.indexOf(text)>=0) return;                 /* 같은 말이 줄에 이미 있으면 다시 넣지 않음 */
+    SAYQ.push(text); if(SAYQ.length>3) SAYQ.shift();
+    if(speechSynthesis.speaking || speechSynthesis.pending) return;   /* 끝나면 onend 에서 이어 말함 */
+    sayNext();
+  }catch(e){}
+}
+function sayNext(){
+  var t=SAYQ.shift(); if(!t) return;
+  var u=new SpeechSynthesisUtterance(t); u.lang="ko-KR"; u.rate=1.05;
+  u.onend=function(){ setTimeout(sayNext,150); }; u.onerror=function(){ setTimeout(sayNext,150); };
+  speechSynthesis.speak(u);
+}
+
+/* ── 도우미 ── */
+function dstr(d){ var x=new Date(START); x.setDate(x.getDate()+(d-1));
+  return (x.getMonth()+1)+"/"+x.getDate(); }
+function km(m){ return (m/1000).toFixed(1); }
+function hav(a,b){
+  var R=6371000, r=Math.PI/180;
+  var dla=(b.lat-a.lat)*r, dlo=(b.lon-a.lon)*r;
+  var h=Math.sin(dla/2)*Math.sin(dla/2)
+      + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlo/2)*Math.sin(dlo/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function pathLen(pts,i0,i1){
+  var s=0; for(var i=(i0||0)+1;i<=(i1===undefined?pts.length-1:i1);i++) s+=hav(pts[i-1],pts[i]);
+  return s;
+}
+
+/* ── GPX 파싱 ── */
+/* "Â·" "Ã©" 처럼 UTF-8 이 Latin-1 로 잘못 읽힌 글자를 되돌립니다 */
+function unmojibake(t){
+  if(!t || !/[ÃÂ][\u0080-\u00BF]?/.test(t)) return t;
+  try{ var f=decodeURIComponent(escape(t)); if(!/\uFFFD/.test(f)) return f; }catch(e){}
+  return t.replace(/Â·/g,"·").replace(/Â /g," ");
+}
+function parseGpx(txt){
+  var doc=new DOMParser().parseFromString(txt,"application/xml");
+  if(doc.querySelector("parsererror")) throw new Error("GPX 형식 오류");
+  var pts=[], nodes=doc.getElementsByTagName("trkpt");
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    var la=parseFloat(n.getAttribute("lat")), lo=parseFloat(n.getAttribute("lon"));
+    if(isNaN(la)||isNaN(lo)) continue;
+    var e=n.getElementsByTagName("ele")[0];
+    pts.push({lat:la, lon:lo, ele:e?(parseFloat(e.textContent)||0):0});
+  }
+  var wpts=[], wn=doc.getElementsByTagName("wpt");
+  for(var j=0;j<wn.length;j++){
+    var w=wn[j];
+    var wla=parseFloat(w.getAttribute("lat")), wlo=parseFloat(w.getAttribute("lon"));
+    if(isNaN(wla)||isNaN(wlo)) continue;
+    var g=function(t){ var el=w.getElementsByTagName(t)[0]; return el?el.textContent.trim():""; };
+    var we=parseFloat(g("ele"));
+    wpts.push({lat:wla, lon:wlo, ele:isNaN(we)?null:we,
+      name:unmojibake(g("name")), cmt:unmojibake(g("cmt")||g("desc")), sym:g("sym")||"Waypoint"});
+  }
+  return {pts:pts, wpts:wpts};
+}
+
+/* ── 이탈 구간 계산 ──
+   상대 트랙의 점들을 격자에 넣고, 각 점에서 가장 가까운 점까지의 거리를 잽니다.
+   점 간격이 약 50 m 이므로 임계값은 100 m 이상을 권합니다. */
+function grid(pts,cell){
+  var g={};
+  for(var i=0;i<pts.length;i++){
+    var k=Math.floor(pts[i].lat/cell)+"|"+Math.floor(pts[i].lon/cell);
+    (g[k]=g[k]||[]).push(i);
+  }
+  return {g:g, cell:cell, pts:pts};
+}
+function nearest(gi,p){
+  var cy=Math.floor(p.lat/gi.cell), cx=Math.floor(p.lon/gi.cell), best=Infinity;
+  for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){
+    var arr=gi.g[(cy+dy)+"|"+(cx+dx)];
+    if(!arr) continue;
+    for(var i=0;i<arr.length;i++){
+      var d=hav(p,gi.pts[arr[i]]);
+      if(d<best) best=d;
+    }
+  }
+  return best;
+}
+function segments(pts,flags){
+  var out=[], s=-1;
+  for(var i=0;i<flags.length;i++){
+    if(flags[i] && s<0) s=i;
+    if((!flags[i]||i===flags.length-1) && s>=0){
+      var e=flags[i]?i:i-1;
+      if(e>s) out.push([s,e]);
+      s=-1;
+    }
+  }
+  return out;
+}
+function compare(bike, walk, thresh){
+  var cell=0.002;
+  var gw=grid(walk,cell), gb=grid(bike,cell);
+  var fb=bike.map(function(p){ return nearest(gw,p)>thresh; });
+  var fw=walk.map(function(p){ return nearest(gb,p)>thresh; });
+  var sb=segments(bike,fb), sw=segments(walk,fw);
+  var offB=0, offW=0, maxGap=0;
+  sb.forEach(function(s){ offB+=pathLen(bike,s[0],s[1]); });
+  sw.forEach(function(s){ offW+=pathLen(walk,s[0],s[1]); });
+  bike.forEach(function(p){ var d=nearest(gw,p); if(d>maxGap && d<50000) maxGap=d; });
+  return {segB:sb, segW:sw, offB:offB, offW:offW, maxGap:maxGap,
+          totB:pathLen(bike), totW:pathLen(walk)};
+}
+
+/* ── 아이콘 ── */
+var SYMS={
+  "Lodging":   {e:"🛏", c:"#2C5AA8", n:"알베르게"},
+  "Church":    {e:"⛪", c:"#7A5EA8", n:"성당"},
+  "Scenic Area":{e:"📷",c:"#1E7A46", n:"포토존"},
+  "Restaurant":{e:"🍽", c:"#C2410C", n:"맛집"},
+  "Summit":    {e:"⛰", c:"#8E2C3A", n:"고개"},
+  "Bar":       {e:"☕", c:"#8A5A2B", n:"카페·바"},
+  "Flag":      {e:"🚩", c:"#B91C1C", n:"출발·도착"},
+  "Water":     {e:"🚰", c:"#0E7490", n:"식수"},
+  "Bridge":    {e:"🌉", c:"#4B5563", n:"다리"},
+  "Bike Shop": {e:"🔧", c:"#374151", n:"자전거점"},
+  "Museum":    {e:"🏛", c:"#6B21A8", n:"박물관·유적"},
+  "Park":      {e:"🌳", c:"#15803D", n:"공원"},
+  "Shop":      {e:"🛒", c:"#0F766E", n:"가게"},
+  "Danger":    {e:"⚠️", c:"#D97706", n:"주의"},
+  "Toilet":    {e:"🚻", c:"#64748B", n:"화장실"}
+};
+function symOf(s){ return SYMS[s] || {e:"📍", c:"#6B7280", n:s||"지점"}; }
+var iconCache={};
+function iconFor(sym){
+  if(iconCache[sym]) return iconCache[sym];
+  var m=symOf(sym), S=64, c=document.createElement("canvas");
+  c.width=S; c.height=S;
+  var x=c.getContext("2d");
+  x.beginPath(); x.arc(S/2,S/2,S/2-3,0,Math.PI*2);
+  x.fillStyle=m.c; x.fill();
+  x.lineWidth=3; x.strokeStyle="rgba(255,255,255,.92)"; x.stroke();
+  x.font="30px system-ui,'Apple Color Emoji','Segoe UI Emoji'";
+  x.textAlign="center"; x.textBaseline="middle";
+  x.fillText(m.e, S/2, S/2+2);
+  iconCache[sym]=c.toDataURL();
+  return iconCache[sym];
+}
+
+/* ── 불러오기 ── */
+function fetchText(u){
+  return fetch(u,{cache:"no-cache"}).then(function(r){
+    if(!r.ok) throw new Error(u.split("/").pop()+" 없음 ("+r.status+")");
+    return r.text();
+  });
+}
+function loadAll(onProg){
+  var jobs=[], total=BIKE_DAYS.length+WALK_DAYS.length, done=0;   /* v2 는 진행 표시에 안 셈 */
+  var tick=function(){ done++; onProg(done,total); };
+  BIKE_DAYS.forEach(function(d){
+    var f="route/camino-2027-day"+String(d).padStart(2,"0")+".gpx";
+    jobs.push(fetchText(f).then(function(t){
+      var p=parseGpx(t);
+      DATA[d]=DATA[d]||{};
+      DATA[d].bike=p.pts; DATA[d].wpts=p.wpts; tick();
+    }).catch(function(e){ DATA[d]=DATA[d]||{}; DATA[d].bikeErr=e.message; tick(); }));
+  });
+  WALK_DAYS.forEach(function(d){
+    var f="route/walking/camino-day"+String(d).padStart(2,"0")+".gpx";
+    jobs.push(fetchText(f).then(function(t){
+      var p=parseGpx(t);
+      DATA[d]=DATA[d]||{};
+      DATA[d].walk=p.pts; tick();
+    }).catch(function(e){ DATA[d]=DATA[d]||{}; DATA[d].walkErr=e.message; tick(); }));
+    /* 도보 v2 — compostelle.fr (VisuGPX) 원본을 자전거 일정 경계로 잘라 둔 것 */
+    var f2="route/walking-v2/camino-day"+String(d).padStart(2,"0")+".gpx";
+    jobs.push(fetchText(f2).then(function(t){
+      var p=parseGpx(t);
+      DATA[d]=DATA[d]||{};
+      DATA[d].walk2=p.pts;
+    }).catch(function(e){ DATA[d]=DATA[d]||{}; DATA[d].walk2Err=e.message; }));
+  });
+  return Promise.all(jobs);
+}
+
+/* ══════════ 그리기 ══════════ */
+function hsl(h,s,l){ return Cesium.Color.fromCssColorString(
+  "hsl("+h+","+s+"%,"+l+"%)"); }
+function colBike(d){ return OPT.dayColor ? hsl(DAY_HUE[d]||20,78,58)
+                                         : Cesium.Color.fromCssColorString(C_BIKE); }
+function colWalk(d){ return OPT.dayColor ? hsl(DAY_HUE[d]||210,62,68)
+                                         : Cesium.Color.fromCssColorString(C_WALK); }
+
+/* 지형 뒤에 가려진 부분은 점선으로 비쳐 보이게 합니다 */
+function depthMat(color){
+  if(!OPT.xray) return undefined;
+  return new Cesium.PolylineDashMaterialProperty({
+    color: color.withAlpha(.75), dashLength: 22, gapColor: Cesium.Color.TRANSPARENT });
+}
+function toCart(pts,i0,i1){
+  var a=[];
+  for(var i=(i0||0); i<=(i1===undefined?pts.length-1:i1); i++)
+    a.push(pts[i].lon, pts[i].lat, pts[i].ele*OPT.exag + OPT.lift);
+  return Cesium.Cartesian3.fromDegreesArrayHeights(a);
+}
+
+function clearAll(){
+  ENT.walk2.forEach(function(e){ viewer.entities.remove(e); }); ENT.walk2=[];
+  ENT.off2.forEach(function(e){ viewer.entities.remove(e); }); ENT.off2=[];
+  Object.keys(ENT).forEach(function(k){
+    ENT[k].forEach(function(e){ viewer.entities.remove(e); });
+    ENT[k]=[];
+  });
+}
+
+function draw(){
+  clearAll();
+  var ds=viewer.entities;
+
+  BIKE_DAYS.forEach(function(d){
+    var D=DATA[d]||{};
+
+    if(D.walk && D.walk.length>1){
+      ENT.walk.push(ds.add({
+        name:"도보 DAY "+d,
+        polyline:{ positions:toCart(D.walk), width:4, clampToGround:false,
+          material:new Cesium.PolylineOutlineMaterialProperty({
+            color:colWalk(d).withAlpha(.98),
+            outlineColor:Cesium.Color.WHITE.withAlpha(.55),
+            outlineWidth:1.5 }),
+          depthFailMaterial:depthMat(colWalk(d)) },
+        show:OPT.walk }));
+    }
+    if(D.walk2 && D.walk2.length>1){
+      ENT.walk2.push(ds.add({
+        name:"도보 v2 DAY "+d+" (compostelle.fr)",
+        polyline:{ positions:toCart(D.walk2), width:3.5, clampToGround:false,
+          material:new Cesium.PolylineOutlineMaterialProperty({
+            color:Cesium.Color.fromCssColorString(C_WALK2).withAlpha(.95),
+            outlineColor:Cesium.Color.WHITE.withAlpha(.5), outlineWidth:1.2 }),
+          depthFailMaterial:depthMat(Cesium.Color.fromCssColorString(C_WALK2)) },
+        show:OPT.walk2 }));
+      if(D.cmp2){
+        D.cmp2.segB.forEach(function(s2){          /* segB = v2 가 v1 에서 벗어난 구간 */
+          ENT.off2.push(ds.add({ name:"도보 v2 ↔ v1 다른 구간 DAY "+d,
+            polyline:{ positions:toCart(D.walk2,s2[0],s2[1]), width:8, clampToGround:false,
+              material:Cesium.Color.fromCssColorString("#5B21B6").withAlpha(.95),
+              depthFailMaterial:depthMat(Cesium.Color.fromCssColorString("#5B21B6")) },
+            show:OPT.walk2 && OPT.off }));
+        });
+      }
+    }
+    if(D.bike && D.bike.length>1){
+      ENT.bike.push(ds.add({
+        name:"자전거 DAY "+d,
+        polyline:{ positions:toCart(D.bike), width:5, clampToGround:false,
+          material:new Cesium.PolylineOutlineMaterialProperty({
+            color:colBike(d).withAlpha(.98),
+            outlineColor:Cesium.Color.WHITE.withAlpha(.55),
+            outlineWidth:1.5 }),
+          depthFailMaterial:depthMat(colBike(d)) },
+        show:OPT.bike }));
+    }
+
+    /* 갈라지는 구간을 굵게 */
+    if(D.cmp){
+      D.cmp.segB.forEach(function(s){
+        ENT.offB.push(ds.add({ name:"자전거 이탈 DAY "+d,
+          polyline:{ positions:toCart(D.bike,s[0],s[1]), width:9, clampToGround:false,
+            material:Cesium.Color.fromCssColorString(C_OFF).withAlpha(.97),
+            depthFailMaterial:depthMat(Cesium.Color.fromCssColorString(C_OFF)) },
+          show:OPT.off }));
+      });
+      D.cmp.segW.forEach(function(s){
+        ENT.offW.push(ds.add({ name:"도보 이탈 DAY "+d,
+          polyline:{ positions:toCart(D.walk,s[0],s[1]), width:9, clampToGround:false,
+            material:Cesium.Color.fromCssColorString(C_OFFW).withAlpha(.97),
+            depthFailMaterial:depthMat(Cesium.Color.fromCssColorString(C_OFFW)) },
+          show:OPT.off }));
+      });
+    }
+
+    /* 하루 끝 — 지면까지 내리는 선 + 날짜 표지 */
+    if(D.bike && D.bike.length){
+      var last=D.bike[D.bike.length-1];
+      var top=last.ele*OPT.exag + 2600;
+      ENT.day.push(ds.add({
+        name:"DAY "+d+" 끝",
+        position:Cesium.Cartesian3.fromDegrees(last.lon,last.lat,top),
+        polyline:{ positions:Cesium.Cartesian3.fromDegreesArrayHeights(
+            [last.lon,last.lat,0, last.lon,last.lat,top]),
+          width:2, material:colBike(d).withAlpha(.75) },
+        label:{ text:"DAY "+d+"  "+dstr(d),
+          font:"600 13px 'IBM Plex Sans KR', sans-serif",
+          fillColor:Cesium.Color.WHITE,
+          showBackground:true,
+          backgroundColor:colBike(d).withAlpha(.92),
+          backgroundPadding:new Cesium.Cartesian2(9,6),
+          verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset:new Cesium.Cartesian2(0,-4),
+          disableDepthTestDistance:Number.POSITIVE_INFINITY,
+          distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0, 1800000) } }));
+    }
+
+    /* 자전거 웨이포인트 — 가까이 가야 보입니다 */
+    (D.wpts||[]).forEach(function(w){
+      var base = (w.ele!=null ? w.ele : nearEle(D.bike,w)) * OPT.exag;
+      var top = base + 320;
+      var m=symOf(w.sym);
+      var wpEnt = ds.add({
+        name:w.name||m.n,
+        description:'<div style="font:14px system-ui;line-height:1.7">'
+          +'<b>'+esc(w.name||"")+'</b><br>'+esc(w.cmt||"")
+          +'<br><span style="color:#888">'+esc(w.sym)+' · '+m.n+'</span></div>',
+        position:Cesium.Cartesian3.fromDegrees(w.lon,w.lat,top),
+        polyline:{ positions:Cesium.Cartesian3.fromDegreesArrayHeights(
+            [w.lon,w.lat,base, w.lon,w.lat,top]),
+          width:1.6, material:Cesium.Color.fromCssColorString(m.c).withAlpha(.8),
+          distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0, 42000) },
+        billboard:{ image:iconFor(w.sym), width:26, height:26,
+          verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+          disableDepthTestDistance:Number.POSITIVE_INFINITY,
+          distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0, 42000),
+          scaleByDistance:new Cesium.NearFarScalar(1500,1.15, 42000,0.55) },
+        show:OPT.wpt });
+      wpEnt._wp = { name:w.name||"", cmt:w.cmt||"", sym:w.sym, day:d, m:m, lat:w.lat, lon:w.lon };
+      ENT.wpt.push(wpEnt);
+    });
+  });
+  drawDay0();
+  navEnts();
+  if(NAV.on || D0.pts.length) ensureLoop();
+  applyShow();
+}
+function nearEle(pts,w){
+  if(!pts||!pts.length) return 0;
+  var best=Infinity, e=0;
+  for(var i=0;i<pts.length;i+=3){
+    var d=hav(w,pts[i]); if(d<best){ best=d; e=pts[i].ele; }
+  }
+  return e;
+}
+function esc(t){ return String(t==null?"":t)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function applyShow(){
+  ENT.walk.forEach(function(e){ e.show=OPT.walk; });
+  ENT.walk2.forEach(function(e){ e.show=OPT.walk2; });
+  ENT.off2.forEach(function(e){ e.show=OPT.walk2 && OPT.off; });
+  ENT.bike.forEach(function(e){ e.show=OPT.bike; });
+  ENT.offB.forEach(function(e){ e.show=OPT.off && OPT.bike; });
+  ENT.offW.forEach(function(e){ e.show=OPT.off && OPT.walk; });
+  ENT.wpt .forEach(function(e){ e.show=OPT.wpt; });
+}
+
+/* ══════════ 아이콘 위에 올리면 이름 보여 주기 ══════════ */
+var tipEl=null, tipHandler=null;
+function setupTip(){
+  if(tipEl) return;
+  tipEl=document.createElement("div");
+  tipEl.className="wtip";
+  document.body.appendChild(tipEl);
+
+  tipHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+  tipHandler.setInputAction(function(mv){
+    var picked=viewer.scene.pick(mv.endPosition);
+    var w=(picked && picked.id && picked.id._wp) ? picked.id._wp : null;
+    if(!w){ tipEl.classList.remove("on"); return; }
+    tipEl.innerHTML =
+       '<span class="wt-h" style="background:'+w.m.c+'">'+w.m.e+' '+esc(w.m.n)
+      +'<i>DAY '+w.day+'</i></span>'
+      +'<b>'+esc(w.name||w.m.n)+'</b>'
+      + (w.cmt ? '<small>'+esc(w.cmt)+'</small>' : '');
+    tipEl.classList.add("on");
+    var x=mv.endPosition.x+16, y=mv.endPosition.y+16;
+    var r=tipEl.getBoundingClientRect();
+    if(x+r.width > window.innerWidth-12)  x=mv.endPosition.x-r.width-16;
+    if(y+r.height > window.innerHeight-12) y=mv.endPosition.y-r.height-16;
+    tipEl.style.left=Math.max(6,x)+"px";
+    tipEl.style.top =Math.max(6,y)+"px";
+  }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+
+  viewer.canvas.addEventListener("mouseleave",function(){ tipEl.classList.remove("on"); });
+}
+
+/* ══════════ 카메라 ══════════ */
+function flyToSeg(d){
+  var D=DATA[d]; if(!D||!D.cmp||!D.cmp.segB.length) return;
+  var big=D.cmp.segB.slice().sort(function(a,b){
+    return pathLen(D.bike,b[0],b[1]) - pathLen(D.bike,a[0],a[1]); })[0];
+  var pts=[];
+  for(var i=big[0];i<=big[1];i++) pts.push(D.bike[i]);
+  D.cmp.segW.forEach(function(s){
+    for(var j=s[0];j<=s[1];j++) pts.push(D.walk[j]);
+  });
+  flyPts(pts, 1.45, -38);
+}
+/* 사각형 목적지에 기울기를 함께 주면 카메라가 그 자리에서 고개만 들어
+   시선이 북쪽으로 밀립니다. 경계구를 기준으로 날아가면 중심이 유지됩니다. */
+function flyPts(pts, pad, pitchDeg){
+  if(!pts || !pts.length) return;
+  var carts=[];
+  for(var i=0;i<pts.length;i++)
+    carts.push(Cesium.Cartesian3.fromDegrees(pts[i].lon, pts[i].lat,
+      pts[i].ele*OPT.exag + OPT.lift));
+  var sph = Cesium.BoundingSphere.fromPoints(carts);
+  if(!sph || !isFinite(sph.radius)) return;
+  sph.radius = Math.max(sph.radius, 600) * (pad || 1.2);
+  var pitch = Cesium.Math.toRadians(pitchDeg === undefined ? -40 : pitchDeg);
+  viewer.camera.flyToBoundingSphere(sph, {
+    duration: 2.0,
+    offset: new Cesium.HeadingPitchRange(0, pitch, sph.radius * 2.4)
+  });
+}
+function flyAll(){
+  var pts=[];
+  BIKE_DAYS.forEach(function(d){ var D=DATA[d]||{};
+    if(D.bike) for(var i=0;i<D.bike.length;i+=25) pts.push(D.bike[i]); });
+  flyPts(pts, 1.05, -55);
+}
+/* 지금 보고 있는 지점을 그대로 두고 각도만 바꿉니다 */
+function tiltHere(pitchDeg){
+  var c=viewer.camera;
+  var ray=c.getPickRay(new Cesium.Cartesian2(
+    viewer.canvas.clientWidth/2, viewer.canvas.clientHeight/2));
+  var hit=ray ? viewer.scene.globe.pick(ray, viewer.scene) : null;
+  if(!hit){ c.flyTo({ destination:c.positionWC,
+      orientation:{heading:c.heading, pitch:Cesium.Math.toRadians(pitchDeg), roll:0},
+      duration:1.0 }); return; }
+  var dist=Cesium.Cartesian3.distance(c.positionWC, hit);
+  var sph=new Cesium.BoundingSphere(hit, Math.max(dist*0.35, 500));
+  c.flyToBoundingSphere(sph, { duration:1.0,
+    offset:new Cesium.HeadingPitchRange(c.heading, Cesium.Math.toRadians(pitchDeg), dist) });
+}
+function flyDay(d){
+  var D=DATA[d]||{}; if(!D.bike) return;
+  flyPts(D.bike.filter(function(_,i){ return i%5===0; }), 1.15, -45);
+}
+/* 2D 지도일 때는 어디로 날아가든 위에서 내려다봅니다 */
+var _flyPts=flyPts;
+flyPts=function(pts,pad,pitch){ return _flyPts(pts,pad,OPT.map2d?-89:pitch); };
+
+/* ══════════ 왼쪽 패널 ══════════ */
+function renderStats(){
+  var el=$("stats"), h="";
+  var tOffB=0, tOffW=0, tB=0, tW=0, nDiff=0;
+  BIKE_DAYS.forEach(function(d){
+    var D=DATA[d]||{};
+    if(D.bike) tB+=pathLen(D.bike);
+    if(D.walk) tW+=pathLen(D.walk);
+    if(D.cmp){ tOffB+=D.cmp.offB; tOffW+=D.cmp.offW;
+      if(D.cmp.offB>200) nDiff++; }
+  });
+
+  h+='<div class="sum">'
+    +card("자전거 전체", km(tB)+" km", BIKE_DAYS.length+"일", "bike")
+    +card("도보 전체", km(tW)+" km", WALK_DAYS.length+"일 비교", "walk")
+    +card("자전거 이탈", km(tOffB)+" km", tB?(tOffB/tB*100).toFixed(1)+"% 구간":"", "bike")
+    +card("도보 이탈", km(tOffW)+" km", tW?(tOffW/tW*100).toFixed(1)+"% 구간":"", "walk")
+    +'</div>';
+
+  h+='<div class="lead">두 노선이 <b>'+OPT.thresh+' m 넘게</b> 벌어지는 구간을 이탈로 봅니다.<br>'
+    +'열두 날 가운데 <b>'+nDiff+'일</b>만 실제로 다른 길을 갑니다 — '
+    +'나머지는 도보 노선을 그대로 씁니다.</div>';
+
+  h+=day0Card();
+
+  BIKE_DAYS.forEach(function(d){
+    var D=DATA[d]||{};
+    if(!D.bike){ h+=errCard(d, D.bikeErr||"자전거 파일 없음"); return; }
+    if(!D.walk){ h+=errCard(d, D.walkErr||"도보 파일 없음 — 비교할 수 없습니다"); return; }
+    var c=D.cmp, diff=c.offB>200;
+    var pct=c.totB? Math.min(100, c.offB/c.totB*100) : 0;
+    h+='<div class="dcard'+(diff?"":" same")+'">'
+      +'<div class="dh"><b>DAY '+d+'</b><span>'+dstr(d)+'</span>'
+        +'<span class="tag '+(diff?"diff":"same")+'">'+(diff?"다른 길":"같은 길")+'</span></div>'
+      +'<div class="db">'
+      +'<div class="row2"><span>자전거 총거리</span><b class="b">'+km(c.totB)+' km</b></div>'
+      +'<div class="row2"><span>도보 총거리</span><b class="w">'+km(c.totW)+' km</b></div>';
+    if(D.walk2){
+      var c2=D.cmp2, w2=km(pathLen(D.walk2));
+      h+='<div class="row2"><span>도보 v2 (compostelle.fr)</span><b style="color:'+C_WALK2+'">'+w2+' km</b></div>';
+      if(c2){
+        var pct2=c2.totW ? Math.round(c2.offB/c2.totW*100) : 0;
+        h+='<div class="row2"><span>v1 ↔ v2 다른 길이</span><b style="color:#5B21B6">'+km(c2.offB)+' km · '+pct2+' %'
+          +(c2.maxGap>0?' · 최대 '+(c2.maxGap/1000).toFixed(1)+' km':'')+'</b></div>';
+      }
+    }
+    if(diff){
+      h+='<div class="bar"><i class="same" style="width:'+(100-pct)+'%"></i>'
+        +'<i class="off" style="width:'+pct+'%"></i></div>'
+        +'<div class="barl"><span>겹치는 구간 '+(100-pct).toFixed(0)+'%</span>'
+        +'<span>이탈 '+pct.toFixed(0)+'%</span></div>'
+        +'<div class="row2" style="margin-top:5px"><span>자전거가 벗어난 길이</span>'
+          +'<b class="b">'+km(c.offB)+' km</b></div>'
+        +'<div class="row2"><span>도보가 벗어난 길이</span><b class="w">'+km(c.offW)+' km</b></div>'
+        +'<div class="row2"><span>가장 멀어진 거리</span><b>'+(c.maxGap/1000).toFixed(1)+' km</b></div>';
+    }else{
+      h+='<div class="row2"><span>차이</span><b>거의 없음 ('+km(c.offB)+' km)</b></div>';
+    }
+    h+='<div class="d0row"><button class="mini play" data-sim="'+d+'">주행 모드로 보기</button>'
+      +'<button class="mini" data-day="'+d+'">궤적 보기</button>'
+      +(diff?'<button class="mini" data-go="'+d+'" title="이탈 구간으로">이탈 →</button>':'')
+      +'</div>';
+    h+='</div></div>';
+  });
+
+  el.innerHTML=h;
+  el.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){ flyToSeg(+b.dataset.go); });
+  });
+  el.querySelectorAll("[data-day]").forEach(function(b){
+    b.addEventListener("click",function(){ flyDay(+b.dataset.day); });
+  });
+  el.querySelectorAll("[data-sim]").forEach(function(b){
+    b.addEventListener("click",function(){ simDay(+b.dataset.sim, true); });
+  });
+  bindDay0Card();
+}
+/* DAY 0 — 가져온 GPX 로 주행 모드를 시험하는 카드 */
+function day0Card(){
+  var h='<div class="dcard d0"><div class="dh"><b>DAY 0</b><span>주행 시험</span>'
+       +'<span class="tag test">시험</span></div><div class="db">';
+  if(!D0.pts.length){
+    h+='<label class="d0file">폰에서 GPX 파일 고르기<input type="file" id="d0file"></label>'
+      +'<div class="d0row"><button class="mini" id="d0drive">드라이브에서 고르기</button>'
+      +'<button class="mini" id="d0route">노선 GPX 로 시험</button></div>'
+      +'<div id="d0list"></div>'
+      +'<div class="d0note">폰으로 기록한 GPX 를 넣으면 그 궤적을 따라 주행 모드를 시험할 수 있습니다. '
+      +'시간이 들어 있으면 실제 속도로, 없으면 15 km/h 로 재생합니다.<br>'
+      +'폰 선택기에서 파일이 회색이면 <b>드라이브에서 고르기</b>를 쓰세요 — 공유 폴더에 올린 .gpx 가 나옵니다.'
+      +'<br><span style="color:#B0A070">판 '+D0_VER+'</span></div>';
+  }else{
+    var span="";
+    if(D0.hasTime){ var ms=D0.pts[D0.pts.length-1].t-D0.pts[0].t;
+      span=Math.floor(ms/3600000)+"시간 "+Math.round(ms%3600000/60000)+"분 · "+fmtClock(D0.pts[0].t)+" 출발"; }
+    if(D0.day) h+='<div class="d0note" style="margin:0 0 6px;color:#7A5A00"><b>노선 DAY '+D0.day+'</b> 를 재생 중입니다. 기억해 둔 GPX 는 그대로 있습니다.</div>';
+    h+='<div class="row2"><span>누구 것</span><b style="color:'+WHO[NAV.who].c+'">'+WHO[NAV.who].n+' 의 DAY 0</b></div>';
+    h+='<div class="row2"><span>파일</span><b>'+esc(D0.name)+'</b></div>'
+      +'<div class="row2"><span>거리</span><b>'+D0.total.toFixed(1)+' km · '+D0.pts.length+'점 · 명소 '+((D0.wpts||[]).length)+'</b></div>'
+      +'<div class="row2"><span>시간</span><b>'+(D0.hasTime?span:"없음 — 15 km/h 로 재생")+'</b></div>'
+      +'<div class="d0row"><button class="mini play" id="d0pp">▶</button>'
+      +'<select id="d0spd"><option value="1">1×</option><option value="5">5×</option>'
+      +'<option value="20">20×</option><option value="60">60×</option></select>'
+      +'<button class="mini" id="d0rw">처음으로</button></div>'
+      +'<div class="d0slide"><input type="range" id="d0sl" min="0" max="1000" value="0">'
+      +'<div class="barl"><span>0 km</span><b id="d0pos">0.0 km</b><span>'+D0.total.toFixed(1)+' km</span></div></div>'
+      +'<div class="d0row"><button class="mini play" id="d0nav">주행 모드로 보기</button>'
+      +'<button class="mini" id="d0fly">궤적 보기</button></div>'
+      +'<div class="d0row"><label class="mini d0file" style="padding:8px 10px">다른 파일 (폰)'
+      +'<input type="file" id="d0file"></label>'
+      +'<button class="mini" id="d0drive">드라이브</button>'
+      +'<button class="mini" id="d0route">노선</button>'
+      +(D0.day?'<button class="mini" id="d0back">내 GPX 로</button>':'<button class="mini" id="d0del" style="color:var(--rioja)">지우기</button>')+'</div>'
+      +'<div id="d0list"></div>'
+      +'<div class="d0note">이 GPX 는 브라우저에 기억됩니다. <span style="color:#B0A070">판 '+D0_VER+'</span></div>';
+  }
+  /* 오늘 주행 GPX — 다 달리고 올리면 보기 페이지 DAY 0 카드가 그 기록(그날 날씨 · 기온)으로 바뀌고
+     예측 로그를 실제 위치로 채점합니다 */
+  var ride=CS?CS.loadRide(NAV.who):null;
+  h+='<div class="d0ride" style="margin-top:10px;border:1px dashed #9FCBB1;background:#F2FAF5;border-radius:10px;padding:8px 10px">'
+    +'<div class="row2"><span>오늘 주행 GPX · '+WHO[NAV.who].n+'</span><b>'+(ride?esc(ride.file||ride.name)+' · '+new Date(ride.saved).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):'아직 없음')+'</b></div>'
+    +(ride&&ride.check?checkLine(ride.check):'')
+    +(ride&&ride.truth?truthLine(ride.truth):'')
+    +'<div class="d0row"><a class="mini play" style="padding:8px 12px;text-decoration:none" href="upload-camino.html" target="_blank" rel="noopener">주행 기록 올리기 (권장)</a>'
+    +'<label class="mini" style="padding:8px 12px;cursor:pointer">이 폰에만<input type="file" id="rideFile" style="display:none"></label></div>'
+    +'<div class="d0note"><b>주행 기록 올리기</b> — upload-camino.html 에서 그날 GPX 를 한 번 올리면 Drive 기록(보기 지도 · 진행 위치)과 '
+    +'이 폰의 점검(폰 GPS 화면 오차)이 함께 됩니다. 달린 이 폰에서 올리세요. '
+    +'<b>이 폰에만</b> 은 Drive 에 남기지 않고 점검만 할 때.</div></div>';
+  /* 탈것 · 예측 오차 로그 */
+  var n=PLOG.all.length, last=n?PLOG.all[n-1]:null;
+  h+='<div class="row2" style="margin-top:10px"><span>경사→속도 표</span><b style="font-size:.68rem">'+esc(SPEED_TABLE_SRC)+'</b></div>'
+    +'<div class="d0note" style="font-variant-numeric:tabular-nums">'+GRADE_BINS.map(function(b,i){ return (b[0]<=-99?"↓6+":b[1]>=99?"↑6+":(b[0]+"~"+b[1]))+"% "+SPEED_TABLE[i]; }).join(" · ")+' km/h</div>'
+    +(gpsWeekHas(NAV.who) ? gpsWeekChart(NAV.who) : errChart(NAV.who))
+    +'<div class="row2"><span>예측 오차 로그</span><b>'+n+'회'+(PLOG.s?' + 진행 중':'')+'</b></div>'
+    +(gpsWeekHas(NAV.who) ? '<details style="margin:2px 0 6px"><summary style="font-size:.7rem;color:var(--soft);cursor:pointer">예전 서버 예측 오차율 · 7일 폰 GPS 주행 목록</summary>'+errChart(NAV.who)+gpsWeekRows(NAV.who)+'</details>' : '')
+    +(last&&last.gps?'<div class="row2"><span>마지막</span><b>'+esc(last.who.toUpperCase())+' · 폰 GPS · '+esc(gpsStatText(last.gps))+'</b></div>':'')
+    +(last&&!last.gps?(function(){ var r=CS?CS.plogRecalc(last):{errPct:last.errPct,meanErrM:last.meanErrM,distKm:last.distKm};
+        return '<div class="row2"><span>마지막</span><b>'+esc(last.who.toUpperCase())+' · '+sig4(r.errPct)+' %'+(r.meanErrM!==null&&r.meanErrM!==undefined?' · 평균 '+Math.round(r.meanErrM)+' m':'')+' · '+r.distKm.toFixed(1)+' km'+(last.done?'':' · 중간 멈춤')+' · '+esc(last.ver)+'</b></div>'; })():'')
+    +'<div class="d0row"><button class="mini play" id="plogDl"'+(n||PLOG.s?'':' disabled')+'>로그 내려받기 · 공유</button>'
+    +'<button class="mini" id="plogClr"'+(n?'':' disabled')+'>로그 지우기</button>'
+    +'<label class="mini" style="padding:6px 10px;cursor:pointer">로그 가져오기<input type="file" id="plogImp" multiple style="display:none"></label></div>'
+    +'<div class="d0note">완주 뒤 이 로그와 주행 GPX 를 함께 보내 주면 예측 알고리즘을 고칩니다. 오차율 = Σ|예측−보정|×(수신 간격/60초) ÷ 주행 거리 — 수신 간격이 달라도 비교됨. 평균 = 시간가중 평균 오차.</div>';
+  return h+'</div></div>';
+}
+/* 최근 7일 오차율 막대 — js/camino-shared.js 로 옮김 (보기 페이지 DAY 0 카드와 같은 그림)
+   · 그 사람 시간대로 날짜를 나눔 (JIN 한국 · BIN 미국 동부)
+   · 옛 로그도 튄 수신을 빼고 다시 계산 → 중간에 멈춘 주행 · 왕복 궤적 첫 수신 문제도 그려짐
+   · 이 폰 로그 + "로그 가져오기" 로 넣은 다른 사람 로그를 함께 */
+function plogAllForChart(){ var a=PLOG.all.slice(); if(PLOG.s) a.push(PLOG.s); return CS ? CS.plogMerge([a, CS.plogLocal()]) : a; }
+function errChart(who){
+  if(!CS) return '<div class="row2"><span>최근 7일 오차율</span><b style="color:var(--soft)">js/camino-shared.js 없음</b></div>';
+  return '<div class="row2"><span>최근 7일 오차율 · '+WHO[who].n+'</span><b style="font-size:.64rem;color:var(--soft)">'+CS.WHO[who].place+' 날짜</b></div>'
+    +'<div style="margin:2px 0 6px">'+CS.errChartSvg(plogAllForChart(), who, {w:260, h:60, ink:"var(--ink)", soft:"var(--soft)"})+'</div>';
+}
+function checkLine(C){
+  var f=function(v){ return v===null||v===undefined?"—":v+" m"; };
+  var h='<div class="d0note" style="color:#146B3C">폰 GPS 화면 오차 중간 '+f(C.phoneMedM)+' · 10 % 는 '+f(C.phoneP90M)+' 넘음 ('+C.n+'점)'
+    +(C.marks.length?' · 여기예요 '+C.marks.length+'곳 · 명소 좌표 고칠 곳 <b>'+C.fixN+'</b>':'')+'</div>';
+  if(C.marks.length){
+    h+='<div style="max-height:180px;overflow:auto;font-size:.7rem;margin-top:4px"><table style="width:100%;border-collapse:collapse">'
+      +'<tr style="color:var(--soft)"><td>명소</td><td style="text-align:right">경로상</td><td style="text-align:right">화면</td></tr>';
+    C.marks.forEach(function(r){ h+='<tr style="border-top:1px solid var(--line)'+(r.fix?';color:#B45309;font-weight:700':'')+'"><td>'+esc(r.name)+'</td>'
+      +'<td style="text-align:right">'+(r.alongM===undefined?'—':(r.alongM>0?'+':'')+r.alongM+' m')+'</td>'
+      +'<td style="text-align:right">'+(r.dispM===undefined?'—':(r.dispM>0?'+':'')+r.dispM+' m')+'</td></tr>'; });
+    h+='</table></div><div class="d0note">경로상 + 는 실제 자리가 명소 좌표보다 앞(알람이 일찍 울림), − 는 뒤. 25 m 넘는 곳은 주황색.</div>';
+    if(C.fixN) h+='<div class="d0row"><button class="mini play" id="fixGpx">고친 명소 GPX 받기 ('+C.fixN+'곳)</button></div>';
+  }
+  return h;
+}
+function fixGpxDownload(){
+  var ride=CS&&CS.loadRide(NAV.who); if(!ride||!ride.check||!D0.pts.length) return;
+  var g=CS.correctedGpx(D0.pts, D0.wpts||[], ride.check, (D0.name||"route")+" (명소 고침)");
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([g.text],{type:"application/gpx+xml"}));
+  a.download=(D0.name||"route").replace(/[\\/:*?"<>|]/g,"_")+"-fixed.gpx"; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+function truthLine(T){
+  var f=function(v){ return v===null||v===undefined?"—":Math.round(v)+" m"; };
+  return '<div class="d0note" style="color:#146B3C">채점 '+T.n+'회 · 수신 지연 '+(T.lagMedS!==null?Math.round(T.lagMedS)+'초':'—')
+    +(T.dispN?' · 화면 오차 '+f(T.dispMedAbsM)+' (앞섬 '+T.dispAhead+' · 뒤짐 '+T.dispBehind+'회, 50 m 넘게)':' · 예측 오차 '+f(T.predMedAbsM)+' (앞섬 '+T.predAhead+' · 뒤짐 '+T.predBehind+'회)')
+    +(T.marks&&T.marks.length?' · 여기예요 '+T.marks.length+'회':'')+'</div>';
+}
+function rideUpload(file){
+  if(!file||!CS) return;
+  file.text().then(function(txt){
+    var g=CS.parseGpx(txt); if(g.pts.length<2) throw new Error("트랙 점이 2개 미만");
+    var who=NAV.who, trk=CS.loadDay0(who), track=trk?trk.pts:null;
+    /* 같은 사람 · 겹치는 시간의 로그를 찾아 채점 */
+    var cands=PLOG.all.filter(function(S){ return S.who===who; }), imp=[]; try{ imp=JSON.parse(localStorage.getItem(CS.KEY.plogImp)||"[]"); }catch(e){}
+    var best=null, where=null;
+    cands.concat(imp.filter(function(S){ return S.who===who; })).forEach(function(S){
+      var T=CS.rideTruth(S, g.pts); if(T && (!best || T.n>best.T.n)){ best={S:S,T:T}; } });
+    var extra={file:file.name};
+    /* 폰 GPS 주행 점검 — 폰 GPS 화면이 얼마나 맞았나 · "여기예요" 로 명소 좌표가 맞는지 */
+    var bestC=null, route=trk?{pts:trk.pts}:(D0.pts.length?{pts:D0.pts,cum:D0.cum}:null);
+    cands.forEach(function(S){ var C=CS.gpsCheck(S, g.pts, route);
+      if(C && (!bestC || C.n+C.marks.length*10 > bestC.C.n+bestC.C.marks.length*10)) bestC={S:S,C:C}; });
+    if(bestC){ bestC.S.check=bestC.C; extra.check=bestC.C; extra.check.sid=bestC.S.id; plogSave(); }
+    if(best){ best.S.truth=best.T; extra.truth={sid:best.S.id, n:best.T.n, lagMedS:best.T.lagMedS, dispN:best.T.dispN, dispMedAbsM:best.T.dispMedAbsM,
+        dispAhead:best.T.dispAhead, dispBehind:best.T.dispBehind, predMedAbsM:best.T.predMedAbsM, predAhead:best.T.predAhead, predBehind:best.T.predBehind, marks:best.T.marks};
+      if(PLOG.all.indexOf(best.S)>=0) plogSave(); else try{ localStorage.setItem(CS.KEY.plogImp, JSON.stringify(imp)); }catch(e){} }
+    CS.saveRide(who, g.pts, g.name||file.name.replace(/\.gpx$/i,""), g.wpts, extra);
+    renderStats();
+    alert(WHO[who].n+" 오늘 주행 GPX 를 저장했습니다 — 보기 페이지 DAY 0 카드에 바로 나옵니다."
+      +(bestC?"\n폰 GPS 점검: 화면 오차 중간값 "+(bestC.C.phoneMedM===null?"—":bestC.C.phoneMedM+" m")+" · 여기예요 "+bestC.C.marks.length+"곳 · 명소 좌표 고칠 곳 "+bestC.C.fixN+"곳"
+             :"\n같은 시간의 주행 기록(폰 GPS · 여기예요)이 없습니다.")
+      +(best?"\n예측 로그 "+best.T.n+"회도 채점했습니다.":""));
+  }).catch(function(e){ alert("GPX 를 읽지 못했습니다 — "+e.message); });
+}
+function bindDay0Card(){
+  VEHICLE="bike";
+  on("rideFile","change",function(e){ rideUpload(e.target.files[0]); e.target.value=""; });
+  on("fixGpx","click",fixGpxDownload);
+  on("plogDl","click",plogDownload);
+  on("plogImp","change",function(e){ if(!CS) return; var fs=[].slice.call(e.target.files||[]), add=0;
+    Promise.all(fs.map(function(f){ return f.text().then(function(t){ try{ add+=CS.plogImport(JSON.parse(t)); }catch(err){ alert(f.name+" — "+err.message); } }); }))
+      .then(function(){ renderStats(); if(fs.length) alert("가져온 세션 "+add+"개 · 보기 페이지 DAY 0 카드에도 나옵니다"); }); });
+  on("plogClr","click",function(){ if(confirm("예측 로그 "+PLOG.all.length+"회를 지울까요?")){ PLOG.all=[]; plogSave(); renderStats(); } });
+  on("d0file","change",function(e){ loadDay0File(e.target.files[0]); });
+  on("d0drive","click", listDriveGpx);
+  on("d0route","click", listRouteGpx);
+  if(!D0.pts.length) return;
+  on("d0pp","click",function(){ d0Play(!D0.playing); });
+  on("d0rw","click",function(){ d0Play(false); d0Seek(0); });
+  on("d0sl","input",function(){ d0Seek($("d0sl").value/1000*D0.total); });
+  on("d0spd","change",function(){ d0SetSpeed($("d0spd").value); });
+  on("d0nav","click",function(){ NAV.src="day0"; setNav(true); });
+  on("d0del","click",function(){ if(confirm(WHO[NAV.who].n+" 의 DAY 0 궤적을 지울까요? (다른 사람 것은 그대로)")) clearDay0(); });
+  on("d0back","click",function(){ if(!restoreDay0()) clearDay0(); WPX.key=""; if(NAV.on) syncHud(); });
+  on("d0fly","click",function(){
+    flyPts(D0.pts.filter(function(_,k){ return k%Math.max(1,Math.floor(D0.pts.length/400))===0; }), 1.15, -45); });
+  syncD0UI();
+}
+function card(n,v,s,c){
+  return '<div class="sc '+(c||"")+'"><small>'+n+'</small><b>'+v+'</b><i>'+(s||"")+'</i></div>';
+}
+function errCard(d,msg){
+  return '<div class="dcard same"><div class="dh"><b>DAY '+d+'</b><span>'+dstr(d)+'</span></div>'
+    +'<div class="db"><div class="row2"><span>'+esc(msg)+'</span></div></div></div>';
+}
+
+/* ══════════ 오른쪽 패널 ══════════ */
+function renderCtrl(){
+  var el=$("ctrl");
+  el.innerHTML =
+     '<div class="grp"><h3>표시</h3>'
+    +chk("cWalk","도보 노선 v1","산티아고 순례길 원본 (route/walking)",OPT.walk,"walk")
+    +chk("cWalk2","도보 노선 v2","compostelle.fr · VisuGPX 767 km · 보라",OPT.walk2,"walk2")
+    +chk("cBike","자전거 노선","우회로를 반영한 실제 주행",OPT.bike,"bike")
+    +chk("cOff","갈라지는 구간","굵게 강조합니다",OPT.off,"off")
+    +chk("cWpt","알베르게 · 포토존 아이콘","가까이 가야 보입니다",OPT.wpt,"")
+    +chk("cDay","날짜별 색상","날마다 다른 색으로",OPT.dayColor,"")
+    +chk("cXray","지형에 가려도 보이기","산 뒤로 넘어간 부분을 점선으로",OPT.xray,"")
+    +'</div>'
+    +'<div class="grp"><h3>주행 위치</h3>'
+    +(LIVE_ENABLED ? chk("cLive","BIN · JIN 보기","1분마다 새로 읽습니다",OPT.live,"")
+    +'<div class="row2" style="margin-top:6px;margin-bottom:10px"><span id="livemsg">'
+    +'켜면 두 사람의 위치를 표시합니다.</span></div>'
+    : '<div class="row2" style="margin-bottom:8px"><span>내 위치는 이 폰 GPS 로 · 누구 폰인지 고르세요</span></div>')
+    +'<div class="who"><button class="bin'+(NAV.who==="bin"?" on":"")+'" data-who="bin">BIN</button>'
+    +'<button class="jin'+(NAV.who==="jin"?" on":"")+'" data-who="jin">JIN</button></div>'
+    +(GPS_ENABLED && LIVE_ENABLED ? '<div class="row2" style="margin:8px 0 4px"><span>주행 모드 위치 방식</span></div>'
+    +'<div class="who mode"><button class="srv'+(NAV.posMode!=="gps"?" on":"")+'" data-mode="server">서버 (OwnTracks · 3분)</button>'
+    +'<button class="gps'+(NAV.posMode==="gps"?" on":"")+'" data-mode="gps">폰 GPS (5초)</button></div>' : '')
+    +chk("cEco","화면 절전","초당 24프레임 · 해상도 낮춤 · 지형 타일 줄임 — 폰 발열을 크게 줄입니다",OPT.eco,"")
+    +'<div class="row2" style="margin:8px 0 4px"><span>바탕 지도</span></div>'
+    +'<div class="who mode"><button class="'+(OPT.base==="map"?" on":"")+'" data-base="map">그린 지도 (OSM)</button>'
+    +'<button class="'+(OPT.base==="sat"?" on":"")+'" data-base="sat">위성 사진</button></div>'
+    +'<div class="row2" style="margin:8px 0 4px"><span>지도 보기</span></div>'
+    +'<div class="who mode"><button class="'+(OPT.map2d?" on":"")+'" data-map="2d">2D 지도 (위에서)</button>'
+    +'<button class="'+(!OPT.map2d?" on":"")+'" data-map="3d">3D 지형</button></div>'
+    +chk("cNav","네비게이션 주행 모드","선택한 사람을 카메라가 따라갑니다 · 위쪽이 진행 방향",NAV.on,"")
+    +'<div class="legend">주행 모드에서는 지도 회전과 끌기가 막히고 <b>＋ −</b> 로 거리만 조절합니다. '
+    +'DAY 0 에 GPX 를 넣어 두면 실시간 위치 대신 그 궤적을 재생해 볼 수 있습니다.</div>'
+    +'</div>'
+
+    +'<div class="grp"><h3>지면에서 띄우기</h3>'
+    +'<div class="selrow"><input type="range" id="rLf" min="0" max="100" step="5" value="'+OPT.lift+'">'
+      +'<b id="vLf">'+OPT.lift+' m</b></div>'
+    +'<div class="legend">GPX 고도와 지형 자료가 조금씩 달라 노선이 산속에 묻힐 수 있습니다. '
+      +'기본 <b>80 m</b> 면 대부분 가려지지 않습니다. 지형에 딱 붙여 보려면 0 으로 내리세요.</div>'
+    +'</div>'
+
+    +'<div class="grp"><h3>이탈 기준</h3>'
+    +'<div class="selrow"><input type="range" id="rTh" min="40" max="400" step="20" value="'+OPT.thresh+'">'
+      +'<b id="vTh">'+OPT.thresh+' m</b></div>'
+    +'<div class="legend">두 노선이 이 거리보다 멀어지면 <b>다른 길</b>로 봅니다. '
+      +'트랙 점 간격이 약 50 m 라 <b>100 m 안팎</b>이 적당합니다.</div>'
+    +'</div>'
+
+    +'<div class="grp"><h3>고도 과장</h3>'
+    +'<div class="selrow"><input type="range" id="rEx" min="1" max="3" step="0.1" value="'+OPT.exag+'">'
+      +'<b id="vEx">'+OPT.exag.toFixed(1)+'×</b></div>'
+    +'<div class="legend"><b>1× 가 실제 높이</b>입니다 — 이때 노선이 지형에 붙습니다. 올리면 오르내림이 과장되어 잘 보이지만 지면에서 떠오릅니다.</div>'
+    +'</div>'
+
+    +'<div class="grp"><h3>카메라</h3>'
+    +'<div class="btnrow">'
+      +'<button class="mini" id="bAll">전체 보기</button>'
+      +'<button class="mini" id="bPyr">피레네 (DAY 1)</button>'
+      +'<button class="mini" id="bTop">위에서 보기</button>'
+      +'<button class="mini" id="bTilt">비스듬히 보기</button>'
+    +'</div></div>'
+
+    +'<div class="grp"><h3>범례</h3><div class="legend">'
+      +'<i style="background:'+C_WALK+'"></i>도보 노선<br>'
+      +'<i style="background:'+C_BIKE+'"></i>자전거 노선<br>'
+      +'<i style="background:'+C_OFF+'"></i>자전거만 가는 구간<br>'
+      +'<i style="background:'+C_OFFW+'"></i>도보만 가는 구간<br>'
+      +'<span style="display:block;margin-top:7px;padding-top:7px;border-top:1px solid var(--line2)">'
+      +'<b>점선</b>으로 보이는 곳은 산 뒤로 가려진 구간입니다.<br>'
+      +'세로 선 끝의 표지는 그날의 <b>도착 지점</b>입니다.</span>'
+    +'</div></div>'
+
+    +'<div class="grp"><h3>주의</h3><div class="legend">'
+      +'DAY 8 은 레온 휴식일이라 두 세트 모두 없습니다.<br>'
+      +'DAY 13 은 도보 노선과 <b>같은 길</b>입니다.<br>'
+      +'고도는 GPX 에 담긴 값이며 지형 데이터와 조금 다를 수 있습니다.'
+    +'</div></div>';
+
+  bind("cWalk", function(v){ OPT.walk=v; applyShow(); });
+  bind("cWalk2", function(v){ OPT.walk2=v; applyShow(); });
+  bind("cBike", function(v){ OPT.bike=v; applyShow(); });
+  bind("cOff",  function(v){ OPT.off=v;  applyShow(); });
+  bind("cWpt",  function(v){ OPT.wpt=v;  applyShow(); });
+  bind("cDay",  function(v){ OPT.dayColor=v; draw(); });
+  bind("cXray", function(v){ OPT.xray=v; draw(); });
+  bind("cNav",function(v){ setNav(v); });
+  bind("cEco",function(v){ setEco(v); });
+  document.querySelectorAll("#ctrl [data-mode]").forEach(function(b){
+    b.addEventListener("click",function(){ setPosMode(b.dataset.mode); }); });
+  document.querySelectorAll("#ctrl [data-map]").forEach(function(b){
+    b.addEventListener("click",function(){ setMap2d(b.dataset.map==="2d"); }); });
+  document.querySelectorAll("#ctrl [data-base]").forEach(function(b){
+    b.addEventListener("click",function(){ setBase(b.dataset.base); }); });
+  document.querySelectorAll("#ctrl [data-who]").forEach(function(b){
+    b.addEventListener("click",function(){ setWho(b.dataset.who); }); });
+  if(LIVE_ENABLED) bind("cLive",function(v){
+    OPT.live=v;
+    if(v){ refreshLive(); liveTimerStart(); }
+    else { liveTimerStop(); drawLive(); }
+  });
+
+  rangeCtl("rTh","vTh", function(v){ return v+" m"; }, null,
+    function(v){ OPT.thresh=+v; recompute(); draw(); renderStats(); });
+  rangeCtl("rEx","vEx", function(v){ return (+v).toFixed(1)+"×"; }, null,
+    function(v){ OPT.exag=+v; draw(); });
+  rangeCtl("rLf","vLf", function(v){ return v+" m"; }, null,
+    function(v){ OPT.lift=+v; draw(); });
+
+  on("bAll","click", flyAll);
+  on("bPyr","click", function(){ flyDay(1); });
+  on("bTop","click",  function(){ tiltHere(-89); });
+  on("bTilt","click", function(){ tiltHere(-32); });
+}
+function chk(id,t,s,on,sw){
+  return '<label class="chk"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'>'
+    +(sw?'<span class="sw '+sw+'"></span>':'')
+    +'<span>'+t+'<small>'+s+'</small></span></label>';
+}
+function bind(id,fn){
+  var e=$(id); if(e) e.addEventListener("change",function(){ fn(e.checked); });
+}
+/* 요소가 없어도 전체가 멈추지 않도록 — 한 컨트롤이 빠져도 나머지는 동작합니다 */
+function on(id,ev,fn){
+  var e=$(id);
+  if(!e){ console.warn("컨트롤 없음:", id); return null; }
+  e.addEventListener(ev,fn); return e;
+}
+function rangeCtl(id,vid,fmt,onLive,onDone){
+  var r=$(id), v=$(vid);
+  if(!r) { console.warn("컨트롤 없음:", id); return; }
+  r.addEventListener("input",function(){ if(v) v.textContent=fmt(r.value); if(onLive) onLive(r.value); });
+  r.addEventListener("change",function(){ if(onDone) onDone(r.value); });
+}
+
+function recompute(){
+  BIKE_DAYS.forEach(function(d){
+    var D=DATA[d];
+    if(D && D.bike && D.walk) D.cmp=compare(D.bike, D.walk, OPT.thresh);
+    /* 도보 v1 ↔ v2 — 같은 기준(thresh)으로 서로 벗어나는 구간을 잽니다 */
+    if(D && D.walk && D.walk2) D.cmp2=compare(D.walk2, D.walk, OPT.thresh);
+  });
+}
+
+/* ══════════ 시작 ══════════ */
+function boot(token){
+  Cesium.Ion.defaultAccessToken = token;
+  var v;
+  try{
+    v = new Cesium.Viewer("cesium",{
+      animation:false, timeline:false, homeButton:false, sceneModePicker:false,
+      navigationHelpButton:false, fullscreenButton:false, geocoder:false,
+      infoBox:true, selectionIndicator:true, baseLayerPicker:false,
+      terrainProvider: undefined
+    });
+  }catch(e){ gateErr("Cesium 을 시작하지 못했습니다: "+e.message); return; }
+  viewer=v;
+  setBase(OPT_BASE_INIT);
+  v.scene.globe.depthTestAgainstTerrain = true;
+  v.scene.screenSpaceCameraController.minimumZoomDistance = 20;
+  /* 더블탭으로 개체를 추적하는 기본 동작을 끕니다 — 주행 모드에서 카메라를 빼앗아 갑니다 */
+  v.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+  v.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  v.scene.skyAtmosphere.show = true;
+  v.scene.fog.enabled = true;
+
+  Cesium.createWorldTerrainAsync({requestVertexNormals:true})
+    .then(function(t){ v.terrainProvider=t; })
+    .catch(function(){ /* 지형 없이도 동작합니다 */ });
+
+  $("gate").classList.add("hide");
+  $("load").classList.remove("hide");
+
+  loadAll(function(done,total){
+    $("lbar").style.width=Math.round(done/total*100)+"%";
+    $("lsub").textContent="GPX "+done+" / "+total;
+  }).then(function(){
+    $("lmsg").textContent="두 노선을 비교하는 중…";
+    return new Promise(function(r){ setTimeout(r,30); });
+  }).then(function(){
+    step("비교 계산", recompute);
+    step("경로 그리기", draw);
+    step("통계 패널", renderStats);
+    step("설정 패널", renderCtrl);
+    step("도움말 표시", setupTip);
+    step("주행 모드", function(){ setupHud(); navEnts(); });
+    step("지도 보기", function(){ OPT.map2d=OPT_MAP2D_INIT; if(OPT.map2d) setMap2d(true); });
+    step("바탕 지도", function(){ setBase(OPT_BASE_INIT); });
+    step("절전", function(){ OPT.eco=OPT_ECO_INIT; setEco(OPT.eco); });
+    step("DAY 0 복원", function(){ plogLoad(); plogCurRecover(); restoreDay0(); renderStats(); });
+    step("좌표로 가기", function(){ if(window.CaminoGoto) CaminoGoto.mount({ viewer:v, setBase:setBase,
+      beforeGo:function(){ if(NAV.on) setNav(false); }, hidden:function(){ return NAV.on; } }); });
+    $("load").classList.add("hide");
+    setTimeout(flyAll, 300);
+  }).catch(function(e){
+    $("lmsg").textContent="불러오지 못했습니다";
+    $("lsub").textContent=e.message;
+  });
+}
+/* 한 단계가 실패해도 나머지는 계속합니다 */
+function step(name, fn){
+  try{ fn(); }
+  catch(e){ console.error("["+name+"] 실패", e);
+    var l=$("lsub"); if(l) l.textContent=name+" 단계에서 문제가 있었습니다 — "+e.message; }
+}
+function gateErr(m){ var e=$("gerr"); e.textContent="⚠ "+m; e.classList.add("on"); }
+
+/* ══════════ 토큰 ══════════
+   찾는 순서
+     1) camino-token.js  (같은 폴더에 두면 가장 확실합니다)
+     2) 주소의 ?token=
+     3) 구글 드라이브 공유 폴더의 cesium-token.txt
+     4) 이 브라우저에 저장해 둔 값
+     5) 그래도 없으면 입력 화면
+*/
+var KEY="caminoIonToken";
+var DRIVE = {
+  folder : "1z6EJEVanJ_Hal3gIzqeAc0eOUfr1EOAK",
+  apiKey : "AIzaSyDzahk0Yhz3faRfMhDS2vQzQ2oADYXhPRg",
+  names  : ["cesium-token.txt","camino-token.js","ion-token.txt","token.txt"]
+};
+
+/* 파일 내용에서 토큰만 뽑아냅니다 (txt · js 둘 다) */
+function pickToken(text){
+  if(!text) return null;
+  var m = text.match(/CESIUM_ION_TOKEN\s*=\s*["']([^"']+)["']/);
+  if(m) return m[1].trim();
+  m = text.match(/ey[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+/);
+  if(m) return m[0];
+  var t = text.trim();
+  return (t.length > 40 && t.indexOf("<") < 0) ? t : null;
+}
+
+function tokenFromDrive(){
+  var base="https://www.googleapis.com/drive/v3/files";
+  var q="'"+DRIVE.folder+"' in parents and trashed=false";
+  var url=base+"?q="+encodeURIComponent(q)
+    +"&fields=files(id,name)&pageSize=200&key="+DRIVE.apiKey;
+  return fetch(url,{cache:"no-cache"})
+    .then(function(r){ if(!r.ok) throw new Error("드라이브 목록 "+r.status); return r.json(); })
+    .then(function(j){
+      var files=(j&&j.files)||[], hit=null;
+      for(var i=0;i<DRIVE.names.length && !hit;i++){
+        hit=files.filter(function(f){
+          return f.name.toLowerCase()===DRIVE.names[i]; })[0]||null;
+      }
+      if(!hit) throw new Error("폴더에 토큰 파일이 없습니다 ("+DRIVE.names.join(" / ")+")");
+      return fetch(base+"/"+hit.id+"?alt=media&key="+DRIVE.apiKey,{cache:"no-cache"});
+    })
+    .then(function(r){ if(!r.ok) throw new Error("토큰 파일 읽기 "+r.status); return r.text(); })
+    .then(function(t){
+      var tok=pickToken(t);
+      if(!tok) throw new Error("파일에서 토큰을 찾지 못했습니다");
+      return tok;
+    });
+}
+function start(){
+  var url=new URLSearchParams(location.search).get("token");
+  var fromFile=(typeof window.CESIUM_ION_TOKEN==="string" && window.CESIUM_ION_TOKEN.length>20)
+    ? window.CESIUM_ION_TOKEN : null;
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+
+  var quick = fromFile || url;
+  if(quick){ $("tok").value=quick; boot(quick); }
+  else{
+    /* 드라이브에서 찾아봅니다 — 실패하면 저장값, 그것도 없으면 입력 화면 */
+    var note=document.createElement("div");
+    note.className="gnote"; note.id="dnote";
+    note.textContent="공유 드라이브에서 토큰을 찾는 중…";
+    $("gerr").parentNode.insertBefore(note, $("gerr"));
+    tokenFromDrive().then(function(t){
+      try{ localStorage.setItem(KEY,t); }catch(e){}
+      $("tok").value=t;
+      note.textContent="드라이브에서 토큰을 받았습니다.";
+      boot(t);
+    }).catch(function(e){
+      note.innerHTML="드라이브에서 받지 못했습니다 — <b>"+esc(e.message)+"</b>";
+      if(saved){ $("tok").value=saved; boot(saved); }
+    });
+  }
+
+  $("go").addEventListener("click",function(){
+    var t=$("tok").value.trim();
+    if(t.length<20){ gateErr("토큰이 너무 짧습니다. Ion Access Token 을 그대로 붙여 넣으세요."); return; }
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+    boot(t);
+  });
+  $("tok").addEventListener("keydown",function(e){ if(e.key==="Enter") $("go").click(); });
+  $("clr").addEventListener("click",function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $("tok").value=""; $("gerr").classList.remove("on");
+  });
+
+  /* 패널 접기 */
+  $("tl").addEventListener("click",function(){
+    var p=$("pl"), on=p.classList.toggle("off");
+    $("tl").classList.toggle("off",on);
+    $("tl").textContent = on ? "통계 ▶" : "◀ 통계";
+  });
+  $("tr").addEventListener("click",function(){
+    var p=$("pr"), on=p.classList.toggle("off");
+    $("tr").classList.toggle("off",on);
+    $("tr").textContent = on ? "◀ 설정" : "설정 ▶";
+  });
+}
+document.addEventListener("visibilitychange",function(){
+  if(!viewer) return;
+  viewer.useDefaultRenderLoop = !document.hidden;      /* 다른 앱을 보는 동안은 그리지 않음 */
+});
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start);
+else start();
+
+})();
+
+</script>
+</body>
+</html>

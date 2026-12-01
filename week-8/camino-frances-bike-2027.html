@@ -30,6 +30,25 @@
   h2{font-family:'Gowun Batang',serif;font-size:clamp(1.25rem,4vw,1.8rem);font-weight:700;margin-top:4px}
   .sec-head p{color:var(--ink-soft);margin-top:6px;max-width:680px;font-size:.9rem}
 
+  /* COVER — 길에서 길을 찾다 */
+  .cover{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1F2A3C}
+  .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(.9)}
+  .cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,28,.25) 0%,rgba(10,16,28,.15) 35%,rgba(10,16,28,.78) 78%,rgba(10,16,28,.92) 100%);z-index:1}
+  .cover .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:46px}
+  .cover-kicker{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--flecha);font-weight:600;display:flex;align-items:center;gap:12px}
+  .cover-kicker::before{content:"";width:34px;height:2px;background:var(--flecha)}
+  .cover h1{font-family:'Gowun Batang',serif;font-size:clamp(2.5rem,9vw,5.4rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin-top:16px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .cover-en{font-family:'Gowun Batang',serif;font-style:italic;font-size:clamp(1rem,2.6vw,1.45rem);color:#E9DCB4;margin-top:8px;letter-spacing:.02em}
+  .cover-poem{margin-top:26px;font-size:clamp(.95rem,2.2vw,1.15rem);line-height:1.9;color:#F3F0E8;max-width:560px;font-weight:300;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .cover-poem b{font-weight:500;color:#fff}
+  .cover-meta{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.84rem;letter-spacing:.08em;color:#D8DCE6}
+  .cover-meta b{color:#fff;font-weight:600}
+  .cover-down{position:absolute;right:18px;bottom:18px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:1rem;animation:cbob 2.2s ease-in-out infinite}
+  @keyframes cbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  .cover-credit{position:absolute;left:14px;bottom:8px;z-index:2;font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.04em}
+  @media(max-width:520px){.cover{min-height:88vh}.cover .wrap{padding-top:120px;padding-bottom:40px}.cover-poem{font-size:.98rem}}
+  header.hero h1.display{font-size:clamp(1.3rem,4.6vw,2.1rem)}
+
   /* HERO */
   header.hero{background:linear-gradient(160deg,var(--camino-blue),var(--camino-blue-2));color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
   header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;pointer-events:none;
@@ -2243,17 +2262,32 @@
      ══════════════════════════════════════════════════════════════════════ -->
 
 </head>
-<body id="top">
+<body>
 
-<header class="hero">
+<section class="cover" id="cover" aria-label="여행 테마">
+  <img class="cover-bg" src="images/cover-camino.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://flatironbike.com/wp-content/uploads/2025/03/biking_the_camino_pilgrimage.jpg'}">
+  <div class="wrap">
+    <div class="cover-kicker">Camino Francés · May 2027</div>
+    <h1>길에서 길을 찾다</h1>
+    <div class="cover-en">Finding Our Way on the Way</div>
+    <p class="cover-poem">서로 다른 곳에서 출발한 두 사람,<br>
+      하나의 길 위에서 <b>다시 만나다.</b><br>
+      그리고 그 길 위에서 <b>앞으로의 길</b>을 찾다.</p>
+    <div class="cover-meta"><span><b>BIN &amp; JIN</b></span><span><b>793.8 km</b> · 13 Days</span><span>May 6 – 22, 2027</span><span>Saint-Jean-Pied-de-Port → Santiago de Compostela</span></div>
+  </div>
+  <a class="cover-down" href="#top" aria-label="아래로">↓</a>
+  <span class="cover-credit">photo · flatironbike.com</span>
+</section>
+
+<header class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">2027. 5. 6 – 5. 22 · Bicigrino</div>
-    <h1 class="display">카미노 프란세스,<br>자전거로 <em>793.6km</em>를 달리다</h1>
+    <h1 class="display" style="font-size:clamp(1.3rem,4.6vw,2.1rem)">카미노 프란세스, 자전거로 <em>793.8km</em>를 달리다</h1>
     <p class="hero-sub"><b style="color:#fff">Bin</b>(미국 Newark 출발)과 <b style="color:#fff">Jin</b>(한국 인천 출발)이
     5월 7일 파리에서 만나 5월 8일 기차로 생장에 들어가, 12일 라이딩 + 레온 휴식 1일로
     산티아고 대성당까지 완주하는 자전거 순례 일정입니다.</p>
     <div class="stats">
-      <div class="stat"><b>793.6 km</b><span>총 주행 거리</span></div>
+      <div class="stat"><b>793.8 km</b><span>총 주행 거리</span></div>
       <div class="stat"><b>12 + 1일</b><span>라이딩 12일 · 휴식 1일 (5/9–5/21)</span></div>
       <div class="stat"><b>65 km</b><span>일평균 주행</span></div>
       <div class="stat"><b>90.0 km</b><span>최장 구간 (5일차)</span></div>
@@ -2282,7 +2316,7 @@
     <div class="sec-head">
       <div class="no">Ⅰ · Perfil</div>
       <h2>고도 프로필</h2>
-      <p>실제 GPX 트랙에서 다시 계산한 값입니다 — 12일 주행 <b>793.6 km</b>,
+      <p>실제 GPX 트랙에서 다시 계산한 값입니다 — 12일 주행 <b>793.8 km</b>,
       누적 상승 <b>11,529 m</b>. 예전 계획표의 어림값(8,500 m)보다 <b>2,900 m</b> 더 오릅니다.
       길이만 보면 평탄해 보이는 날에도 잔오르막이 쌓입니다.<br>
       곡선은 GPX 트랙포인트 <b>14,499개</b>를 그대로 이어 그린 것입니다 —
@@ -2339,11 +2373,11 @@
         <tr><td>10</td><td class="day">5/18<small>화</small></td><td class="route"><b>폰세바돈</b> <small>(Foncebadón)</small> → <b>라스 에레리아스</b> <small>(Las Herrerías · 베가 +4.7 km)</small></td><td class="km">73.3 km</td><td class="gain">+806 m</td><td class="km">620.8</td><td class="ele">1,416 → 1,506 → 713</td></tr>
         <tr><td>11</td><td class="day">5/19<small>수</small></td><td class="route"><b>라스 에레리아스</b> <small>(Las Herrerías)</small> → <b>사리아</b> <small>(Sarria)</small></td><td class="km">57.6 km</td><td class="gain">+1,040 m</td><td class="km">678.4</td><td class="ele">713 → 1,321 → 421</td></tr>
         <tr><td>12</td><td class="day">5/20<small>목</small></td><td class="route"><b>사리아</b> <small>(Sarria)</small> → <b>아르수아</b> <small>(Arzúa)</small></td><td class="km">76.3 km</td><td class="gain">+1,394 m</td><td class="km">754.7</td><td class="ele">421 → 725 → 394</td></tr>
-        <tr><td>13</td><td class="day">5/21<small>금</small></td><td class="route"><b>아르수아</b> <small>(Arzúa)</small> → <b>산티아고 대성당</b> <small>(Santiago de Compostela)</small></td><td class="km">38.9 km</td><td class="gain">+661 m</td><td class="km">793.6</td><td class="ele">394 → 418 → 260</td></tr>
+        <tr><td>13</td><td class="day">5/21<small>금</small></td><td class="route"><b>아르수아</b> <small>(Arzúa)</small> → <b>산티아고 대성당</b> <small>(Santiago de Compostela)</small></td><td class="km">38.9 km</td><td class="gain">+661 m</td><td class="km">793.8</td><td class="ele">394 → 418 → 260</td></tr>
       </tbody>
       <tfoot>
-        <tr><th colspan="3">12일 주행 · 레온 휴식 1일</th><th class="km">793.6 km</th>
-          <th class="gain">+11,529 m</th><th class="km">793.6</th><th><small>GPX 2026-11-27 기준 · 획득고도는 계산 방식에 따라 ±10%</small></th></tr>
+        <tr><th colspan="3">12일 주행 · 레온 휴식 1일</th><th class="km">793.8 km</th>
+          <th class="gain">+11,529 m</th><th class="km">793.8</th><th><small>GPX 2026-11-27 기준 · 획득고도는 계산 방식에 따라 ±10%</small></th></tr>
       </tfoot>
     </table>
     </div>
@@ -2402,7 +2436,7 @@
     <div class="sec-head">
       <div class="no">Llegada</div>
       <h2>산티아고 도착</h2>
-      <p>5/21 금요일, <b>793.6 km</b> 를 마치고 대성당 앞에 섭니다.
+      <p>5/21 금요일, <b>793.8 km</b> 를 마치고 대성당 앞에 섭니다.
       그날 할 일은 셋입니다 — <b>자전거 반납</b>, <b>순례자 증서 받기</b>, 그리고 쉬기.
       세 곳 모두 걸어서 5분 안에 있습니다.</p>
     </div>
@@ -2414,7 +2448,7 @@
           <li><b>Rúa das Carretas 33</b></li>
           <li>매일 <b>10:00 – 19:00</b><small>12/25 · 1/1 휴무 · 입구에서 QR 번호표</small></li>
           <li><b>콤포스텔라</b> 무료 · 라틴어 이름으로 발급</li>
-          <li><b>거리 증서</b> 3 € · 793.6 km 가 적힙니다</li>
+          <li><b>거리 증서</b> 3 € · 793.8 km 가 적힙니다</li>
           <li>도장이 찍힌 <b>크레덴시알</b> + 아래 <b>등록 QR</b>을 가져가세요</li>
         </ul>
         <div class="an">자전거는 <b>마지막 200 km 부터 하루 두 개</b> 도장이 필요합니다 — 폰페라다(DAY 10)부터.
@@ -3742,7 +3776,7 @@
       <div class="fd-row frame fd-final">
         <div class="fd-img pthumb" data-fd="13" style="display:none"><img alt="DAY 13 완주 기념 요리"></div>
         <div class="fd-head"><span class="fd-chip final">D13</span> <b>아르수아 → 산티아고 데 콤포스텔라</b> <small>5/21 금</small></div>
-        <div class="fd-name">⭐ 793.6km 완주 기념 저녁 — Restaurante El Puente</div>
+        <div class="fd-name">⭐ 793.8km 완주 기념 저녁 — Restaurante El Puente</div>
         <div class="fd-menu">전통 갈리시아 마리스께리아 (Marisquería tradicional gallega)</div>
         <div class="fd-addr">📍 Viaducto da Rocha, 11, Bajo, 15706 Santiago de Compostela</div>
         <div class="fd-menu" style="margin-top:8px"><b>추천 메뉴:</b>
@@ -3866,7 +3900,7 @@
 </div>
 <footer class="site">
   <div class="buen display">¡Buen Camino!</div>
-  <p>Camino Francés 793.6km · 2027. 5. 6 – 5. 22 · <b>Bin &amp; Jin</b>의 Bicigrino 일정표<br>
+  <p>Camino Francés 793.8km · 2027. 5. 6 – 5. 22 · <b>Bin &amp; Jin</b>의 Bicigrino 일정표<br>
   라이딩 12일 + 레온 휴식 1일 · 일평균 약 66km · 총 획득고도 11,529m</p>
 </footer>
 
@@ -3955,7 +3989,7 @@
 
 <script src="js/camino-ui.js?v=20261107b" defer></script>
 <script src="js/camino-data.js?v=20261130" defer></script>
-<script src="js/camino-live.js?v=20261107b" defer></script>
+<script src="js/camino-live.js?v=20261130" defer></script>
 <!-- DAY 0 (BIN · JIN) 시험 주행 카드 — 날짜별 상세 카드 맨 앞. 비교하기와 저장소를 함께 씁니다 -->
 <script src="js/camino-shared.js" defer></script>
 <script src="js/camino-day0.js" defer></script>

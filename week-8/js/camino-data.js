@@ -2654,7 +2654,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       +'<div class="cpg-b"><b>1. 자전거 순례자의 발급 조건</b>'
         +'<ul class="cpg-l">'
         +'<li><em>거리</em>Santiago까지 <b>마지막 200 km 이상</b> 자전거 주행 '
-          +'<span class="ok">이번 일정 793.6 km — 충족</span></li>'
+          +'<span class="ok">이번 일정 793.8 km — 충족</span></li>'
         +'<li><em>여권</em>Credencial(순례자 여권)에 경로를 따라 세요를 받을 것</li>'
         +'<li><em>세요</em>마지막 구간은 <b>하루 2개</b>를 받아 두는 것이 안전합니다 '
           +'<span class="sub">공식 규정문에는 개수가 명시되어 있지 않지만, 사무소 확인 관행입니다. '
@@ -2726,11 +2726,11 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<tr><th>경로</th><td>Camino Francés (French Way)</td></tr>'
           +'<tr><th>출발</th><td>Saint-Jean-Pied-de-Port, France · 2027년 5월 9일</td></tr>'
           +'<tr><th>도착</th><td>Santiago de Compostela · 2027년 5월 21일</td></tr>'
-          +'<tr><th>계획 거리</th><td>793.6 km</td></tr>'
+          +'<tr><th>계획 거리</th><td>793.8 km</td></tr>'
         +'</tbody></table>'
         +'<p class="cpg-note" style="margin-top:10px">'
         +'<b>주의</b> 증서에 적히는 거리는 Pilgrim Office 가 크레덴시알과 인정 경로를 확인해 '
-        +'<b>직접 결정</b>합니다. 793.6 km 는 우리 계획 거리일 뿐, 그대로 기재된다고 볼 수 없습니다.</p></div>'
+        +'<b>직접 결정</b>합니다. 793.8 km 는 우리 계획 거리일 뿐, 그대로 기재된다고 볼 수 없습니다.</p></div>'
 
       +'<div class="cpg-b"><b>3. 신청 방법</b>'
         +'<p class="cpg-p">따로 등록하는 곳은 없습니다. 앞의 <b>온라인 등록</b> 화면에서 '
@@ -2761,7 +2761,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<tr><th>도착일</th><td class="yes">있음</td><td class="yes">있음</td></tr>'
           +'<tr><th>가격</th><td>무료</td><td>3 €</td></tr>'
         +'</tbody></table></div>'
-        +'<p class="cpg-p">Compostela 에는 793.6 km 가 남지 않습니다. '
+        +'<p class="cpg-p">Compostela 에는 793.8 km 가 남지 않습니다. '
         +'이번 자전거 순례의 기록으로는 <b>두 가지를 함께 받는 편</b>을 권합니다.</p></div>'
       +'</div>';
   }
@@ -2855,7 +2855,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     return '<div class="ppc-t">CREDENCIAL DEL PEREGRINO</div>'
       +'<div class="ppc-n">'+p.n+'</div>'
       +'<div class="ppc-s">Camino Francés · 2027</div>'
-      +'<div class="ppc-d">Saint-Jean-Pied-de-Port → Santiago de Compostela · 793.6 km</div>';
+      +'<div class="ppc-d">Saint-Jean-Pied-de-Port → Santiago de Compostela · 793.8 km</div>';
   }
   function whoTabs(){
     return '<div class="ppwhobar">'+PP.people.map(function(p){
