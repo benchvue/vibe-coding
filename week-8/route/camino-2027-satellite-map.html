@@ -155,7 +155,8 @@ function drawProfile(n){
   var el=document.getElementById("prof"),W=el.clientWidth||800,H=el.clientHeight||160,t=TR[n],pts=t.pts;
   var L0=44,R0=14,T0=18,B0=22,w=W-L0-R0,h=H-T0-B0,km=t.km;
   var mn=1e9,mx=-1e9;pts.forEach(function(p){if(p[2]<mn)mn=p[2];if(p[2]>mx)mx=p[2];}); mn=Math.floor(mn/100)*100;mx=Math.ceil((mx+30)/100)*100;
-  var X=function(k){return L0+k/km*w;},Y=function(e){return T0+(1-(e-mn)/(mx-mn))*h;};
+  /* 역방향: 오른쪽 출발 → 왼쪽 도착 */
+  var X=function(k){return L0+(1-k/km)*w;},Y=function(e){return T0+(1-(e-mn)/(mx-mn))*h;};
   var d="M"+X(0)+" "+Y(pts[0][2]);pts.forEach(function(p){d+="L"+X(p[3]).toFixed(1)+" "+Y(p[2]).toFixed(1);});
   var area=d+"L"+X(km)+" "+(T0+h)+"L"+X(0)+" "+(T0+h)+"Z";
   var s='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8B45" stop-opacity=".8"/><stop offset="1" stop-color="#2E8B45" stop-opacity=".15"/></linearGradient></defs>';
@@ -164,7 +165,8 @@ function drawProfile(n){
   s+='<path d="'+area+'" fill="url(#g)"/><path d="'+d+'" fill="none" stroke="#2F6B33" stroke-width="1.6"/>';
   var st=stats(pts); var imx=0;pts.forEach(function(p,i){if(p[2]>=st.mx)imx=i;});
   s+='<circle cx="'+X(pts[imx][3])+'" cy="'+Y(pts[imx][2])+'" r="3" fill="#C92A2A"/><text class="pf-sub" x="'+Math.min(W-60,Math.max(L0+10,X(pts[imx][3])))+'" y="'+(Y(pts[imx][2])-6)+'" text-anchor="middle">최고 '+Math.round(st.mx)+' m · '+pts[imx][3].toFixed(1)+' km</text>';
-  s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">DAY '+n+' 고도 (m) · 거리 (km)</text></svg>';
+  s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">DAY '+n+' 고도 (m) · 거리 (km) · 오른쪽 출발 → 왼쪽 도착</text>';
+  s+='<text class="pf-ax" x="'+(W-R0)+'" y="'+(T0-5)+'" text-anchor="end" style="fill:#1B6FD0;font-weight:700">출발 ▶</text></svg>';
   el.innerHTML=s;
 }
 function drawProfileAll(){
