@@ -1076,6 +1076,9 @@
   .wxwt{font-weight:700;font-size:.82rem} .wxwt small{font-weight:400;color:var(--ink-soft);font-size:.68rem}
   .wxwsum{font-size:.76rem;color:var(--ink-soft)} .wxwrow.warn .wxwsum b{color:#B45309} .wxwrow.bad .wxwsum b{color:#B91C1C}
   .wxwcells{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:3px}
+  .jpack td small{display:block;color:var(--ink-soft);font-size:.72rem;line-height:1.3}
+  .jpack td i{font-style:normal;color:var(--ink-soft);font-size:.78rem;margin-left:4px}
+  .jpack tr.jg td{background:#F3F6F2;border-top:2px solid #DDE3EA}
   .wxwleg{margin-top:6px;font-size:.68rem;color:var(--ink-soft);line-height:1.5}
   .wxwc{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;line-height:1;padding:3px 0;border-radius:6px;background:#F7F5EE}
   .wxwc i{font-style:normal;color:#A79E86;font-size:.6rem} .wxwc svg{width:20px;height:20px} .wxwc b{font-variant-numeric:tabular-nums}
@@ -3489,8 +3492,7 @@
       <div class="no">Ⅶ · Equipaje</div>
       <h2>준비물</h2>
       <p>렌탈 자전거에 패니어를 달아 싣는 개인 짐 목록입니다.
-      Bin 총 5,997g (약 6.0kg) — 자전거 순례 짐으로 이상적인 무게입니다.
-      Jin의 목록은 추후 채워 넣을 예정입니다.</p>
+      Bin 총 5,997 g (약 6.0 kg), Jin 총 9,201 g — 젤 절반·아이패드·침낭을 빼면 7,838 g (약 7.8 kg).</p>
     </div>
     <div class="flow-grid">
       <div class="flow" style="padding:0;overflow:hidden">
@@ -3538,19 +3540,80 @@
         </div>
       </div>
       <div class="flow" style="padding:0;overflow:hidden;align-self:start">
-        <h3 style="margin:0;padding:14px 16px 10px"><span class="who jin">JIN</span> 준비물 <span class="chip">추후 입력</span></h3>
+        <h3 style="margin:0;padding:14px 16px 10px"><span class="who jin">JIN</span> 준비물 <span class="chip">5개 분류 · 58개 품목</span></h3>
         <div class="sched-wrap" style="border:none;border-radius:0">
-        <table class="sched" style="min-width:0">
+        <table class="sched jpack" style="min-width:0">
           <thead><tr><th>용품</th><th style="text-align:right">무게 (g)</th></tr></thead>
           <tbody>
-        <tr><td>&nbsp;</td><td class="km">&nbsp;</td></tr>
-        <tr><td>&nbsp;</td><td class="km">&nbsp;</td></tr>
-        <tr><td>&nbsp;</td><td class="km">&nbsp;</td></tr>
-            <tr style="background:#FBFAF5"><td><b>총무게</b></td><td class="km"><b>—</b></td></tr>
+<tr class="jg"><td><b>자전거 용품</b> <small>에너지젤을 레온에서 보급한다는 전제</small></td><td class="km"><b>2,720</b></td></tr>
+<tr><td>자전거 헬멧</td><td class="km">344</td></tr>
+<tr><td>다목적 렌치</td><td class="km">173</td></tr>
+<tr><td>선글라스</td><td class="km">88</td></tr>
+<tr><td>속도계 센서</td><td class="km">14</td></tr>
+<tr><td>케이던스 센서</td><td class="km">12</td></tr>
+<tr><td>휴대폰 거치대</td><td class="km">50</td></tr>
+<tr><td>후미등 거치대</td><td class="km">40</td></tr>
+<tr><td>가민 거치대</td><td class="km">47</td></tr>
+<tr><td>전조등 거치대 <small>가민 거치대와 합칠지 결정</small></td><td class="km">50</td></tr>
+<tr><td>핸들바 백</td><td class="km">182</td></tr>
+<tr><td>전동 펌프</td><td class="km">180</td></tr>
+<tr><td>가민 1030</td><td class="km">140</td></tr>
+<tr><td>후미등</td><td class="km">72</td></tr>
+<tr><td>전조등</td><td class="km">147</td></tr>
+<tr><td>세나 바이컴</td><td class="km">21</td></tr>
+<tr><td>에너지젤 <i>×28/14</i> <small>요헤미티·프로게이너·그렘샷 · 반만 들고 가면 580 g</small></td><td class="km">1,160</td></tr>
+<tr class="jg"><td><b>자전거용 의류</b></td><td class="km"><b>1,807</b></td></tr>
+<tr><td>저지 <i>×2</i> <small>봄 / 초겨울</small></td><td class="km">632</td></tr>
+<tr><td>빕 <i>×2</i> <small>아소스 / 새라파</small></td><td class="km">374</td></tr>
+<tr><td>바람막이</td><td class="km">77</td></tr>
+<tr><td>질레</td><td class="km">77</td></tr>
+<tr><td>베이스 레이어 <i>×2</i> <small>검정 / 흰색(M)</small></td><td class="km">176</td></tr>
+<tr><td>라이딩 장갑</td><td class="km">34</td></tr>
+<tr><td>워머</td><td class="km">112</td></tr>
+<tr><td>팔토시</td><td class="km">35</td></tr>
+<tr><td>바라클라바 <i>×2</i> <small>여름 / 초겨울</small></td><td class="km">68</td></tr>
+<tr><td>우비</td><td class="km">144</td></tr>
+<tr><td>양말 <i>×2</i></td><td class="km">78</td></tr>
+<tr class="jg"><td><b>생활복</b></td><td class="km"><b>1,071</b></td></tr>
+<tr><td>경량 패딩</td><td class="km">234</td></tr>
+<tr><td>바지</td><td class="km">405</td></tr>
+<tr><td>웃도리</td><td class="km">277</td></tr>
+<tr><td>팬티 <i>×2</i> <small>기능성 또는 베이스레이어 겸용</small></td><td class="km">155</td></tr>
+<tr class="jg"><td><b>전자기기</b> <small>아이패드 빼면 1,198 g</small></td><td class="km"><b>1,601</b></td></tr>
+<tr><td>핸드폰</td><td class="km">231</td></tr>
+<tr><td>아이패드 <small>뺄지 검토</small></td><td class="km">403</td></tr>
+<tr><td>이어팟</td><td class="km">83</td></tr>
+<tr><td>위치</td><td class="km">60</td></tr>
+<tr><td>충전기</td><td class="km">302</td></tr>
+<tr><td>보조 배터리 <small>벨킨 20,000 mAh 45W 구매 예정</small></td><td class="km">392</td></tr>
+<tr><td>케이블 파우치</td><td class="km">130</td></tr>
+<tr><td>애플 워치</td><td class="km">—</td></tr>
+<tr><td>USB A–C <i>×2</i> <small>휴대폰 · 세나 · 배터리 · 펌프</small></td><td class="km">—</td></tr>
+<tr><td>USB A–Mini <i>×2</i> <small>1030 · 전조등 · 후미등</small></td><td class="km">—</td></tr>
+<tr class="jg"><td><b>생활용품</b> <small>침낭 빼면 1,622 g</small></td><td class="km"><b>2,002</b></td></tr>
+<tr><td>물티슈</td><td class="km">233</td></tr>
+<tr><td>선크림 <small>스틱 + 액체</small></td><td class="km">100</td></tr>
+<tr><td>의약품 <small>복용약</small></td><td class="km">—</td></tr>
+<tr><td>스포츠 타월</td><td class="km">57</td></tr>
+<tr><td>샴푸·바디워시 <small>기내 반입 100 ml 용기</small></td><td class="km">143</td></tr>
+<tr><td>세면용품 <small>면도기 · 칫솔 · 치약 · 치실</small></td><td class="km">210</td></tr>
+<tr><td>종이 세제</td><td class="km">—</td></tr>
+<tr><td>세탁망</td><td class="km">35</td></tr>
+<tr><td>빨래집게 <i>×5</i></td><td class="km">—</td></tr>
+<tr><td>휴대형 파우치 <small>시장바구니</small></td><td class="km">56</td></tr>
+<tr><td>슬리퍼</td><td class="km">330</td></tr>
+<tr><td>여권</td><td class="km">47</td></tr>
+<tr><td>지갑</td><td class="km">140</td></tr>
+<tr><td>소지품 가방 <small>여권 · 지갑</small></td><td class="km">200</td></tr>
+<tr><td>지퍼 비닐백 <i>×5</i> <small>의류 압축 파우치 검토</small></td><td class="km">50</td></tr>
+<tr><td>손톱깎이</td><td class="km">21</td></tr>
+<tr><td>침낭 <small>뺄지 검토</small></td><td class="km">380</td></tr>
+            <tr style="background:#FFF3D0"><td><b>총무게</b> <small>전부 가져갈 때</small></td><td class="km"><b>9,201 g</b></td></tr>
+            <tr style="background:#E8F3EA"><td><b>줄인 무게</b> <small>젤 반(레온 보급) · 아이패드 · 침낭 제외</small></td><td class="km"><b>7,838 g</b></td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note" style="margin:12px 14px 14px">Jin의 준비물 목록이 정해지면 여기에 추가하세요.</div>
+        <div class="note" style="margin:12px 14px 14px">무게 미기재(—) 품목은 합계에 안 들어 있음. 부엘링 귀국편 기내 10 kg 기준이라 자전거 의류·전자기기까지 합치면 여유가 많지 않음 — 아이패드·침낭 제외 여부가 핵심.</div>
       </div>
     </div>
   </div>
