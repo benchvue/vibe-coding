@@ -568,7 +568,7 @@ var GPS={watch:null, fix:null, last:null, err:"", acceptEvery:2000};
 var NAV={on:false, who:"bin", src:"live", zi:3, timer:null, posMode:"gps",
          hdg:null, last:null, pos:null, ents:null};
 /* DAY 0 · 가져온 GPX 로 하는 시험 주행 */
-var D0_VER="v20261129-65";
+var D0_VER="v20261212-66";
 /* 10/5 JIN 과 정리: 폰 GPS 로 위치가 거의 실시간이라
    · 휴식 단추 — 서버 위치 예측을 멈추려던 것이라 이제 쓸모 없음
    · "여기예요" — 화면 오차는 GPS 자취 + 오늘 주행 GPX 로 저절로 채점되므로 뺌
@@ -595,7 +595,8 @@ var LIVEDRV={apiKey:"AIzaSyDzahk0Yhz3faRfMhDS2vQzQ2oADYXhPRg",
   exec:"https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec",
   key:"camino2027-bin-jin-x7k2m9"};
 var OPT_MAP2D_INIT=true;
-var OPT={map2d:true, base:"map", eco:true, walk:true, walk2:true,bike:true,off:true,wpt:true,live:false,dayColor:false,
+var PB={full:null,pts:null,cum:null,jk:null,bikeA:null,err:null};   /* DAY 1 Plan B — 발카를로스 도로 (route/camino-2027-day01b.gpx) */
+var OPT={map2d:true, base:"map", eco:true, walk:true, walk2:true,bike:true,off:true,wpt:true,live:false,dayColor:false,planB:false,
          thresh:100, exag:1.0, lift:80, xray:true};
 
 
@@ -1090,6 +1091,7 @@ function gpsStart(){
     /* 어느 궤적 위에 있나 — DAY 0 궤적 400 m 안이면 그것, 아니면 노선 색인 3 km 안 */
     f.track=null; f.km=null;
     if(D0.pts.length){ var p0=projectOn(D0.pts,D0.cum,f.lat,f.lon,(GPS.fix&&GPS.fix.track==="d0")?GPS.fix.km:undefined); if(p0&&p0.off<=400){ f.track="d0"; f.km=p0.km; f.off=p0.off; } }
+    if(!f.track){ var pb=projectPlanB(f.lat,f.lon); if(pb){ f.track="pb"; f.km=pb.km; f.off=pb.off; f.pbkm=pb.pbkm; f.pbleft=pb.pbleft; } }
     if(!f.track && IDX&&IDX.length){ var pi=projectOn(IDX.map(function(r){return {lat:r[0],lon:r[1]};}), IDX.map(function(r){return r[2];}), f.lat,f.lon);
       if(pi&&pi.off<=3000){ f.track="idx"; f.km=pi.km; } }
     GPS.last=GPS.fix; GPS.fix=f;
@@ -1501,7 +1503,7 @@ function riderState(){
     /* 진행 막대 · 위쪽 "km (%)" — 폰 GPS 에서도 (10/5 빠져 있던 것) */
     var gTot = f.track==="d0" ? (D0.total||0) : (IDX&&IDX.length ? IDX[IDX.length-1][2] : 0);
     var g={lat:f.lat, lon:f.lon, hdg:f.hdg, km:f.km, pct:(f.km!==null&&gTot)?f.km/gTot:null,
-      sub:"폰 GPS · ±"+Math.round(f.acc)+" m · "+agoText(new Date(f.at).toISOString())+(GPS.err?" · "+GPS.err:"")};
+      sub:(f.track==="pb"?"Plan B 발카를로스 도로 · 합류까지 "+f.pbleft.toFixed(1)+" km · ":"")+"폰 GPS · ±"+Math.round(f.acc)+" m · "+agoText(new Date(f.at).toISOString())+(GPS.err?" · "+GPS.err:"")};
     g.ele = (f.track==="d0" ? d0State(f.km).ele : nearestEleAt(f.lat,f.lon))*OPT.exag+OPT.lift;
     return g;
   }
@@ -2623,7 +2625,37 @@ function loadAll(onProg){
       DATA[d].walk2=p.pts;
     }).catch(function(e){ DATA[d]=DATA[d]||{}; DATA[d].walk2Err=e.message; }));
   });
+  /* DAY 1 Plan B — 생장→D933/N-135→이바녜타→론세스바예스→수비리 (악천후용). 없어도 진행에 영향 없음 */
+  jobs.push(fetchText("route/camino-2027-day01b.gpx").then(function(t){
+    var p=parseGpx(t); PB.full=p.pts;
+    /* 1부(론세스바예스 합류점까지)만 따로 — 주행 모드 투영용 */
+    var J={lat:43.008726,lon:-1.319914}, cut=PB.full.length-1;
+    for(var i=0;i<PB.full.length;i++){ if(hav(PB.full[i],J)<30){ cut=i; break; } }
+    PB.pts=PB.full.slice(0,cut+1);
+    var cum=[0]; for(var k=1;k<PB.pts.length;k++) cum.push(cum[k-1]+hav(PB.pts[k-1],PB.pts[k])/1000);
+    PB.cum=cum;
+  }).catch(function(e){ PB.err=e.message; }));
   return Promise.all(jobs);
+}
+/* Plan B 켜고 끄기 — DAY 1 자전거 트랙을 바꿔 끼우고 다시 계산·그림 */
+function setPlanB(on){
+  OPT.planB=!!on;
+  var D=DATA[1]=DATA[1]||{};
+  if(OPT.planB){ if(!PB.full){ alert("Plan B GPX(route/camino-2027-day01b.gpx)를 읽지 못했습니다"+(PB.err?" — "+PB.err:"")); OPT.planB=false; var c=$("cPlanB"); if(c) c.checked=false; return; }
+    if(!PB.bikeA) PB.bikeA=D.bike; D.bike=PB.full; }
+  else if(PB.bikeA){ D.bike=PB.bikeA; }
+  try{ localStorage.setItem("camino.planB", OPT.planB?"1":"0"); }catch(e){}
+  recompute(); draw(); renderStats();
+}
+/* Plan B 1부 위에 있으면 (400 m 안) 노선 색인 km 로 환산 — 생장 0 → 합류점은 기본 노선 km 와 맞춤 */
+function projectPlanB(lat,lon){
+  if(!OPT.planB || !PB.pts || !IDX || !IDX.length) return null;
+  var pr=projectOn(PB.pts,PB.cum,lat,lon); if(!pr || pr.off>400) return null;
+  if(PB.jk===null){ var J=PB.pts[PB.pts.length-1];
+    var pj=projectOn(IDX.map(function(r){return {lat:r[0],lon:r[1]};}), IDX.map(function(r){return r[2];}), J.lat,J.lon);
+    PB.jk = pj ? pj.km : null; }
+  var tot=PB.cum[PB.cum.length-1]||1;
+  return { km: PB.jk!==null ? pr.km/tot*PB.jk : pr.km, off:pr.off, pbkm:pr.km, pbleft:tot-pr.km };
 }
 
 /* ══════════ 그리기 ══════════ */
@@ -3130,6 +3162,7 @@ function renderCtrl(){
     +chk("cWalk","도보 노선 v1","산티아고 순례길 원본 (route/walking)",OPT.walk,"walk")
     +chk("cWalk2","도보 노선 v2","compostelle.fr · VisuGPX 767 km · 보라",OPT.walk2,"walk2")
     +chk("cBike","자전거 노선","우회로를 반영한 실제 주행",OPT.bike,"bike")
+    +chk("cPlanB","DAY 1 Plan B · 발카를로스 도로","눈·강풍·체력 비상용 — 생장→D933/N-135→이바녜타→론세스바예스 (52.9 km · 전 구간 포장)",OPT.planB,"bike")
     +chk("cOff","갈라지는 구간","굵게 강조합니다",OPT.off,"off")
     +chk("cWpt","알베르게 · 포토존 아이콘","가까이 가야 보입니다",OPT.wpt,"")
     +chk("cDay","날짜별 색상","날마다 다른 색으로",OPT.dayColor,"")
@@ -3204,6 +3237,7 @@ function renderCtrl(){
   bind("cWalk", function(v){ OPT.walk=v; applyShow(); });
   bind("cWalk2", function(v){ OPT.walk2=v; applyShow(); });
   bind("cBike", function(v){ OPT.bike=v; applyShow(); });
+  bind("cPlanB", function(v){ setPlanB(v); });
   bind("cOff",  function(v){ OPT.off=v;  applyShow(); });
   bind("cWpt",  function(v){ OPT.wpt=v;  applyShow(); });
   bind("cDay",  function(v){ OPT.dayColor=v; draw(); });
@@ -3302,6 +3336,7 @@ function boot(token){
     $("lmsg").textContent="두 노선을 비교하는 중…";
     return new Promise(function(r){ setTimeout(r,30); });
   }).then(function(){
+    step("Plan B 복원", function(){ var sv=null; try{ sv=localStorage.getItem("camino.planB"); }catch(e){} if(sv==="1" && PB.full){ OPT.planB=true; PB.bikeA=DATA[1]&&DATA[1].bike; DATA[1]=DATA[1]||{}; DATA[1].bike=PB.full; } });
     step("비교 계산", recompute);
     step("경로 그리기", draw);
     step("통계 패널", renderStats);
