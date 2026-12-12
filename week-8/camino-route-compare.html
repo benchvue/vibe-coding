@@ -232,6 +232,7 @@
   .hud-src button{min-width:0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 4px;
     font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hud-src button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .hud-src #hplanb{color:#C0392B;border-color:#C0392B;border-style:dashed}.hud-src #hplanb.on{background:#C0392B;color:#fff;border-style:solid}
   .hud-stat{font-size:.68rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:center;padding:1px 0 2px;min-height:1em}
   .hud-stat:empty{display:none}
   .hud-play{display:flex;align-items:center;gap:8px}
@@ -516,6 +517,7 @@
       <button data-src="day0" id="hsrc0">DAY 0 시험</button>
       <button data-src="live" id="hsrcL">실시간 위치</button>
       <button data-src="gps" id="hsrcG">📍 폰 GPS</button>
+      <button id="hplanb" type="button" title="DAY 1 Plan B — 발카를로스 도로(N-135)로 출발">🅱 Plan B</button>
       <button id="hblk" type="button">🌙 화면 끄기</button>
     </div>
     <div class="hud-stat" id="hstat"></div>
@@ -568,7 +570,7 @@ var GPS={watch:null, fix:null, last:null, err:"", acceptEvery:2000};
 var NAV={on:false, who:"bin", src:"live", zi:3, timer:null, posMode:"gps",
          hdg:null, last:null, pos:null, ents:null};
 /* DAY 0 · 가져온 GPX 로 하는 시험 주행 */
-var D0_VER="v20261212-66";
+var D0_VER="v20261212-67";
 /* 10/5 JIN 과 정리: 폰 GPS 로 위치가 거의 실시간이라
    · 휴식 단추 — 서버 위치 예측을 멈추려던 것이라 이제 쓸모 없음
    · "여기예요" — 화면 오차는 GPS 자취 + 오늘 주행 GPX 로 저절로 채점되므로 뺌
@@ -2020,6 +2022,8 @@ function setupHud(){
     b.style.touchAction="none"; })();
   on("hztog","click",function(){ var z=$("hzoomw"), open=!z.classList.toggle("hide"); this.classList.toggle("open",open); this.textContent=open?"›":"‹"; });
   on("hexit","click",function(){ setNav(false); });
+  on("hplanb","click",function(){ setPlanB(!OPT.planB); if(OPT.planB && WPX.voice) wpxSay("플랜 B, 발카를로스 도로로 안내합니다"); });
+  (function(){ var hb=$("hplanb"); if(hb && OPT.planB){ hb.classList.add("on"); hb.textContent="🅱 Plan B 켜짐"; } })();
   on("hrest","click",restToggle);
   /* "여기예요" — 띠는 1초 남짓마다 새로 그려져 단추도 새로 생깁니다. click 은 손가락을 떼는 순간에
      단추가 바뀌어 있으면 사라져서(10/3 JIN: 25곳 중 12곳만 기록) 손가락이 닿는 순간(pointerdown)에 기록 */
@@ -2236,6 +2240,8 @@ function offRouteCheck(){
    누적 km · 길에서 벗어난 거리 · 왼쪽/오른쪽을 구합니다. 궤적이 바뀔 때 한 번만 계산합니다. */
 var WPX={list:[], key:"", open:false, voice:false, said:{}, said1k:{}, lastT:0, lastHtml:""};
 function wpxTrack(){
+  if(NAV.src==="gps" && GPS.fix && GPS.fix.track==="pb" && PB.pts)
+    return {key:"pb", pts:PB.pts, cum:PB.cum, pb:true};
   if(NAV.src==="gps" && GPS.fix && GPS.fix.track==="d0" && D0.pts.length)
     return {key:"d0:"+D0.name+":"+D0.pts.length, pts:D0.pts, cum:D0.cum};
   if(NAV.src==="day0" && D0.pts.length)
@@ -2304,10 +2310,12 @@ function wpxBuild(){
       if(p && p.off<=400) WPX.list.push({name:w.name||"", cmt:w.cmt||"", sym:w.sym, day:d, km:p.km, off:p.off, side:p.side, lat:w.lat, lon:w.lon});
     });
   });
+  if(tr.pb){ PB_WPTS.forEach(function(w){ var p=projectOn(tr.pts,tr.cum,w.lat,w.lon);
+      if(p && p.off<=400) WPX.list.push({name:w.name, cmt:w.cmt, sym:w.sym, day:1, km:p.km, off:p.off, side:p.side, lat:w.lat, lon:w.lon}); }); }
   WPX.list.sort(function(a,b){ return a.km-b.km; });
 }
 function wpxCurKm(){
-  if(NAV.src==="gps") return GPS.fix ? GPS.fix.km : null;
+  if(NAV.src==="gps") return GPS.fix ? (GPS.fix.track==="pb" ? GPS.fix.pbkm : GPS.fix.km) : null;
   if(NAV.src==="day0" && D0.pts.length) return D0.km;
   /* 실시간: 예측 위치의 km (노선 색인 또는 DAY 0 궤적) */
   var pr=predict(NAV.who); if(pr && (pr.mode==="km"||pr.mode==="d0") && typeof pr.km==="number") return pr.km;
@@ -2645,8 +2653,19 @@ function setPlanB(on){
     if(!PB.bikeA) PB.bikeA=D.bike; D.bike=PB.full; }
   else if(PB.bikeA){ D.bike=PB.bikeA; }
   try{ localStorage.setItem("camino.planB", OPT.planB?"1":"0"); }catch(e){}
+  var c=$("cPlanB"); if(c) c.checked=OPT.planB;
+  var hb=$("hplanb"); if(hb){ hb.classList.toggle("on",OPT.planB); hb.textContent=OPT.planB?"🅱 Plan B 켜짐":"🅱 Plan B"; }
+  WPX.key="";                                   /* 명소 띠를 새 궤적으로 다시 만들게 */
+  if(GPS.fix){ GPS.fix.track=null; }            /* 다음 위치부터 새 궤적에 투영 */
   recompute(); draw(); renderStats();
 }
+/* Plan B 1부의 길잡이 명소 (도로 위) — 주행 모드 명소 띠·음성 안내용 */
+var PB_WPTS=[
+  {name:"아르네기 (Arnéguy) · 국경",      cmt:"여기부터 스페인 N-135 · 도로 번호 바뀜",         sym:"Flag",   lat:43.1092, lon:-1.2830},
+  {name:"발카를로스 (Valcarlos/Luzaide)", cmt:"마을 · 바·카페·식수 — 오르막 전 마지막 보급",    sym:"Water",  lat:43.0905, lon:-1.3032},
+  {name:"가녜콜레타 (Gañecoleta)",        cmt:"여기부터 헤어핀 본격 오르막 · 평균 6% · 도로 유지", sym:"Danger", lat:43.0640, lon:-1.3080},
+  {name:"이바녜타 고개 1,057 m",          cmt:"롤랑 기념비 · 예배당 · 정상 — 론세스바예스까지 내리막", sym:"Summit", lat:43.0199, lon:-1.3236},
+  {name:"론세스바예스 (Roncesvalles)",    cmt:"순례자 사무소·도장 · 여기서 기본 경로와 합류",     sym:"Flag",   lat:43.0092, lon:-1.3195}];
 /* Plan B 1부 위에 있으면 (400 m 안) 노선 색인 km 로 환산 — 생장 0 → 합류점은 기본 노선 km 와 맞춤 */
 function projectPlanB(lat,lon){
   if(!OPT.planB || !PB.pts || !IDX || !IDX.length) return null;
