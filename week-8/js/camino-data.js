@@ -857,7 +857,13 @@ var CAMINO_SPOTS = {
  {k:"푸엔테 라 레이나 로마네스크 다리",o:"Puente Románico de Puente la Reina",e:"Romanesque Bridge of Puente la Reina",w:"es|Puente la Reina",q:"Puente la Reina puente romanico",
   d:"11세기 나바라 왕비가 순례자를 위해 놓아 마을 이름까지 '왕비의 다리'가 된 여섯 아치의 로마네스크 다리입니다. 프랑스에서 내려온 여러 길과 아라곤 길이 바로 이 지점에서 하나로 합쳐집니다. 카미노를 상징하는 가장 유명한 다리로, 강물에 비친 아치가 사진 포인트입니다."},
  {k:"에스테야 구시가지",o:"Casco Antiguo de Estella",e:"Estella Old Town",w:"es|Estella-Lizarra",q:"Estella Navarra casco antiguo",
-  d:"'북쪽의 톨레도'라 불릴 만큼 로마네스크 건축이 밀집한 중세 도시입니다. 스페인에 몇 남지 않은 로마네스크 왕궁인 나바라 왕궁과 산 페드로 데 라 루아 성당의 회랑이 대표 볼거리입니다. 에가 강을 낀 좁은 골목과 계단길이 그대로 남아 있어 하루를 마무리하기 좋습니다."}
+  d:"'북쪽의 톨레도'라 불릴 만큼 로마네스크 건축이 밀집한 중세 도시입니다. 스페인에 몇 남지 않은 로마네스크 왕궁인 나바라 왕궁과 산 페드로 데 라 루아 성당의 회랑이 대표 볼거리입니다. 에가 강을 낀 좁은 골목과 계단길이 그대로 남아 있어 하루를 마무리하기 좋습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"막달레나 다리",o:"Puente de la Magdalena",e:"Magdalena Bridge",w:"es|Puente de la Magdalena (Pamplona)",q:"Puente de la Magdalena Pamplona",
+  d:"아르가 강을 건너 팜플로나로 들어가는 순례자의 역사적인 관문입니다. 로마네스크·고딕 양식의 다리로 17세기에 다시 놓였고, 수백 년 동안 순례자들이 이 다리를 건너 나바라의 수도에 들어왔습니다. 다리를 건너면 곧바로 성벽과 프랑스 문이 이어집니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"팜플로나 성벽과 프랑스 문",o:"Murallas de Pamplona · Portal de Francia",e:"Pamplona Walls · France Gate",w:"es|Murallas de Pamplona",q:"Portal de Francia Pamplona muralla",
+  d:"순례자는 1553년 펠리페 2세 때 세운 성벽의 프랑스 문(포르탈 데 프란시아)을 지나 구시가지로 들어갑니다. 유럽에서 가장 잘 보존된 르네상스 성벽 가운데 하나로, 문 위의 문장과 도개교 장치가 남아 있습니다. 자전거를 끌고 통과하면서 성벽 위 산책로에서 강 쪽 전망을 볼 수 있습니다."}
 ],
 3:[
  {k:"이라체 수도원",o:"Monasterio de Irache",e:"Irache Monastery",w:"es|Monasterio de Irache",q:"Monasterio de Irache",
@@ -869,7 +875,13 @@ var CAMINO_SPOTS = {
  {k:"로그로뇨 산타 마리아 라 레돈다 공동대성당",o:"Concatedral de Santa María de la Redonda",e:"Co-Cathedral of Santa María de la Redonda",w:"es|Concatedral de Santa María de la Redonda",q:"Concatedral Santa Maria la Redonda Logrono",
   d:"'쌍둥이 탑'이라 불리는 두 개의 바로크 탑이 인상적인 라 리오하의 대표 성당입니다. 원형 로마네스크 교회 자리에 세워져 '라 레돈다(둥근)'라는 이름이 붙었습니다. 내부에 미켈란젤로 화풍의 십자가 그림이 소장되어 있습니다."},
  {k:"로그로뇨 구시가지",o:"Casco Antiguo de Logroño",e:"Logroño Old Town",w:"es|Logroño",q:"Logrono calle Laurel pinchos",
-  d:"라 리오하 와인의 수도이자 카미노에서 손꼽히는 미식 도시입니다. 저녁이면 라우렐 거리(Calle Laurel)의 수십 개 바가 저마다 한 가지 핀초만 전문으로 내놓습니다. 버섯 꼬치, 감자 요리에 리오하 와인 한 잔을 곁들이며 순례 중 가장 즐거운 저녁을 보낼 수 있습니다."}
+  d:"라 리오하 와인의 수도이자 카미노에서 손꼽히는 미식 도시입니다. 저녁이면 라우렐 거리(Calle Laurel)의 수십 개 바가 저마다 한 가지 핀초만 전문으로 내놓습니다. 버섯 꼬치, 감자 요리에 리오하 와인 한 잔을 곁들이며 순례 중 가장 즐거운 저녁을 보낼 수 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"토레스 델 리오 성묘 성당",o:"Iglesia del Santo Sepulcro (Torres del Río)",e:"Church of the Holy Sepulchre, Torres del Río",w:"es|Iglesia del Santo Sepulcro (Torres del Río)",q:"Santo Sepulcro Torres del Rio",
+  d:"1160~1170년에 지은 팔각형 평면의 작은 로마네스크 보석입니다. 천장의 교차 늑골 돔은 코르도바 대모스크 미흐라브 위의 돔을 떠올리게 해 이슬람 건축의 영향을 보여 줍니다. 카미노에서 불과 10 m 떨어져 있어 자전거를 세우고 잠깐 들르기 좋습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"로그로뇨 산타 마리아 데 팔라시오 성당",o:"Iglesia de Santa María de Palacio",e:"Church of Santa María de Palacio",w:"es|Iglesia de Santa María de Palacio",q:"Santa Maria de Palacio Logrono aguja",
+  d:"로그로뇨 구시가지 한가운데, 13세기 고딕 첨탑 '라 아구하(바늘)'로 유명한 성당입니다. 가늘고 긴 팔각 피라미드 첨탑은 시내 어디서나 눈에 띄어 로그로뇨의 상징이 되었습니다. 라 레돈다 공동대성당에서 200 m 거리라 함께 돌아보면 됩니다."}
 ],
 4:[
  {k:"나헤라 산타 마리아 라 레알 수도원",o:"Monasterio de Santa María la Real de Nájera",e:"Monastery of Santa María la Real of Nájera",w:"es|Monasterio de Santa María la Real (Nájera)",q:"Monasterio Santa Maria la Real Najera claustro",
@@ -877,7 +889,10 @@ var CAMINO_SPOTS = {
  {k:"산토 도밍고 데 라 칼사다 대성당",o:"Catedral de Santo Domingo de la Calzada",e:"Santo Domingo de la Calzada Cathedral",w:"es|Catedral de Santo Domingo de la Calzada",q:"Catedral Santo Domingo de la Calzada gallinero",
   d:"성당 안에서 살아 있는 흰 수탉과 암탉을 기르는, 세계에서 유일한 대성당입니다. 억울하게 처형당한 순례자를 성인이 살려냈다는 '닭의 기적' 전설에서 비롯된 전통입니다. 순례자를 위해 길과 다리를 놓은 성 도밍고의 무덤과 로마네스크 후진도 함께 볼 수 있습니다."},
  {k:"라 리오하 포도밭",o:"Viñedos de La Rioja",e:"La Rioja Vineyards",w:"es|La Rioja (España)",q:"La Rioja vineyards landscape",
-  d:"나헤라에서 벨로라도까지 붉은 흙과 포도나무의 물결이 끝없이 이어집니다. 5월이면 새순이 올라와 줄줄이 초록빛으로 물들고, 멀리 눈이 남은 시에라 데 라 데만다 산맥이 배경이 됩니다. 자전거 속도로 달릴 때 가장 아름다운 구간 중 하나입니다."}
+  d:"나헤라에서 벨로라도까지 붉은 흙과 포도나무의 물결이 끝없이 이어집니다. 5월이면 새순이 올라와 줄줄이 초록빛으로 물들고, 멀리 눈이 남은 시에라 데 라 데만다 산맥이 배경이 됩니다. 자전거 속도로 달릴 때 가장 아름다운 구간 중 하나입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"벨로라도 산타 클라라 수도원",o:"Monasterio de Santa Clara (Belorado)",e:"Convent of Santa Clara, Belorado",w:"|",q:"Monasterio Santa Clara Belorado Bretonera",
+  d:"벨로라도 남쪽 브레토네라라는 자리에 세워진 클라라회 수녀원으로, '브레토네라의 성모'라고도 불립니다. 1358년부터 역사가 이어지며, 스페인이 유네스코에 제출한 카미노 유산 목록에도 올라 있습니다. 수녀들이 만드는 과자를 회전문으로 살 수 있어 저녁 산책 코스로 알맞습니다(마을에서 약 550 m)."}
 ],
 5:[
  {k:"산 후안 데 오르테가 수도원",o:"Monasterio de San Juan de Ortega",e:"Monastery of San Juan de Ortega",w:"es|San Juan de Ortega (Burgos)",q:"Iglesia San Juan de Ortega Burgos",
@@ -901,7 +916,13 @@ var CAMINO_SPOTS = {
  {k:"카스티야 메세타 평원",o:"Meseta Castellana",e:"Castilian Meseta",w:"es|Meseta Central",q:"Meseta Castilla wheat fields Camino",
   d:"지평선까지 밀밭과 하늘만 이어지는 해발 800m의 고원입니다. 걷는 순례자에게는 가장 힘든 구간이지만, 자전거로는 시원하게 속도를 낼 수 있습니다. 다만 그늘이 없고 맞바람이 변수라 아침 일찍 통과하는 편이 좋습니다."},
  {k:"사아군 라 페레그리나 성소",o:"Santuario de la Peregrina",e:"Sanctuary of La Peregrina",w:"es|Santuario de la Peregrina",q:"Santuario de la Peregrina Sahagun",
-  d:"무데하르 양식 벽돌 건축이 아름다운 13세기 수도원으로, 언덕 위에서 마을을 내려다봅니다. 사아군은 카미노 프란세스의 지리적 중간 지점이라 이곳에서 '중간 지점 증명서(Carta Peregrina)'를 받을 수 있습니다."}
+  d:"무데하르 양식 벽돌 건축이 아름다운 13세기 수도원으로, 언덕 위에서 마을을 내려다봅니다. 사아군은 카미노 프란세스의 지리적 중간 지점이라 이곳에서 '중간 지점 증명서(Carta Peregrina)'를 받을 수 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"보아디야 델 카미노 고딕 재판 기둥",o:"Rollo de Justicia de Boadilla del Camino",e:"Gothic Rollo of Boadilla del Camino",w:"|",q:"Rollo Boadilla del Camino",
+  d:"15세기 고딕 양식의 가늘고 높은 돌기둥으로, 순례자 가리비·동물·천사 조각이 빼곡합니다. 엔리케 4세가 마을에 준 자치 재판권의 상징으로 세워졌고, 스페인에서 가장 아름다운 '로요'로 꼽힙니다. 프로미스타 7 km 전, 성당 앞 광장에 있어 지나는 길에 바로 보입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"프로미스타 카스티야 운하 4단 갑문",o:"Esclusas del Canal de Castilla",e:"Canal de Castilla Locks, Frómista",w:"es|Canal de Castilla",q:"Esclusas Fromista Canal de Castilla",
+  d:"18세기 계몽주의 시대에 곡물을 실어 나르려 판 카스티야 운하의 17~20번 갑문 네 개가 계단처럼 잇달아 놓인 곳입니다. 운하 207 km 가운데 가장 유명한 구간으로, 프로미스타 마을로 들어가는 길이 갑문 바로 옆을 지납니다. 물이 떨어지는 4단 수문과 옛 선착장이 사진 포인트입니다."}
 ],
 7:[
  {k:"엘 부르고 라네로 산 페드로 성당",o:"Iglesia de San Pedro de El Burgo Ranero",e:"Church of San Pedro",w:"es|El Burgo Ranero",q:"El Burgo Ranero iglesia adobe",
@@ -911,7 +932,13 @@ var CAMINO_SPOTS = {
  {k:"에슬라강 다리",o:"Puente sobre el Río Esla",e:"Bridge over the Esla River",w:"es|Río Esla",q:"Rio Esla puente Mansilla",
   d:"만시야를 나서며 건너는 긴 다리로, 두에로 강의 가장 큰 지류인 에슬라 강을 지납니다. 강변 포플러 숲과 물새가 어우러진 초록빛 풍경이 잠시 이어집니다. 메마른 메세타에서 갑자기 물이 나타나는 반가운 구간입니다."},
  {k:"레온 대성당",o:"Catedral de León",e:"León Cathedral",w:"es|Catedral de León (España)",q:"Catedral de Leon vidrieras",
-  d:"1,800㎡가 넘는 스테인드글라스 덕에 '빛의 대성당'이라 불리는 프랑스식 고딕 걸작입니다. 벽 대신 유리를 세운 듯한 구조라 해가 기울 무렵 들어가면 내부 전체가 색으로 물듭니다. 카미노에서 가장 감동적인 실내로 꼽히는 공간입니다."}
+  d:"1,800㎡가 넘는 스테인드글라스 덕에 '빛의 대성당'이라 불리는 프랑스식 고딕 걸작입니다. 벽 대신 유리를 세운 듯한 구조라 해가 기울 무렵 들어가면 내부 전체가 색으로 물듭니다. 카미노에서 가장 감동적인 실내로 꼽히는 공간입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"레온 메르카도 성모 성당",o:"Iglesia de Nuestra Señora del Mercado",e:"Church of Our Lady of the Market, León",w:"es|Iglesia de Nuestra Señora del Mercado (León)",q:"Iglesia Nuestra Senora del Mercado Leon",
+  d:"레온 구시가지에서 가장 오래된 로마네스크 성당으로, 가장 옛 부분은 11세기에 지었습니다. 프랑스 길 바로 위에 서 있어 '카미노 데 로스 프란세세스의 산타 마리아'라고도 불립니다. 레온 시내로 들어와 처음 만나는 성당이라 도착을 알리는 표지 같은 곳입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"레온 구스마네스 궁전",o:"Palacio de los Guzmanes",e:"Palace of the Guzmanes",w:"es|Palacio de los Guzmanes",q:"Palacio de los Guzmanes Leon",
+  d:"16세기 르네상스 궁전으로 부르고스 대성당 첨탑을 설계한 로드리고 힐 데 온타뇬의 작품입니다. 지금은 레온 도의회 청사로 쓰이며, 바로 옆에 가우디의 카사 보티네스가 나란히 서 있어 두 건물을 한 장에 담을 수 있습니다. 안뜰(파티오)은 평일 낮에 무료로 볼 수 있습니다."}
 ],
 8:[
  {k:"레온 대성당",o:"Catedral de León",e:"León Cathedral",w:"es|Catedral de León (España)",q:"Leon cathedral stained glass interior",
@@ -935,7 +962,10 @@ var CAMINO_SPOTS = {
  {k:"아스토르가 주교궁",o:"Palacio Episcopal de Astorga",e:"Episcopal Palace of Astorga",w:"es|Palacio Episcopal de Astorga",q:"Palacio Episcopal de Astorga Gaudi",
   d:"가우디가 설계한 동화 속 성 같은 네오고딕 건물로, 지금은 카미노 박물관으로 쓰입니다. 흰 화강암과 뾰족한 첨탑, 빛이 쏟아지는 내부 아치가 인상적입니다. 아스토르가에서는 초콜릿과 만테카다(버터 카스텔라)도 함께 맛볼 만합니다."},
  {k:"라바날 델 카미노",o:"Rabanal del Camino",e:"Rabanal del Camino",w:"es|Rabanal del Camino",q:"Rabanal del Camino village",
-  d:"이라고 산으로 오르기 전 마지막 돌담 마을로, 템플 기사단이 순례자를 보호하던 곳입니다. 산타 마리아 성당에서는 베네딕토회 수도사들이 저녁마다 그레고리오 성가로 만과를 드립니다. 해발 1,150m라 5월에도 밤에는 제법 쌀쌀합니다."}
+  d:"이라고 산으로 오르기 전 마지막 돌담 마을로, 템플 기사단이 순례자를 보호하던 곳입니다. 산타 마리아 성당에서는 베네딕토회 수도사들이 저녁마다 그레고리오 성가로 만과를 드립니다. 해발 1,150m라 5월에도 밤에는 제법 쌀쌀합니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"아스토르가 로마 목욕탕 유적",o:"Termas romanas de Asturica Augusta",e:"Roman Baths of Asturica Augusta",w:"|",q:"Termas romanas Astorga",
+  d:"로마 도시 아스투리카 아우구스타에는 공중목욕탕이 적어도 두 곳 있었습니다. 1984년에 발견된 대욕장과, 시청 가까이의 소욕장 유적이 남아 있고 로마 박물관(라 에르가스툴라)에서 하수도 터널과 함께 둘러볼 수 있습니다. 가우디 주교궁·대성당과 함께 아스토르가 '로마 길' 코스의 한 점입니다."}
 ],
 10:[
  {k:"철십자가",o:"Cruz de Ferro",e:"Iron Cross",w:"es|Cruz de Ferro",q:"Cruz de Ferro Camino de Santiago",
@@ -947,7 +977,13 @@ var CAMINO_SPOTS = {
  {k:"비에르소 포도밭",o:"Viñedos del Bierzo",e:"Bierzo Vineyards",w:"es|El Bierzo",q:"Bierzo vineyards landscape",
   d:"산으로 둘러싸인 분지의 온화한 기후 덕에 멘시아(Mencía) 품종 레드와인으로 이름난 산지입니다. 폰페라다에서 카카벨로스까지 포도밭과 체리 과수원이 번갈아 이어집니다. 갈리시아로 넘어가기 전 마지막으로 부드러운 풍경을 즐기는 구간입니다."},
  {k:"카카벨로스",o:"Cacabelos",e:"Cacabelos",w:"es|Cacabelos",q:"Cacabelos Leon village",
-  d:"쿠아 강변의 와인 마을로, 고고학 박물관과 강 건너 킨타 앙구스티아 성소가 있습니다. 다음 날 오 세브레이로 대오르막을 앞두고 물과 먹거리를 넉넉히 보급하기 좋은 지점입니다."}
+  d:"쿠아 강변의 와인 마을로, 고고학 박물관과 강 건너 킨타 앙구스티아 성소가 있습니다. 다음 날 오 세브레이로 대오르막을 앞두고 물과 먹거리를 넉넉히 보급하기 좋은 지점입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"오테로 산타 마리아 데 비스바요 성당",o:"Iglesia de Santa María de Vizbayo",e:"Church of Santa María de Vizbayo",w:"es|Iglesia de Santa María de Vizbayo",q:"Santa Maria de Vizbayo Otero Ponferrada",
+  d:"폰페라다 외곽 오테로 마을, 파하리엘 산 기슭의 11세기 작은 성당입니다. 말굽형 아치는 모사라베 양식에서 로마네스크로 넘어가는 과정을 카미노의 어느 건물보다 또렷하게 보여 줍니다. 몰리나세카에서 폰페라다로 들어가는 길에서 400 m 벗어나 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"비야프랑카 산티아고 성당 · 용서의 문",o:"Iglesia de Santiago · Puerta del Perdón",e:"Church of Santiago · Door of Forgiveness",w:"es|Iglesia de Santiago (Villafranca del Bierzo)",q:"Iglesia de Santiago Villafranca del Bierzo Puerta del Perdon",
+  d:"12세기 로마네스크 성당 북쪽에 '용서의 문'이 있습니다. 성년(聖年)에 병이 깊어 산티아고까지 갈 수 없는 순례자가 이 문을 지나면 산티아고에 도착한 것과 같은 대사(大赦)를 받았습니다. 비야프랑카로 들어가는 길 바로 옆이라 자전거를 세우고 문 앞에 서 볼 수 있습니다."}
 ],
 11:[
  {k:"오 세브레이로",o:"O Cebreiro",e:"O Cebreiro",w:"es|O Cebreiro",q:"O Cebreiro village Galicia",
@@ -959,7 +995,10 @@ var CAMINO_SPOTS = {
  {k:"산 로케 고개",o:"Alto de San Roque",e:"San Roque Pass",w:"|",q:"Alto de San Roque peregrino estatua Camino",
   d:"해발 1,270m 고개에 바람을 맞으며 걷는 거대한 순례자 청동상이 서 있습니다. 모자를 붙잡고 앞으로 나아가는 자세가 이 구간의 바람을 그대로 보여줍니다. 갈리시아의 산줄기가 겹겹이 펼쳐지는 최고의 전망 포인트입니다."},
  {k:"트리아카스텔라",o:"Triacastela",e:"Triacastela",w:"es|Triacastela",q:"Triacastela Galicia",
-  d:"'세 개의 성'이라는 이름을 가진 계곡 마을로, 오 세브레이로 내리막이 끝나는 지점입니다. 중세 순례자들은 이곳에서 석회석을 짊어지고 산티아고까지 날라 대성당 건축을 도왔다고 합니다. 사모스 수도원 길과 산실 길이 여기서 갈라집니다."}
+  d:"'세 개의 성'이라는 이름을 가진 계곡 마을로, 오 세브레이로 내리막이 끝나는 지점입니다. 중세 순례자들은 이곳에서 석회석을 짊어지고 산티아고까지 날라 대성당 건축을 도왔다고 합니다. 사모스 수도원 길과 산실 길이 여기서 갈라집니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"사모스 사이프러스 경당",o:"Capela do Ciprés (Samos)",e:"Cypress Chapel, Samos",w:"|",q:"Capela do Cipres Samos",
+  d:"사모스 수도원 뒤편, 천 년 된 사이프러스 나무 곁에 선 9세기의 소박한 모사라베 경당입니다. 갈리시아에서 가장 오래된 건물 가운데 하나로, 옆의 거대한 수도원과 대비되어 더 인상적입니다. 우리 노선은 트리아카스텔라에서 산실(San Xil) 쪽으로 가므로 사모스 경유(약 6 km 더)를 택할 때만 볼 수 있습니다."}
 ],
 12:[
  {k:"포르토마린 산 니콜라스 성당",o:"Iglesia de San Nicolás de Portomarín",e:"Church of San Nicolás of Portomarín",w:"es|Iglesia de San Juan de Portomarín",q:"Iglesia San Nicolas Portomarin",
@@ -973,7 +1012,13 @@ var CAMINO_SPOTS = {
  {k:"멜리데",o:"Melide",e:"Melide",w:"es|Melide",q:"pulpo a feira Melide pulperia",
   d:"북쪽에서 내려온 카미노 프리미티보가 합류하는 갈리시아 미식의 중심 마을입니다. 문어를 구리솥에 삶아 나무 접시에 올리고 올리브유와 파프리카 가루를 뿌린 풀포 아 페이라(pulpo á feira)가 명물입니다. 순례자들이 일부러 점심시간을 맞춰 도착하는 곳입니다."},
  {k:"아르수아",o:"Arzúa",e:"Arzúa",w:"es|Arzúa",q:"Arzua queso Galicia",
-  d:"부드럽고 크리미한 아르수아-우요아(Arzúa-Ulloa) 치즈로 유명한 마을입니다. 산티아고 전 마지막 큰 마을이라 여러 갈래에서 온 순례자들이 한꺼번에 모입니다. 이날 76.5km를 마무리하고 마지막 날을 준비하는 지점입니다."}
+  d:"부드럽고 크리미한 아르수아-우요아(Arzúa-Ulloa) 치즈로 유명한 마을입니다. 산티아고 전 마지막 큰 마을이라 여러 갈래에서 온 순례자들이 한꺼번에 모입니다. 이날 76.5km를 마무리하고 마지막 날을 준비하는 지점입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"바르바델로 산티아고 성당",o:"Igrexa de Santiago de Barbadelo",e:"Church of Santiago de Barbadelo",w:"es|Iglesia de Santiago de Barbadelo",q:"Igrexa de Santiago de Barbadelo",
+  d:"사리아를 벗어나 4~5 km, 12세기 말 로마네스크 성당으로 11세기 초 수도사와 수녀가 함께 살던 수도원의 후신입니다. 정문 팀파눔의 사람 형상과 동물 조각이 독특하고, 1980년부터 문화재로 지정되어 있습니다. 마지막 100 km 구간이 시작되는 아침에 처음 만나는 갈리시아 로마네스크입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"카스트로마이오르 켈트 요새 유적",o:"Castro de Castromaior",e:"Castromaior Hillfort",w:"es|Castro de Castromaior",q:"Castro de Castromaior",
+  d:"포르토마린과 팔라스 데 레이 사이 언덕 위의 철기시대 요새 마을(카스트로) 유적으로, 갈리시아에서 가장 큰 축에 듭니다. 기원전 4세기부터 로마 시대까지 사람이 살았고, 겹겹의 흙벽과 둥근 집터가 발굴되어 있습니다. 도보 순례길 바로 옆이며 우리 자전거 노선(도로)에서는 약 2 km 벗어나 있습니다."}
 ],
 13:[
  {k:"오 페드로우소",o:"O Pedrouzo",e:"O Pedrouzo",w:"es|O Pino",q:"O Pedrouzo eucalyptus forest Camino",
@@ -987,7 +1032,13 @@ var CAMINO_SPOTS = {
  {k:"오브라도이로 광장",o:"Praza do Obradoiro",e:"Obradoiro Square",w:"es|Plaza del Obradoiro",q:"Praza do Obradoiro Santiago",
   d:"대성당의 바로크 정면을 마주 보는 광장으로, 모든 순례자의 도착 지점입니다. 배낭과 자전거를 내려놓고 바닥에 누워 첨탑을 올려다보는 사람들, 서로 얼싸안는 순례자들을 언제나 볼 수 있습니다. 광장 한가운데 0km 표시가 새겨져 있습니다."},
  {k:"성 야고보 사도 무덤",o:"Sepulcro del Apóstol Santiago",e:"Tomb of Saint James the Apostle",w:"|",q:"cripta sepulcro apostol Santiago catedral",
-  d:"대성당 중앙 제단 아래 지하 묘실에 은제 유골함으로 모셔진 사도 야고보의 무덤입니다. 제단 뒤 계단을 올라 성인상을 뒤에서 안는 '아브라소' 의식과 함께, 순례자가 마지막으로 치르는 순서입니다. 이어서 순례자 사무소에서 콤포스텔라 증서를 받으면 여정이 완성됩니다."}
+  d:"대성당 중앙 제단 아래 지하 묘실에 은제 유골함으로 모셔진 사도 야고보의 무덤입니다. 제단 뒤 계단을 올라 성인상을 뒤에서 안는 '아브라소' 의식과 함께, 순례자가 마지막으로 치르는 순서입니다. 이어서 순례자 사무소에서 콤포스텔라 증서를 받으면 여정이 완성됩니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"산티아고 아니마스 경당",o:"Capela de Ánimas",e:"Chapel of Souls, Santiago",w:"es|Capilla de las Ánimas (Santiago de Compostela)",q:"Capela de Animas Santiago de Compostela",
+  d:"1784~1788년 '영혼의 형제회'가 연옥의 영혼을 위해 세운 신고전주의 경당으로, 대성당으로 들어가는 카사스 레아이스 거리에 있습니다. 정면 부조의 연옥 장면과 내부의 수난 조각 연작이 볼거리입니다. 순례자 사무소로 가는 길목이라 도착 직전 마지막으로 지나는 성당입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"산 파이오 데 안테알타레스 수도원",o:"Mosteiro de San Paio de Antealtares",e:"Monastery of San Paio de Antealtares",w:"es|Monasterio de San Pelayo de Antealtares",q:"Mosteiro de San Paio de Antealtares Quintana",
+  d:"대성당 뒤 킨타나 광장을 막아선 봉쇄 베네딕토회 수녀원으로, 9세기 사도의 무덤을 지키려 세운 수도원에서 비롯되었습니다. 광장을 향한 거대한 민무늬 벽과 '성스러운 문' 맞은편 풍경이 산티아고의 대표 장면입니다. 수녀들이 만든 아몬드 과자 '타르타 데 산티아고'를 회전문으로 살 수 있습니다."}
 ]
 };
 
