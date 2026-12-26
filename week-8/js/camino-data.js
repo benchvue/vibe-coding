@@ -1887,6 +1887,50 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     return h+'</div><div class="wxwleg">숫자 = 그 시각 풍속 km/h(출발·고개·도착 평균) · 화살표 = 바람이 가는 방향, 위가 내 진행 방향 → <span style="color:#B91C1C">↓ 맞바람</span> · <span style="color:#1E7A46">↑ 뒷바람</span> · 회색 옆바람 · 20 km/h 이상 맞바람이면 붉게</div></div>';
   }
 
+
+  /* ══ 주행 계획 카드 (12/26 BIN) — 소요시간계산_v3.xlsx 의 값. 주행 바람 다음, 폰 세로 화면 한 장에 들어가게 ══
+     [출발지, 도착지, 출발, 도착, 주행시간, 소요시간, 거리 km, 획득고도 m, 일출, 일몰, Effort, 난이도]
+     주행시간 = 거리/시속, 소요시간 = 주행 + 휴식 20분/시간 + 점심 60분 · 일출/일몰 = 출발지/도착지 현지시각(CEST) */
+  var PLAN = {
+    1:["생장","수비리","07:00","16:33","6:40","9:33",60.0,1943,"06:49","21:15",5.0,"Very Hard"],
+    2:["수비리","에스테야","07:00","15:20","5:45","8:20",69.0,1071,"06:49","21:18",3.7,"Hard"],
+    3:["에스테야","나바레테","08:00","14:57","4:43","6:57",61.3,972,"06:51","21:20",3.5,"Hard"],
+    4:["나바레테","벨로라도","08:00","14:43","4:32","6:43",59.0,868,"06:52","21:24",3.4,"Hard"],
+    5:["벨로라도","카스트로헤리스","06:30","17:36","7:50","11:06",90.0,979,"06:54","21:29",3.9,"Hard"],
+    6:["카스트로헤리스","사아군","08:00","15:45","5:19","7:45",82.3,546,"06:57","21:33",2.9,"Moderate"],
+    7:["사아군","레온","09:00","13:43","3:02","4:43",54.7,279,"06:59","21:37",1.9,"Easy"],
+    8:["레온","레온 (휴식)","","","","",0,0,"07:00","21:38",0,"Rest"],
+    9:["레온","폰세바돈","07:00","15:57","6:13","8:57",74.6,970,"06:59","21:42",3.8,"Hard"],
+    10:["폰세바돈","라스 에레리아스","08:00","15:54","5:26","7:54",73.3,806,"07:01","21:46",3.3,"Hard"],
+    11:["라스 에레리아스","사리아","08:00","15:39","5:14","7:39",57.6,1040,"07:02","21:49",4.1,"Hard"],
+    12:["사리아","아르수아","06:30","17:53","8:02","11:23",76.3,1394,"07:03","21:54",4.8,"Very Hard"],
+    13:["아르수아","산티아고","09:00","12:49","2:21","3:49",38.9,661,"07:04","21:56",2.7,"Moderate"]
+  };
+  function planHTML(d){
+    var p=PLAN[d]; if(!p) return "";
+    var lv={"Very Hard":"vh","Hard":"hd","Moderate":"md","Easy":"ez","Rest":"rs"}[p[11]]||"";
+    var ko={"Very Hard":"매우 힘듦","Hard":"힘듦","Moderate":"보통","Easy":"쉬움","Rest":"휴식"}[p[11]]||p[11];
+    function t(l,v,u,cls){ return '<span class="wxpt'+(cls?' '+cls:'')+'"><i>'+l+'</i><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></span>'; }
+    var h='<div class="wxplan '+lv+'"><div class="wxphead"><span class="wxpt0">📋 주행 계획 <small>DAY '+d+' · '+esc(p[0])+' → '+esc(p[1])+'</small></span>'
+         +'<span class="wxpdiff">'+ko+' <small>'+esc(p[11])+(p[10]?' · Effort '+p[10]:'')+'</small></span></div><div class="wxpgrid">';
+    if(d===REST_DAY){
+      h+=t("일출",p[8])+t("일몰",p[9])+t("낮 길이","14:38");
+    }else{
+      /* 출발 전 라이트: 출발이 일출보다 이르면 표시 */
+      var dep=p[2].split(":"), sr=p[8].split(":"), dm=(+dep[0])*60+(+dep[1])-((+sr[0])*60+(+sr[1]));
+      h+=t("출발",p[2],esc(p[0]))
+        +t("도착",p[3],esc(p[1]))
+        +t("소요시간",p[5],"휴식·점심 포함")
+        +t("주행시간",p[4],"페달 시간")
+        +t("총거리",p[6].toFixed(1),"km")
+        +t("획득고도","+"+p[7].toLocaleString(),"m")
+        +t("일출 · 출발지",p[8],dm<0?'🔦 출발 '+(-dm)+'분 뒤':'')
+        +t("일몰 · 도착지",p[9])
+        +t("Effort Index",p[10],ko);
+    }
+    return h+'</div></div>';
+  }
+
   function cardHTML(role, loc, day, uid, ride){
     var w = wmo(day.code!=null?day.code:2);
     var dayCodes = day.c.slice(6,21).filter(function(v){return v!=null;});
@@ -1946,7 +1990,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     var grid = box.querySelector(".wxgrid");
     var i = d-1, pair = DAY[d];
     var a = WX[pair[0]], b = WX[pair[1]];
-    if(!a || !a.days[i]){ grid.innerHTML='<p class="wxerr">날씨 데이터를 불러오지 못했습니다.</p>'; return; }
+    if(!a || !a.days[i]){ grid.innerHTML='<p class="wxerr">날씨 데이터를 불러오지 못했습니다.</p>'+planHTML(d); return; }
     var ride = (d===REST_DAY) ? null : RIDE[d];
     var pid=PASS[d], pw = pid && WX[pid] && WX[pid].days[i] ? WX[pid].days[i] : null;
     if(pair[0]===pair[1]){
@@ -1959,6 +2003,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
                      + cardHTML("e", L[pair[1]], b.days[i], ++uidN, ride);
     }
     if(pair[0]!==pair[1]) grid.insertAdjacentHTML("beforeend", windRowHTML(d, pair, [a.days[i], pw, b&&b.days[i]], ride));
+    grid.insertAdjacentHTML("beforeend", planHTML(d));   /* 12/26: 주행 계획 카드 — 주행 바람 바로 다음 */
     grid.insertAdjacentHTML("beforeend", stripHTML(d, pid||pair[1]));
     var note = box.querySelector(".wxnote");
     if(note){
@@ -1993,7 +2038,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
 
   function fail(msg){
     document.querySelectorAll(".dwx .wxgrid").forEach(function(g){
-      g.innerHTML = '<p class="wxerr">'+esc(msg)+' <button type="button" class="wxretry">다시 시도</button></p>';
+      g.innerHTML = '<p class="wxerr">'+esc(msg)+' <button type="button" class="wxretry">다시 시도</button></p>'
+        + planHTML(+g.parentNode.dataset.day);   /* 12/26: 날씨가 없어도 주행 계획은 보임 */
     });
     document.querySelectorAll(".wxretry").forEach(function(b){
       b.addEventListener("click", function(){
@@ -2007,7 +2053,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   /* ══════ 불러오기 ══════ */
   function load(){
     document.querySelectorAll(".dwx .wxgrid").forEach(function(g){
-      g.innerHTML = '<p class="wxload">날씨 불러오는 중…</p>';
+      g.innerHTML = '<p class="wxload">날씨 불러오는 중…</p>' + planHTML(+g.parentNode.dataset.day);
     });
 
     var now = new Date(); now.setHours(0,0,0,0);
