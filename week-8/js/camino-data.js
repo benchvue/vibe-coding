@@ -1908,7 +1908,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   };
   function planHTML(d){
     var p=PLAN[d]; if(!p) return "";
-    var lv={"Very Hard":"vh","Hard":"hd","Moderate":"md","Easy":"ez","Rest":"rs"}[p[11]]||"";
+    var lv={"Very Hard":"wxp-vh","Hard":"wxp-hd","Moderate":"wxp-md","Easy":"wxp-ez","Rest":"wxp-rs"}[p[11]]||"";
     var ko={"Very Hard":"매우 힘듦","Hard":"힘듦","Moderate":"보통","Easy":"쉬움","Rest":"휴식"}[p[11]]||p[11];
     function t(l,v,u,cls){ return '<span class="wxpt'+(cls?' '+cls:'')+'"><i>'+l+'</i><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></span>'; }
     var h='<div class="wxplan '+lv+'"><div class="wxphead"><span class="wxpt0">📋 주행 계획 <small>DAY '+d+' · '+esc(p[0])+' → '+esc(p[1])+'</small></span>'
