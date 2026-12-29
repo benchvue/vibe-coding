@@ -1083,6 +1083,13 @@
   .bed .ok{color:#1E7A46;font-weight:600}.bed .no{color:#B91C1C;font-weight:600}.bed .q{color:#B7791F;font-weight:600}
   .bed td:nth-child(1){white-space:nowrap}.bed td:nth-child(2){min-width:190px}.bed td:nth-child(3),.bed td:nth-child(4),.bed td:nth-child(5){white-space:nowrap}.bed td:nth-child(6){white-space:nowrap}
   .wxwleg{margin-top:6px;font-size:.68rem;color:var(--ink-soft);line-height:1.5}
+  /* 12/29 체력 소모도 열 */
+  .sched td.eff,.sched th.eff{min-width:118px;white-space:nowrap}
+  .effbar{position:relative;display:inline-block;width:110px;height:20px;border-radius:6px;background:#F1EFE8;overflow:hidden;vertical-align:middle;font-size:.78rem;line-height:20px;text-align:center}
+  .effbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#9CC4A1}
+  .effbar.mid i{background:#F2C14E} .effbar.hi i{background:#E07A5F}
+  .effbar b{position:relative;font-weight:800;color:#1F2A37;font-variant-numeric:tabular-nums}
+  .effbar.rest{color:var(--ink-soft)}
   /* 12/26 주행 계획 카드 — 주행 바람 다음. 폰 세로 화면 한 장에 3×3 */
   .wxplan{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-left:5px solid #7B8794;border-radius:12px;background:#FFFDF8;padding:10px 12px 12px}
   .wxplan.wxp-vh{border-left-color:#B91C1C} .wxplan.wxp-hd{border-left-color:#D97706} .wxplan.wxp-md{border-left-color:#1E5FB4} .wxplan.wxp-ez{border-left-color:#1E7A46} .wxplan.wxp-rs{border-left-color:#7B8794}
@@ -2369,31 +2376,31 @@
       <div class="no">Ⅱ · Etapas</div>
       <h2>13일 일정 한눈에</h2>
       <p>1일차 = 5/9(일) ~ 13일차 = 5/21(금) 완주. 8일차(5/16)는 레온에서 쉬는 날입니다.
-      고도 변화는 그날의 출발 → 최고점 → 도착 고도입니다. 좁은 화면에서는 표를 옆으로 밀어서 보세요.</p>
+      고도 변화는 그날의 출발 → 최고점 → 도착 고도입니다. <b>체력 소모도</b>는 몸 60 kg + 자전거·짐 20 kg = 80 kg 이 그날 해야 하는 일(오르막 위치에너지 + 구름·공기저항, 평속 12 km/h)을 계산해 가장 힘든 DAY 1 을 100 % 로 놓은 상대값입니다 — 고도 100 m 오르기 ≈ 평지 8 km, 내리막은 0, 바람·더위는 빠져 있습니다. 좁은 화면에서는 표를 옆으로 밀어서 보세요.</p>
     </div>
     <div class="sched-wrap">
     <table class="sched">
       <thead>
-        <tr><th>일차</th><th>날짜</th><th>구간</th><th style="text-align:right">거리</th><th style="text-align:right">획득고도</th><th style="text-align:right">누적 km</th><th>고도 변화 <small>출발 → 최고 → 도착 m</small></th></tr>
+        <tr><th>일차</th><th>날짜</th><th>구간</th><th style="text-align:right">거리</th><th style="text-align:right">획득고도</th><th style="text-align:right">누적 km</th><th>고도 변화 <small>출발 → 최고 → 도착 m</small></th><th class="eff">체력 소모도 <small>DAY 1 = 100 %</small></th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td class="day">5/9<small>일</small></td><td class="route"><b>생장</b> <small>(Saint-Jean-Pied-de-Port)</small> → <b>수비리</b> <small>(Zubiri)</small></td><td class="km">59.9 km</td><td class="gain">+1,943 m</td><td class="km">59.9</td><td class="ele">164 → 1,240 → 526</td></tr>
-        <tr><td>2</td><td class="day">5/10<small>월</small></td><td class="route"><b>수비리</b> <small>(Zubiri)</small> → <b>에스떼야</b> <small>(Estella)</small></td><td class="km">66.0 km</td><td class="gain">+1,071 m</td><td class="km">125.9</td><td class="ele">526 → 743 → 427</td></tr>
-        <tr><td>3</td><td class="day">5/11<small>화</small></td><td class="route"><b>에스떼야</b> <small>(Estella)</small> → <b>나베레테</b> <small>(Navarrete)</small></td><td class="km">61.3 km</td><td class="gain">+972 m</td><td class="km">187.2</td><td class="ele">427 → 676 → 516</td></tr>
-        <tr><td>4</td><td class="day">5/12<small>수</small></td><td class="route"><b>나베레테</b> <small>(Navarrete)</small> → <b>벨로라도</b> <small>(Belorado)</small></td><td class="km">58.7 km</td><td class="gain">+868 m</td><td class="km">245.9</td><td class="ele">516 → 826 → 768</td></tr>
-        <tr><td>5</td><td class="day">5/13<small>목</small></td><td class="route"><b>벨로라도</b> <small>(Belorado)</small> → <b>키스트로헤리스</b> <small>(Castrojeriz)</small></td><td class="km">90.0 km</td><td class="gain">+979 m</td><td class="km">335.9</td><td class="ele">768 → 1,160 → 811</td></tr>
-        <tr><td>6</td><td class="day">5/14<small>금</small></td><td class="route"><b>키스트로헤리스</b> <small>(Castrojeriz)</small> → <b>사아군</b> <small>(Sahagún)</small></td><td class="km">82.3 km</td><td class="gain">+546 m</td><td class="km">418.2</td><td class="ele">811 → 911 → 823</td></tr>
-        <tr><td>7</td><td class="day">5/15<small>토</small></td><td class="route"><b>사아군</b> <small>(Sahagún)</small> → <b>레온</b> <small>(León)</small></td><td class="km">54.7 km</td><td class="gain">+279 m</td><td class="km">472.9</td><td class="ele">823 → 900 → 839</td></tr>
-        <tr class="restrow"><td>8</td><td class="day">5/16<small>일</small></td><td class="route">🛌 <b>레온</b> (León) 휴식일 — 자전거 주행 없음</td><td class="km">0 km</td><td class="gain">—</td><td class="km">472.9</td><td class="ele">839</td></tr>
-        <tr><td>9</td><td class="day">5/17<small>월</small></td><td class="route"><b>레온</b> <small>(León)</small> → <b>폰세바돈</b> <small>(Foncebadón · 라바날 +5.7 km)</small></td><td class="km">74.6 km</td><td class="gain">+970 m</td><td class="km">547.5</td><td class="ele">839 → 1,416 → 1,416</td></tr>
-        <tr><td>10</td><td class="day">5/18<small>화</small></td><td class="route"><b>폰세바돈</b> <small>(Foncebadón)</small> → <b>라스 에레리아스</b> <small>(Las Herrerías · 베가 +4.7 km)</small></td><td class="km">73.3 km</td><td class="gain">+806 m</td><td class="km">620.8</td><td class="ele">1,416 → 1,506 → 713</td></tr>
-        <tr><td>11</td><td class="day">5/19<small>수</small></td><td class="route"><b>라스 에레리아스</b> <small>(Las Herrerías)</small> → <b>사리아</b> <small>(Sarria)</small></td><td class="km">57.6 km</td><td class="gain">+1,040 m</td><td class="km">678.4</td><td class="ele">713 → 1,321 → 421</td></tr>
-        <tr><td>12</td><td class="day">5/20<small>목</small></td><td class="route"><b>사리아</b> <small>(Sarria)</small> → <b>아르수아</b> <small>(Arzúa)</small></td><td class="km">76.3 km</td><td class="gain">+1,394 m</td><td class="km">754.7</td><td class="ele">421 → 725 → 394</td></tr>
-        <tr><td>13</td><td class="day">5/21<small>금</small></td><td class="route"><b>아르수아</b> <small>(Arzúa)</small> → <b>산티아고 대성당</b> <small>(Santiago de Compostela)</small></td><td class="km">38.9 km</td><td class="gain">+661 m</td><td class="km">793.8</td><td class="ele">394 → 418 → 260</td></tr>
+        <tr><td>1</td><td class="day">5/9<small>일</small></td><td class="route"><b>생장</b> <small>(Saint-Jean-Pied-de-Port)</small> → <b>수비리</b> <small>(Zubiri)</small></td><td class="km">59.9 km</td><td class="gain">+1,943 m</td><td class="km">59.9</td><td class="ele">164 → 1,240 → 526</td><td class="eff"><span class="effbar hi"><i style="width:100%"></i><b>100 %</b></span></td></tr>
+        <tr><td>2</td><td class="day">5/10<small>월</small></td><td class="route"><b>수비리</b> <small>(Zubiri)</small> → <b>에스떼야</b> <small>(Estella)</small></td><td class="km">66.0 km</td><td class="gain">+1,071 m</td><td class="km">125.9</td><td class="ele">526 → 743 → 427</td><td class="eff"><span class="effbar mid"><i style="width:70%"></i><b>70 %</b></span></td></tr>
+        <tr><td>3</td><td class="day">5/11<small>화</small></td><td class="route"><b>에스떼야</b> <small>(Estella)</small> → <b>나베레테</b> <small>(Navarrete)</small></td><td class="km">61.3 km</td><td class="gain">+972 m</td><td class="km">187.2</td><td class="ele">427 → 676 → 516</td><td class="eff"><span class="effbar mid"><i style="width:64%"></i><b>64 %</b></span></td></tr>
+        <tr><td>4</td><td class="day">5/12<small>수</small></td><td class="route"><b>나베레테</b> <small>(Navarrete)</small> → <b>벨로라도</b> <small>(Belorado)</small></td><td class="km">58.7 km</td><td class="gain">+868 m</td><td class="km">245.9</td><td class="ele">516 → 826 → 768</td><td class="eff"><span class="effbar lo"><i style="width:59%"></i><b>59 %</b></span></td></tr>
+        <tr><td>5</td><td class="day">5/13<small>목</small></td><td class="route"><b>벨로라도</b> <small>(Belorado)</small> → <b>키스트로헤리스</b> <small>(Castrojeriz)</small></td><td class="km">90.0 km</td><td class="gain">+979 m</td><td class="km">335.9</td><td class="ele">768 → 1,160 → 811</td><td class="eff"><span class="effbar mid"><i style="width:78%"></i><b>78 %</b></span></td></tr>
+        <tr><td>6</td><td class="day">5/14<small>금</small></td><td class="route"><b>키스트로헤리스</b> <small>(Castrojeriz)</small> → <b>사아군</b> <small>(Sahagún)</small></td><td class="km">82.3 km</td><td class="gain">+546 m</td><td class="km">418.2</td><td class="ele">811 → 911 → 823</td><td class="eff"><span class="effbar lo"><i style="width:58%"></i><b>58 %</b></span></td></tr>
+        <tr><td>7</td><td class="day">5/15<small>토</small></td><td class="route"><b>사아군</b> <small>(Sahagún)</small> → <b>레온</b> <small>(León)</small></td><td class="km">54.7 km</td><td class="gain">+279 m</td><td class="km">472.9</td><td class="ele">823 → 900 → 839</td><td class="eff"><span class="effbar lo"><i style="width:35%"></i><b>35 %</b></span></td></tr>
+        <tr class="restrow"><td>8</td><td class="day">5/16<small>일</small></td><td class="route">🛌 <b>레온</b> (León) 휴식일 — 자전거 주행 없음</td><td class="km">0 km</td><td class="gain">—</td><td class="km">472.9</td><td class="ele">839</td><td class="eff"><span class="effbar rest">—</span></td></tr>
+        <tr><td>9</td><td class="day">5/17<small>월</small></td><td class="route"><b>레온</b> <small>(León)</small> → <b>폰세바돈</b> <small>(Foncebadón · 라바날 +5.7 km)</small></td><td class="km">74.6 km</td><td class="gain">+970 m</td><td class="km">547.5</td><td class="ele">839 → 1,416 → 1,416</td><td class="eff"><span class="effbar mid"><i style="width:70%"></i><b>70 %</b></span></td></tr>
+        <tr><td>10</td><td class="day">5/18<small>화</small></td><td class="route"><b>폰세바돈</b> <small>(Foncebadón)</small> → <b>라스 에레리아스</b> <small>(Las Herrerías · 베가 +4.7 km)</small></td><td class="km">73.3 km</td><td class="gain">+806 m</td><td class="km">620.8</td><td class="ele">1,416 → 1,506 → 713</td><td class="eff"><span class="effbar mid"><i style="width:64%"></i><b>64 %</b></span></td></tr>
+        <tr><td>11</td><td class="day">5/19<small>수</small></td><td class="route"><b>라스 에레리아스</b> <small>(Las Herrerías)</small> → <b>사리아</b> <small>(Sarria)</small></td><td class="km">57.6 km</td><td class="gain">+1,040 m</td><td class="km">678.4</td><td class="ele">713 → 1,321 → 421</td><td class="eff"><span class="effbar mid"><i style="width:65%"></i><b>65 %</b></span></td></tr>
+        <tr><td>12</td><td class="day">5/20<small>목</small></td><td class="route"><b>사리아</b> <small>(Sarria)</small> → <b>아르수아</b> <small>(Arzúa)</small></td><td class="km">76.3 km</td><td class="gain">+1,394 m</td><td class="km">754.7</td><td class="ele">421 → 725 → 394</td><td class="eff"><span class="effbar hi"><i style="width:87%"></i><b>87 %</b></span></td></tr>
+        <tr><td>13</td><td class="day">5/21<small>금</small></td><td class="route"><b>아르수아</b> <small>(Arzúa)</small> → <b>산티아고 대성당</b> <small>(Santiago de Compostela)</small></td><td class="km">38.9 km</td><td class="gain">+661 m</td><td class="km">793.8</td><td class="ele">394 → 418 → 260</td><td class="eff"><span class="effbar lo"><i style="width:42%"></i><b>42 %</b></span></td></tr>
       </tbody>
       <tfoot>
         <tr><th colspan="3">12일 주행 · 레온 휴식 1일</th><th class="km">793.8 km</th>
-          <th class="gain">+11,529 m</th><th class="km">793.8</th><th><small>GPX 2026-11-27 기준 · 획득고도는 계산 방식에 따라 ±10%</small></th></tr>
+          <th class="gain">+11,529 m</th><th class="km">793.8</th><th><small>GPX 2026-11-27 기준 · 획득고도는 계산 방식에 따라 ±10%</small></th><th class="eff"><small>80 kg(몸 60 + 자전거·짐 20) 기준 일량</small></th></tr>
       </tfoot>
     </table>
     </div>
