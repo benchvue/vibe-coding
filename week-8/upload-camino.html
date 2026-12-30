@@ -804,6 +804,23 @@
   .rddel{border:1px solid var(--line);background:#fff;color:var(--err);border-radius:7px;
     padding:2px 9px;font-size:14px;line-height:1.2;font-family:inherit}
   .rddel:hover{background:var(--err);color:#fff;border-color:var(--err)}
+  /* 12/30: 사진 ↔ 명소 */
+  .pspot{font-size:.68rem;color:#1E7A46;background:#EAF3EC;border-radius:6px;padding:2px 6px;margin:2px 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pspot.etc{color:#7B7466;background:#F0EDE4}
+  .spick{position:fixed;inset:0;background:rgba(15,20,35,.6);z-index:120;display:flex;align-items:center;justify-content:center;padding:14px}
+  .spwrap{background:#fff;border-radius:14px;width:min(96vw,520px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+  .spwrap h3{margin:0;padding:14px 16px 4px;font-size:1rem}
+  .spwrap .sphint{margin:0;padding:0 16px 8px;font-size:.78rem;color:#7B7466}
+  .spwrap .splist{overflow:auto;padding:0 10px 6px;flex:1}
+  .spwrap .sprow{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .spwrap .sprow.on{background:#EAF3EC;border-color:#BFDCC6}
+  .spwrap .sprow input{margin:0}
+  .spwrap .sprow i{flex:0 0 22px;height:22px;border-radius:50%;background:#1E7A46;color:#fff;font-style:normal;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center}
+  .spwrap .sprow b{font-size:.9rem;font-weight:600}
+  .spwrap .sprow small{color:#7B7466;font-size:.72rem;margin-left:auto;white-space:nowrap}
+  .spwrap .sprow.after b{color:#A02020}
+  .spbtns{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #EEE}
+  .up-btn.primary{background:#1E7A46;color:#fff;border-color:#1E7A46}
 </style>
 </head>
 <body>
@@ -1264,7 +1281,30 @@ const VID_RE=/\.(mp4|mov|m4v)$/i;
 const TRK_RE=/\.gpx$/i;
 const MEDIA_RE=/\.(webp|jpe?g|png|gif|mp4|mov|m4v|gpx)$/i;
 const numOfTrk=n=>{const m=n.match(/^track_(\d+)\.gpx$/i);return m?parseInt(m[1],10):null;};
-const numOf=n=>{const m=n.match(/^photo_(\d+)\.webp$/i);return m?parseInt(m[1],10):null;};
+const numOf=n=>{const m=n.match(/^photo_(\d+)(?:__.+)?\.webp$/i);return m?parseInt(m[1],10):null;};
+/* 12/30: 사진 ↔ 명소 — 파일 이름 photo_N__s{New#}.webp (v5.1 번호) · 접미사 없으면 "기타" */
+const SPOTS_MIN={"1":[[4,"순례자의 문 (생 자크)","📷",0],[5,"오리손 산장","📷",0],[6,"푸드트럭","🛒",0],[7,"론세스바예스 마을","🚩",0],[8,"산타 마리아 왕립 성당","⛪",0],[9,"오스탈 부르게테 (헤밍웨이)","📷",0],[10,"수비리 마을","🚩",0],[11,"광견병 전설 라비아 다리","🌉",0],[12,"숙소","🛏",0]],"2":[[13,"라 파라다 데 수리아인","🍽",0],[14,"트리니다드 데 아레의 아치형 다리","🌉",0],[15,"막달레나 다리","🌉",0],[16,"팜플로나 프랑스문/성벽","📷",0],[17,"팜플로나 시내","🚩",0],[18,"팜플로나 대성당","⛪",0],[19,"카페 이루냐 (헤밍웨이)","🍽",0],[20,"팜플로나 시청","📷",0],[21,"산 사투르니노 성당","⛪",0],[22,"용서의 언덕","⛰",0],[23,"푸엔테 라 레이나 마을","🚩",0],[24,"크루시피호 성당","⛪",0],[25,"여왕의 다리","🌉",0],[26,"에스테야 마을","🚩",0],[27,"산토 세풀크로(성무덤) 성당","⛪",0],[28,"산 페드로 데 라 루아 성당","⛪",0],[29,"숙소","🛏",0]],"3":[[30,"아예기 전통 대장간","🛒",0],[31,"와인의 샘","📷",0],[32,"로스 아르코스 마을","🚩",0],[33,"로스 아르코스 산타 마리아 성당","⛪",0],[34,"토레스 델 리오 성묘 성당","⛪",0],[35,"비아나 산타 마리아 성당앞 비석","⛪",0],[36,"산패트로 수도원유적지","🏛",0],[37,"로그로뇨 시내","🚩",0],[38,"산타 마리아 데 팔라시오 성당","⛪",0],[39,"산타 마리아 데 라 레돈다 대성당","⛪",0],[40,"바르 아헬 (Bar Angel)","🍽",0],[41,"그라헤라 저수지","📷",0],[42,"나바레테 마을","🚩",0],[43,"나바레테 성모승천성당","⛪",0],[44,"숙소","🛏",0]],"4":[[45,"나헤라 마을","🚩",0],[46,"Restaurante El Trinquete","🍽",0],[47,"나헤라 산타 마리아 라 레알 수도원","⛪",0],[48,"산토 도밍고 데 라 칼사다 마을","🚩",0],[49,"산토 도밍고 데 라 칼사다 대성당","⛪",0],[50,"벨로라도 마을","🚩",0],[51,"벨렌의 성모 경당","⛪",0],[52,"산타 마리아 성당/산 카프라시오 동굴","⛪",0],[53,"숙소","🛏",0],[54,"산타 클라라 수도원","⛪",0]],"5":[[55,"라 페드라하 기념비","🏛",0],[56,"산 후안 데 오르테가 마을","🚩",0],[57,"산 후안 데 오르테가 성당","⛪",0],[58,"아타푸에르카 언덕 십자가","⛰",0],[59,"부르고스 시내","🚩",0],[60,"부르고스 마요르 광장","📷",0],[61,"산타 마리아 아치문","📷",0],[62,"부르고스 산타 마리아 카테드랄","⛪",0],[63,"오르니요스 델 카미노 마을","🚩",0],[64,"산 안톤 수도원 아치 유적","📷",0],[65,"카스트로헤리스 마을","🚩",0],[66,"만사노 성모 성당","⛪",0],[67,"숙소","🛏",0],[68,"카스트로헤리스 성터","🏛",0]],"6":[[69,"모스텔라레스 언덕 전망대","⛰",0],[70,"보아디야 델 카미노 사법 기둥","📷",0],[71,"카스티야 수로 17-20 갑문","📷",0],[72,"프로미스타 마을","🚩",0],[73,"프로미스타 산 페드로 성당","⛪",0],[74,"산 텔모 광장","📷",0],[75,"프로미스타 산 마르틴 성당","⛪",0],[76,"산타 마리아 라 블랑카 성당","⛪",0],[77,"카리온 데 로스 콘데스 마을","🚩",0],[78,"산타 마리아 델 카미노 성당","⛪",0],[79,"산티아고 성당","⛪",0],[80,"산 소일로 수도원 (호텔)","⛪",0],[81,"칼사디야 데 라 쿠에사 마을","🚩",0],[82,"푸엔테 성모 예배당","📷",0],[83,"사아군 마을","🚩",0],[84,"숙소","🛏",0],[85,"산 티르소 성당","⛪",0],[86,"산 베니토 아치/왕립 수도원","📷",0]],"7":[[87,"세아강 칸토 다리","🌉",0],[88,"페랄레스 은총의 성모 성당","⛪",0],[89,"엘 부르고 라네로 마을","🚩",0],[90,"만시야 데 라스 물라스 마을","🚩",0],[91,"레온 시내","🚩",0],[92,"누에스트라 세뇨라 델 메르카도 성당","⛪",0],[93,"숙소","🛏",0]],"8":[[94,"레온 대성당","⛪",0],[95,"가우디의 카사 보티네스","🏛",0],[96,"레온 구스마네스 궁전","📷",0],[97,"레온 산 이시도로 대성당","⛪",0]],"9":[[98,"산 마르코스 수도원","⛪",0],[99,"라 비르헨 델 카미노 성모 성당","⛪",0],[100,"발베르데 성당 종탑의 황새 둥지","⛪",0],[101,"산 마르틴 델 카미노 마을","🚩",0],[102,"오르비고 다리 (명예로운 통행)","🌉",0],[103,"돈 수레도바","🍽",0],[104,"산토 토리비오 십자가","📷",0],[105,"아스토르가 시내","🚩",0],[106,"아스토르가 시청사 종탑","📷",0],[107,"가우디 궁전","📷",0],[108,"아스토르가 산타 마리아 대성당","⛪",0],[109,"라바날 델 카미노 마을","🚩",0],[110,"산 살바도르 델 몬테 이라고 베네딕도 수도원","⛪",0],[111,"숙소","🛏",0]],"10":[[112,"철십자가","⛰",0],[113,"몰리나세카 입구의 아치 다리","🌉",0],[114,"몰리나세카 마을","🚩",0],[115,"폰페라다 시내","🚩",0],[116,"템플 기사단 성채","📷",0],[117,"카카벨로스 마을","🚩",0],[118,"비야프랑카 델 비에르소 마을","🚩",0],[119,"비야프랑카 산티아고 성당/용서의 문","⛪",0],[120,"비야프랑카 후작의 성곽 궁전","📷",0],[121,"TvN 스페인 하숙","📷",0],[122,"산 니콜라스 성당","⛪",0],[123,"비야프랑카 산타 마리아 참사회 성당","⛪",0],[124,"베가 데 발카르세 마을","🚩",0],[125,"숙소","🛏",0]],"11":[[126,"갈리시아 경계석","📷",0],[127,"오 세브레이로 마을","🚩",0],[128,"왕립 산타 마리아 성당","⛪",0],[129,"파요사스 (Pallozas) 전통 원형가옥","📷",0],[130,"산 로케 언덕 순례자 동상","⛰",0],[131,"트리아카스텔라 마을","🚩",0],[132,"사모스 수도원","⛪",0],[133,"사모스 사이프러스 경당","⛪",0],[134,"사리아 마을","🚩",0],[135,"숙소","🛏",0]],"12":[[136,"산 살바도르 성당","⛪",0],[137,"막달레나 수도원","⛪",0],[138,"바르바델로 산티아고 성당","⛪",0],[139,"산티아고까지 100 km 표지석","📷",0],[140,"빌라차 마을","🚩",0],[141,"포르토마린의 두 다리","🌉",0],[142,"포르토마린 마을","🚩",0],[143,"산 소안 성당 (산 니콜라스 성당)","⛪",0],[144,"팔라스 데 레이 마을","🚩",0],[145,"산 티르소 성당","⛪",0],[146,"멜리데 마을","🚩",0],[147,"뽈뽀 맛집 에세키엘","🍽",0],[148,"산 로케 예배당","⛪",0],[149,"아르수아 마을","🚩",0],[150,"숙소","🛏",0]],"13":[[151,"오 페드로우소 마을","🚩",0],[152,"몬테 도 고소 순례자 동상","📷",0],[153,"산티아고 아니마스 경당","⛪",0],[154,"산티아고 대성당","⛪",0],[155,"자전거 반납","📷",1],[156,"숙소","🛏",1],[157,"순례자 사무소","📷",1],[158,"산 파이오 데 안테알타레스 수도원","⛪",1],[159,"산티아고 영혼의 예배당","⛪",1],[160,"산 마르틴 피나리오 수도원","⛪",1],[161,"라호이 궁전","📷",1],[162,"산티아고 대성당","⛪",1]]};
+const spotOf=n=>{const m=n.match(/__s(\d+)\.webp$/i);return m?parseInt(m[1],10):null;};
+const spotInfo=(d,n)=>{const L=SPOTS_MIN[d]||[];for(let i=0;i<L.length;i++)if(L[i][0]===n)return {i:i+1,k:L[i][1],e:L[i][2],n:n};return null;};
+const spotLabel=(d,name)=>{const n=spotOf(name);if(n==null)return "기타";const s=spotInfo(d,n);return s?s.i+". "+s.e+" "+s.k:"#"+n;};
+const photoName=(num,spot)=>"photo_"+num+(spot!=null?"__s"+spot:"")+".webp";
+let lastSpot={};
+/* 명소 고르기 — 기타가 맨 위, 그 다음 그날 명소 1번부터. resolve: null=기타, 숫자=New#, undefined=취소 */
+const chooseSpot=(d,title,cur)=>new Promise(res=>{
+  const L=SPOTS_MIN[d]||[]; const sel=cur!==undefined?cur:(lastSpot[d]!==undefined?lastSpot[d]:null);
+  const box=document.createElement("div"); box.className="spick";
+  box.innerHTML='<div class="spwrap"><h3>'+title+'</h3><p class="sphint">이 사진은 어디서 찍었나요? — 보기 페이지에서 명소별로 묶여 보입니다</p>'
+    +'<div class="splist"><label class="sprow'+(sel==null?' on':'')+'"><input type="radio" name="spot" value="" '+(sel==null?'checked':'')+'><b>기타</b><small>명소가 아닌 사진 · 길·식사·숙소 등</small></label>'
+    +L.map(x=>'<label class="sprow'+(sel===x[0]?' on':'')+(x[3]?' after':'')+'"><input type="radio" name="spot" value="'+x[0]+'" '+(sel===x[0]?'checked':'')+'><i>'+ (L.indexOf(x)+1)+'</i><b>'+x[2]+' '+x[1]+'</b>'+(x[3]?'<small>도착 후</small>':'')+'</label>').join("")
+    +'</div><div class="spbtns"><button type="button" class="up-btn" data-x="cancel">취소</button><button type="button" class="up-btn primary" data-x="ok">확인</button></div></div>';
+  document.body.appendChild(box);
+  box.querySelectorAll("input[name=spot]").forEach(r=>r.addEventListener("change",()=>{box.querySelectorAll(".sprow").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));}));
+  const close=v=>{box.remove();res(v);};
+  box.querySelector('[data-x=cancel]').addEventListener("click",()=>close(undefined));
+  box.querySelector('[data-x=ok]').addEventListener("click",()=>{const r=box.querySelector("input[name=spot]:checked");const v=r&&r.value!==""?parseInt(r.value,10):null;lastSpot[d]=v;close(v);});
+  box.addEventListener("click",e=>{if(e.target===box)close(undefined);});
+});
+const renameFile=(id,name)=>fetch("https://www.googleapis.com/drive/v3/files/"+id+"?fields=id,name",{method:"PATCH",headers:Object.assign({"Content-Type":"application/json"},authHeaders()),body:JSON.stringify({name:name})}).then(r=>{if(!r.ok)throw new Error("이름 변경 실패 ("+r.status+")");return r.json();});
 const numOfVid=n=>{const m=n.match(/^video_(\d+)(?:__.+)?\.\w+$/i);return m?parseInt(m[1],10):null;};
 const townOfVid=n=>{const m=n.match(/^video_\d+__(.+)\.\w+$/i);return m?m[1].replace(/-/g," "):null;};
 const sanitizeTown=t=>t.replace(/[\\\/'"\s]+/g,"-").slice(0,40);
@@ -1353,7 +1393,9 @@ const renderDay=(d)=>{
       return '<div class="pcard frame" data-fid="'+f.id+'">'
         +'<div class="pimg"><img data-id="'+f.id+'" data-tl="'+(f.thumbnailLink||"")+'" alt="'+f.name+'"></div>'
         +'<div class="pname">'+f.name+'</div>'
+        +'<div class="pspot'+(spotOf(f.name)==null?' etc':'')+'" title="'+spotLabel(d,f.name)+'">📍 '+spotLabel(d,f.name)+'</div>'
         +'<div class="pbtns">'
+        +'<button class="up-btn" data-act="spot" data-day="'+d+'" data-fid="'+f.id+'" data-name="'+f.name+'">명소</button>'
         +'<button class="up-btn" data-act="replace" data-day="'+d+'" data-fid="'+f.id+'" data-name="'+f.name+'">교체</button>'
         +'<button class="up-btn danger" data-act="del" data-day="'+d+'" data-fid="'+f.id+'" data-name="'+f.name+'">삭제</button>'
         +'</div></div>';
@@ -1432,6 +1474,8 @@ const pickFiles=(d)=>hiddenInput(true,async files=>{
       const nf=await createFolder("day"+d,CONFIG.parentFolder);
       dayFolders[d]=nf.id;dayFiles[d]=[];
     }
+    const spot=await chooseSpot(d,"DAY "+d+" · "+files.length+"장 — 명소 고르기");
+    if(spot===undefined){toast("취소했습니다");return;}
     const nums=nextNumbers(d,files.length);
     const useStamp=$("gpsStamp").checked;
     for(let i=0;i<files.length;i++){
@@ -1444,7 +1488,7 @@ const pickFiles=(d)=>hiddenInput(true,async files=>{
       toast("DAY "+d+" · "+(i+1)+"/"+files.length+" 변환 중…");
       const blob=await toWebp(files[i],stamp);
       toast("DAY "+d+" · "+(i+1)+"/"+files.length+" 업로드 중…");
-      await uploadFile("photo_"+nums[i]+".webp","image/webp",blob,dayFolders[d],
+      await uploadFile(photoName(nums[i],spot),"image/webp",blob,dayFolders[d],
         p=>toast("DAY "+d+" · "+(i+1)+"/"+files.length+" 업로드 "+Math.round(p*100)+"%"));
     }
     toast("완료! "+files.length+"장 추가됨");
@@ -1492,6 +1536,15 @@ const onAction=(ev)=>{
     deleteFile(fid).then(()=>{toast("삭제 완료");return reloadDay(d);})
       .catch(e=>toast("⚠ "+e.message));
   }
+  if(b.dataset.act==="spot"){
+    chooseSpot(d,"'"+name+"' — 명소 바꾸기",spotOf(name)).then(async v=>{
+      if(v===undefined)return;
+      const keep=numOf(name); if(keep==null){toast("⚠ photo_N 형식이 아닌 파일은 명소를 붙일 수 없습니다");return;}
+      const nn=photoName(keep,v); if(nn===name)return;
+      b.closest(".pcard").classList.add("busy");
+      try{ await renameFile(fid,nn); toast("명소 변경: "+spotLabel(d,nn)); await reloadDay(d);}catch(e){toast("⚠ "+e.message);}
+    });
+  }
   if(b.dataset.act==="vreplace"){
     hiddenInput(false,async files=>{
       if(!files.length)return;
@@ -1526,7 +1579,7 @@ const onAction=(ev)=>{
         toast("변환 중…");
         const blob=await toWebp(files[0],stamp);
         const keep=numOf(name);
-        const newName=keep!=null?("photo_"+keep+".webp"):name.replace(/\.[^.]+$/,".webp");
+        const newName=keep!=null?photoName(keep,spotOf(name)):name.replace(/\.[^.]+$/,".webp");
         await deleteFile(fid);
         toast("업로드 중…");
         await uploadFile(newName,"image/webp",blob,dayFolders[d],

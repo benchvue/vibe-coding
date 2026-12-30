@@ -1243,7 +1243,7 @@ const PHOTOS = {
       +"&pageSize=1000&key="+PHOTOS.apiKey)
       .then(function(r){if(!r.ok)throw new Error("drive "+r.status);return r.json();})
       .then(function(d){return d.files||[];});}
-  function numOf(n){var m=n.match(/^photo_(\d+)\.webp$/i);return m?parseInt(m[1],10):null;}
+  function numOf(n){var m=n.match(/^photo_(\d+)(?:__.+)?\.webp$/i);return m?parseInt(m[1],10):null;}
   function sortFiles(fs){return fs.slice().sort(function(a,b){
     var na=numOf(a.name),nb=numOf(b.name);
     if(na!=null&&nb!=null)return na-nb;
