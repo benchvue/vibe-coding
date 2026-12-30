@@ -305,7 +305,9 @@ window.CAMINO_LIVE = (function(){
     var t=new Date(r.at).getTime();
     return isNaN(t)?Infinity:(Date.now()-t);
   }
-  function tell(){ subs.forEach(function(fn){ try{ fn(data); }catch(e){} }); }
+  function tell(){ subs.forEach(function(fn){ try{ fn(data); }catch(e){} });
+    /* 12/30: 위성 지도 iframe(route/camino-2027-satellite-map.html)에도 같은 위치를 넘깁니다 */
+    try{ document.querySelectorAll('iframe[src*="satellite-map"]').forEach(function(f){ if(f.contentWindow) f.contentWindow.postMessage({type:"camino-live",riders:data.riders||{}},"*"); }); }catch(e){} }
   function start(){
     if(timer) return;
     fetchOnce().then(tell);

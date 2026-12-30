@@ -48,6 +48,18 @@
     .days{gap:4px} .day{padding:8px 0;font-size:12px}
     #map{height:70%} #prof{height:30%}
   }
+  .lvb{position:relative;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:3px 9px 3px 8px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,calc(-100% - 14px))}
+  .lvb.bin{background:#1E5FB4}.lvb.jin{background:#C92A2A}.lvb.stale{opacity:.6}
+  .lvb:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit}
+  .lvb.bin:after{border-top-color:#1E5FB4}.lvb.jin:after{border-top-color:#C92A2A}
+  .lvd{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #1E5FB4;box-shadow:0 0 0 2px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+  .lvd.jin{border-color:#C92A2A}
+  .lvp{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:currentColor;opacity:.35;animation:lvp 2.2s infinite}
+  @keyframes lvp{0%{transform:scale(1);opacity:.4}100%{transform:scale(3.2);opacity:0}}
+  #liveRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+  #liveRow button{border:0;border-radius:999px;color:#fff;font-weight:700;padding:4px 10px;cursor:pointer;font-size:12px}
+  #liveRow .bin{background:#1E5FB4}#liveRow .jin{background:#C92A2A}#liveRow button.off{background:#bbb;cursor:default}
+  #liveRow small{color:#777;align-self:center}
 </style>
 </head>
 <body>
@@ -64,7 +76,7 @@
   <div class="body" id="pbody">
     <div class="days" id="dayButtons"></div>
     <div class="route" id="route"></div>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats"></div><div id="liveRow"></div>
     <div class="actions">
       <button class="action on" data-base="sat">🛰 위성</button>
       <button class="action" data-base="hyb">🛰 위성 + 지명</button>
@@ -168,7 +180,7 @@ function drawProfile(n){
   s+='<circle cx="'+X(pts[imx][3])+'" cy="'+Y(pts[imx][2])+'" r="3" fill="#C92A2A"/><text class="pf-sub" x="'+Math.min(W-60,Math.max(L0+10,X(pts[imx][3])))+'" y="'+(Y(pts[imx][2])-6)+'" text-anchor="middle">최고 '+Math.round(st.mx)+' m · '+pts[imx][3].toFixed(1)+' km</text>';
   s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">DAY '+String(n).toUpperCase()+' 고도 (m) · 거리 (km) · 오른쪽 출발 → 왼쪽 도착</text>';
   s+='<text class="pf-ax" x="'+(W-R0)+'" y="'+(T0-5)+'" text-anchor="end" style="fill:#1B6FD0;font-weight:700">출발 ▶</text></svg>';
-  el.innerHTML=s;
+  el.innerHTML=s; PROF={mode:"day",day:n,X:X,Y:Y,T0:T0,h:h,W:W}; profLive();
 }
 function drawProfileAll(){
   var el=document.getElementById("prof"),W=el.clientWidth||800,H=el.clientHeight||160;
@@ -183,7 +195,7 @@ function drawProfileAll(){
     s+='<path d="'+d+'" fill="'+COL[dn]+'" fill-opacity=".55" stroke="'+COL[dn]+'" stroke-width="1"/>';
     s+='<text class="pf-ax" x="'+X(off+t.km/2)+'" y="'+(H-8)+'" text-anchor="middle" style="font-weight:700;fill:'+COL[dn]+'">D'+dn+'</text>'; off+=t.km;});
   s+='<text class="pf-lab" x="'+(L0+4)+'" y="'+(T0-5)+'">전체 고도 (m) · '+total.toFixed(1)+' km · 오른쪽 생장 → 왼쪽 산티아고</text>';
-  s+='<text class="pf-ax" x="'+(W-R0)+'" y="'+(T0-5)+'" text-anchor="end" style="fill:#1B6FD0;font-weight:700">생장 ▶</text></svg>'; el.innerHTML=s;
+  s+='<text class="pf-ax" x="'+(W-R0)+'" y="'+(T0-5)+'" text-anchor="end" style="fill:#1B6FD0;font-weight:700">생장 ▶</text></svg>'; el.innerHTML=s; PROF={mode:"all",X:X,Y:Y,T0:T0,h:h,W:W}; profLive();
 }
 /* 단추 */
 var db=document.getElementById("dayButtons");
@@ -200,6 +212,63 @@ var q=new URLSearchParams(location.search), d0=q.get("day");
 try{ setBase(localStorage.getItem("satBase")||"sat"); if(!d0)d0=localStorage.getItem("satDay"); }catch(e){}
 drawDay(d0&&d0!=="all"&&TR[+d0]?+d0:"all");
 window.addEventListener("resize",function(){ if(cur==="all")drawProfileAll();else drawProfile(cur); });
+
+/* ═══ BIN · JIN 실시간 위치 (12/30) — 주행 페이지가 올리는 누적 km 를 위성 지도·고도 그림에 표시
+   · 부모 페이지(camino-live.js) 가 postMessage 로 넘겨주면 그걸 쓰고, 없으면 Apps Script 를 직접 15초마다 읽습니다 */
+var PROF=null, LIVE={}, liveLayer=L.layerGroup().addTo(map), liveMk={};
+var WHO={bin:{n:"BIN",c:"#1E5FB4"},jin:{n:"JIN",c:"#C92A2A"}};
+var EXEC="https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec", KEY="camino2027-bin-jin-x7k2m9", STALE=45*60*1000;
+var DAYOFF={}; (function(){ var o=0; ORDER.forEach(function(d){ DAYOFF[d]=o; o+=TR[d].km; }); })();
+function posOf(km){            /* 전체 누적 km → 날짜·날짜내 km·좌표·고도 */
+  var day=ORDER[0];
+  for(var i=0;i<ORDER.length;i++){ if(km>=DAYOFF[ORDER[i]]-0.001) day=ORDER[i]; }
+  var t=TR[day], k=Math.max(0,Math.min(t.km,km-DAYOFF[day])), p=t.pts, lo=0, hi=p.length-1;
+  while(hi-lo>1){ var m=(lo+hi)>>1; if(p[m][3]<=k) lo=m; else hi=m; }
+  var a=p[lo], b=p[hi], f=(k-a[3])/((b[3]-a[3])||1); f=Math.max(0,Math.min(1,f));
+  return {day:day, dayKm:k, lat:a[0]+(b[0]-a[0])*f, lon:a[1]+(b[1]-a[1])*f, ele:Math.round(a[2]+(b[2]-a[2])*f)};
+}
+function ageMs(r){ if(!r||!r.at) return Infinity; var t=new Date(r.at).getTime(); return isNaN(t)?Infinity:Date.now()-t; }
+function agoTxt(r){ var ms=ageMs(r); if(!isFinite(ms)) return ""; var m=Math.round(ms/60000); if(m<2) return "방금"; if(m<60) return m+"분 전"; var h=Math.round(m/60); return h<24?h+"시간 전":Math.round(h/24)+"일 전"; }
+function drawLive(){
+  liveLayer.clearLayers(); liveMk={};
+  var row=document.getElementById("liveRow"), html="";
+  ["bin","jin"].forEach(function(w){
+    var r=LIVE[w], m=WHO[w];
+    if(!r || typeof r.km!=="number" || r.test){ html+='<button class="off">'+m.n+' —</button>'; return; }
+    var P=posOf(r.km), stale=ageMs(r)>STALE, lab=m.n+" "+r.km.toFixed(1)+" km"+(stale?"":" ●");
+    L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<div class="lvd '+w+'" style="color:'+m.c+'">'+(stale?'':'<i class="lvp"></i>')+'</div>',iconSize:[0,0]}),interactive:false,zIndexOffset:900}).addTo(liveLayer);
+    liveMk[w]=L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<span class="lvb '+w+(stale?' stale':'')+'">'+lab+'</span>',iconSize:[0,0]}),zIndexOffset:1000})
+      .bindTooltip("DAY "+P.day+" · 출발점에서 "+P.dayKm.toFixed(1)+" km · 고도 "+P.ele+" m · "+agoTxt(r),{direction:"bottom",offset:[0,6]}).addTo(liveLayer);
+    html+='<button class="'+w+'" data-w="'+w+'" title="지도를 이 위치로">'+lab+' · DAY '+P.day+'</button>';
+  });
+  if(row){ row.innerHTML=html+'<small>● = 45분 안 신호 · 누르면 그 위치로</small>';
+    row.querySelectorAll("button[data-w]").forEach(function(b){ b.addEventListener("click",function(){ var r=LIVE[b.dataset.w]; if(!r) return; var P=posOf(r.km); if(cur!=="all"&&String(cur)!==String(P.day)) drawDay(P.day); map.setView([P.lat,P.lon],Math.max(map.getZoom(),14)); }); }); }
+  profLive();
+}
+function profLive(){            /* 고도 그림 위 세로선 + 이름표 */
+  if(!PROF) return; var svg=document.querySelector("#prof svg"); if(!svg) return;
+  var old=svg.querySelector("g.lv"); if(old) old.remove();
+  var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","lv"); var h="";
+  ["bin","jin"].forEach(function(w,i){
+    var r=LIVE[w], m=WHO[w]; if(!r || typeof r.km!=="number" || r.test) return;
+    var P=posOf(r.km), x;
+    if(PROF.mode==="all") x=PROF.X(r.km); else { if(String(P.day)!==String(PROF.day)) return; x=PROF.X(P.dayKm); }
+    var y=PROF.Y(P.ele), stale=ageMs(r)>STALE, lab=m.n+" "+(PROF.mode==="all"?r.km:P.dayKm).toFixed(1), tw=lab.length*7+12, lx=Math.min(Math.max(x-tw/2,2),PROF.W-tw-2), ty=PROF.T0+2+i*18;
+    h+='<line x1="'+x+'" y1="'+PROF.T0+'" x2="'+x+'" y2="'+(PROF.T0+PROF.h)+'" stroke="'+m.c+'" stroke-width="2" opacity="'+(stale?.5:.9)+'"/>'
+      +'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff" stroke="'+m.c+'" stroke-width="3"/>'
+      +'<rect x="'+lx+'" y="'+ty+'" width="'+tw+'" height="15" rx="7" fill="'+m.c+'" opacity="'+(stale?.6:1)+'"/>'
+      +'<text x="'+(lx+tw/2)+'" y="'+(ty+11)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans KR,sans-serif">'+lab+'</text>';
+  });
+  g.innerHTML=h; svg.appendChild(g);
+}
+function setLive(riders){ if(!riders) return; LIVE=riders; drawLive(); }
+window.addEventListener("message",function(e){ var d=e.data; if(d && d.type==="camino-live" && d.riders) setLive(d.riders); });
+function pollLive(){
+  if(document.hidden) return;
+  fetch(EXEC+"?k="+encodeURIComponent(KEY)+"&_="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){ return r.json(); })
+    .then(function(j){ var riders=j.riders||((j.bin||j.jin)?j:null); if(riders) setLive(riders); }).catch(function(){});
+}
+pollLive(); setInterval(pollLive,15000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
 </script>
 </body>
 </html>
