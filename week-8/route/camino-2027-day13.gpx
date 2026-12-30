@@ -3,77 +3,77 @@
   <metadata>
     <name>Camino day13</name>
   </metadata>
-    <wpt lat="42.9072100" lon="-8.3640200">
+  <wpt lat="42.9072100" lon="-8.3640200">
     <name>오 페드로우소 마을</name>
-    <desc>O Pedrouzo · ○ 휴식·보급</desc>
+    <desc>오 페드로우소 마을 · ○ 휴식·보급</desc>
     <sym>Flag</sym>
-    <cmt>#152 · O Pedrouzo · ○ 휴식·보급</cmt>
+    <cmt>#151 · 오 페드로우소 마을 · ○ 휴식·보급</cmt>
   </wpt>
   <wpt lat="42.8892880" lon="-8.4938210">
     <name>몬테 도 고소 순례자 동상</name>
     <desc>두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징 · △ 정차·사진</desc>
     <sym>Scenic Area</sym>
-    <cmt>#153 · 두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징 · △ 정차·사진</cmt>
+    <cmt>#152 · 두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.8817290" lon="-8.5417970">
     <name>산티아고 아니마스 경당</name>
     <desc>연옥의 영혼을 표현한 제단 장식 · △ 정차·사진</desc>
     <sym>Church</sym>
-    <cmt>#154 · 연옥의 영혼을 표현한 제단 장식 · △ 정차·사진</cmt>
+    <cmt>#153 · 연옥의 영혼을 표현한 제단 장식 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.8804000" lon="-8.5446280">
     <name>산티아고 대성당</name>
     <desc>오브라도이로 광장과 대성당 정면 · △ 정차·사진</desc>
     <sym>Church</sym>
-    <cmt>#155 · 오브라도이로 광장과 대성당 정면 · △ 정차·사진</cmt>
+    <cmt>#154 · 오브라도이로 광장과 대성당 정면 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.8813510" lon="-8.5447710">
     <name>자전거 반납</name>
-    <desc>Bike return · Hospedería San Martín Pinario</desc>
+    <desc></desc>
     <sym>Scenic Area</sym>
-    <cmt>#156 · Bike return · Hospedería San Martín Pinario</cmt>
+    <cmt>#155 · </cmt>
   </wpt>
   <wpt lat="42.8763840" lon="-8.5447550">
     <name>★ 우리 숙소 · Hotel Universal · Praza de Galicia 2, Santiago de Compostela</name>
     <desc>Hotel Universal · 숙소(Day 13)</desc>
     <sym>Lodging</sym>
-    <cmt>#157 · Hotel Universal · 숙소(Day 13)</cmt>
+    <cmt>#156 · Hotel Universal · 숙소(Day 13)</cmt>
   </wpt>
   <wpt lat="42.8820720" lon="-8.5468940">
     <name>순례자 사무소</name>
-    <desc>Pilgrim's Office (Compostela)</desc>
+    <desc></desc>
     <sym>Scenic Area</sym>
-    <cmt>#158 · Pilgrim's Office (Compostela)</cmt>
+    <cmt>#157 · </cmt>
   </wpt>
   <wpt lat="42.8803980" lon="-8.5431000">
     <name>산 파이오 데 안테알타레스 수도원</name>
     <desc>[추천 2 내부] 야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소 · 내부관람</desc>
     <sym>Church</sym>
-    <cmt>#159 · [추천 2 내부] 야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소 · 내부관람</cmt>
+    <cmt>#158 · [추천 2 내부] 야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소 · 내부관람</cmt>
   </wpt>
   <wpt lat="42.8817290" lon="-8.5417970">
     <name>산티아고 영혼의 예배당</name>
     <desc>예수의 수난을 묘사한 내부 부조 작품.</desc>
     <sym>Church</sym>
-    <cmt>#160 · 예수의 수난을 묘사한 내부 부조 작품.</cmt>
+    <cmt>#159 · 예수의 수난을 묘사한 내부 부조 작품.</cmt>
   </wpt>
   <wpt lat="42.8821350" lon="-8.5442760">
     <name>산 마르틴 피나리오 수도원</name>
     <desc>갈리시아 바로크 건축을 대표하는 역사적인 건축물</desc>
     <sym>Church</sym>
-    <cmt>#161 · 갈리시아 바로크 건축을 대표하는 역사적인 건축물</cmt>
+    <cmt>#160 · 갈리시아 바로크 건축을 대표하는 역사적인 건축물</cmt>
   </wpt>
   <wpt lat="42.8803630" lon="-8.5461960">
     <name>라호이 궁전</name>
     <desc>산티아고 시청과 갈리시아 자치정부의 역사적인 궁전</desc>
     <sym>Scenic Area</sym>
-    <cmt>#162 · 산티아고 시청과 갈리시아 자치정부의 역사적인 궁전</cmt>
+    <cmt>#161 · 산티아고 시청과 갈리시아 자치정부의 역사적인 궁전</cmt>
   </wpt>
-<wpt lat="42.9160969" lon="-8.2431664">
+  <wpt lat="42.9160969" lon="-8.2431664">
     <name>Albergue A Ponte de Ferreiros</name>
-    <desc>A Ponte de ferreiros 1, A Calle de Ferreiros · Tel +34 665 641 877</desc>
+    <desc>A Ponte de ferreiros 1, A Calle de Ferreiros Â· Tel +34 665 641 877</desc>
     <sym>Lodging</sym>
-    <cmt>A Ponte de ferreiros 1, A Calle de Ferreiros · Tel +34 665 641 877</cmt>
+    <cmt>A Ponte de ferreiros 1, A Calle de Ferreiros Â· Tel +34 665 641 877</cmt>
   </wpt>
   <wpt lat="42.9183120" lon="-8.3358020">
     <name>Xunta Albergue de peregrinos de Santa Irene</name>
@@ -83,59 +83,135 @@
   </wpt>
   <wpt lat="42.9002318" lon="-8.4477384">
     <name>Albergue A Fábrica</name>
-    <desc>Lavacolla 55, Lavacolla · Tel +34 681 075 647</desc>
+    <desc>Lavacolla 55, Lavacolla Â· Tel +34 681 075 647</desc>
     <sym>Lodging</sym>
-    <cmt>Lavacolla 55, Lavacolla · Tel +34 681 075 647</cmt>
+    <cmt>Lavacolla 55, Lavacolla Â· Tel +34 681 075 647</cmt>
   </wpt>
   <wpt lat="42.8881164" lon="-8.4962436">
     <name>Xunta Albergue de peregrinos del Monte do Gozo</name>
-    <desc>Rúa do Gozo 18, Monte do Gozo · Tel +34 981 558 942</desc>
+    <desc>Rúa do Gozo 18, Monte do Gozo Â· Tel +34 981 558 942</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa do Gozo 18, Monte do Gozo · Tel +34 981 558 942</cmt>
+    <cmt>Rúa do Gozo 18, Monte do Gozo Â· Tel +34 981 558 942</cmt>
   </wpt>
-  <wpt lat="42.927552" lon="-8.159271"><name>Manolo</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.927135" lon="-8.160592"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.926172" lon="-8.163741"><name>O Filloas</name><desc>바 · 길 위 · 0.4 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.926920" lon="-8.168542"><name>식수대</name><desc>식수대 · 길 위 · 0.8 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.922552" lon="-8.186227"><name>Café-Bar Preguntoño</name><desc>카페 · Mo-Su 06:00-15:30 · 길 위 · 2.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.926728" lon="-8.195153"><name>Abaceria Galega</name><desc>카페 · 길 위 · 3.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.928642" lon="-8.214830"><name>Taberna Nova</name><desc>카페 · 오른쪽 25 m · 5.3 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.925086" lon="-8.224727"><name>Casa Calzada</name><desc>카페 · 길 위 · 6.2 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.918426" lon="-8.240718"><name>Café Bar Lino</name><desc>카페 · 오른쪽 30 m · 7.8 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.917884" lon="-8.242584"><name>Casa do Hórreo</name><desc>카페 · 길 위 · 8.0 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.922316" lon="-8.258363"><name>Casa da Boavista</name><desc>카페 · Tu-Su 08:00-17:00 · 길 위 · 9.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.917976" lon="-8.333651"><name>Lar Sant Yago</name><desc>카페 · 길 위 · 16.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.918456" lon="-8.335849"><name>식수대</name><desc>식수대 · 오른쪽 20 m · 16.7 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.914741" lon="-8.350093"><name>식수대</name><desc>식수대 · 길 위 · 18.0 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.907723" lon="-8.364812"><name>Bar Mirás</name><desc>바 · 길 위 · 19.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.905876" lon="-8.393436"><name>Pensión Bar Kilómetro 15</name><desc>바 · 길 위 · 22.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.899584" lon="-8.447024"><name>카페</name><desc>카페 · 오른쪽 30 m · 28.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.899754" lon="-8.446540"><name>식수대</name><desc>식수대 · 길 위 · 28.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.891881" lon="-8.476269"><name>Bar Cámping San Marcos</name><desc>카페 · 왼쪽 20 m · 32.3 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.889905" lon="-8.492933"><name>화장실</name><desc>화장실 · 왼쪽 20 m · 34.0 km</desc><sym>Toilet</sym></wpt>
-  <wpt lat="42.889727" lon="-8.493872"><name>식수대</name><desc>식수대 · 길 위 · 34.0 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.888511" lon="-8.497167"><name>식수대</name><desc>식수대 · 길 위 · 34.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.886460" lon="-8.509085"><name>식수대</name><desc>식수대 · 길 위 · 35.4 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.886093" lon="-8.511615"><name>식수대</name><desc>식수대 · 왼쪽 35 m · 35.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.886234" lon="-8.516248"><name>Compostela Dreams Café</name><desc>카페 · 길 위 · 36.0 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.886676" lon="-8.517300"><name>Café Bar 73</name><desc>카페 · 오른쪽 30 m · 36.1 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.886372" lon="-8.518352"><name>In Antrum</name><desc>카페 · 왼쪽 15 m · 36.2 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.886692" lon="-8.520150"><name>식수대</name><desc>식수대 · 길 위 · 36.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.887142" lon="-8.522819"><name>De Mon</name><desc>카페 · 길 위 · 36.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.887178" lon="-8.523837"><name>식수대</name><desc>식수대 · 길 위 · 36.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.886093" lon="-8.528899"><name>식수대</name><desc>식수대 · 길 위 · 37.1 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.885973" lon="-8.529513"><name>Decotío</name><desc>카페 · 길 위 · 37.1 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.885654" lon="-8.530521"><name>식수대</name><desc>식수대 · 길 위 · 37.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.884158" lon="-8.534143"><name>Tanque</name><desc>카페 · 길 위 · 37.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.881807" lon="-8.535356"><name>Churrería San Pedro</name><desc>카페 · 길 위 · 37.9 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.881161" lon="-8.537973"><name>식수대</name><desc>식수대 · 길 위 · 38.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.881675" lon="-8.539013"><name>Eiquí</name><desc>카페 · Mo-Th 15:30-18:30 · 길 위 · 38.3 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.881113" lon="-8.542822"><name>A Gramola</name><desc>카페 · 길 위 · 38.6 km</desc><sym>Bar</sym></wpt>
-  <trk>
+  <wpt lat="42.9275520" lon="-8.1592710">
+    <name>Manolo</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9271350" lon="-8.1605920">
+    <name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.9261720" lon="-8.1637410">
+    <name>O Filloas</name><desc>바 · 길 위 · 0.4 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9269200" lon="-8.1685420">
+    <name>식수대</name><desc>식수대 · 길 위 · 0.8 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.9225520" lon="-8.1862270">
+    <name>Café-Bar Preguntoño</name><desc>카페 · Mo-Su 06:00-15:30 · 길 위 · 2.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9267280" lon="-8.1951530">
+    <name>Abaceria Galega</name><desc>카페 · 길 위 · 3.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9286420" lon="-8.2148300">
+    <name>Taberna Nova</name><desc>카페 · 오른쪽 25 m · 5.3 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9250860" lon="-8.2247270">
+    <name>Casa Calzada</name><desc>카페 · 길 위 · 6.2 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9184260" lon="-8.2407180">
+    <name>Café Bar Lino</name><desc>카페 · 오른쪽 30 m · 7.8 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9178840" lon="-8.2425840">
+    <name>Casa do Hórreo</name><desc>카페 · 길 위 · 8.0 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9223160" lon="-8.2583630">
+    <name>Casa da Boavista</name><desc>카페 · Tu-Su 08:00-17:00 · 길 위 · 9.5 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9179760" lon="-8.3336510">
+    <name>Lar Sant Yago</name><desc>카페 · 길 위 · 16.5 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9184560" lon="-8.3358490">
+    <name>식수대</name><desc>식수대 · 오른쪽 20 m · 16.7 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.9147410" lon="-8.3500930">
+    <name>식수대</name><desc>식수대 · 길 위 · 18.0 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.9077230" lon="-8.3648120">
+    <name>Bar Mirás</name><desc>바 · 길 위 · 19.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.9058760" lon="-8.3934360">
+    <name>Pensión Bar Kilómetro 15</name><desc>바 · 길 위 · 22.5 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8995840" lon="-8.4470240">
+    <name>카페</name><desc>카페 · 오른쪽 30 m · 28.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8997540" lon="-8.4465400">
+    <name>식수대</name><desc>식수대 · 길 위 · 28.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8918810" lon="-8.4762690">
+    <name>Bar Cámping San Marcos</name><desc>카페 · 왼쪽 20 m · 32.3 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8899050" lon="-8.4929330">
+    <name>화장실</name><desc>화장실 · 왼쪽 20 m · 34.0 km</desc><sym>Toilet</sym>
+  </wpt>
+  <wpt lat="42.8897270" lon="-8.4938720">
+    <name>식수대</name><desc>식수대 · 길 위 · 34.0 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8885110" lon="-8.4971670">
+    <name>식수대</name><desc>식수대 · 길 위 · 34.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8864600" lon="-8.5090850">
+    <name>식수대</name><desc>식수대 · 길 위 · 35.4 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8860930" lon="-8.5116150">
+    <name>식수대</name><desc>식수대 · 왼쪽 35 m · 35.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8862340" lon="-8.5162480">
+    <name>Compostela Dreams Café</name><desc>카페 · 길 위 · 36.0 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8866760" lon="-8.5173000">
+    <name>Café Bar 73</name><desc>카페 · 오른쪽 30 m · 36.1 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8863720" lon="-8.5183520">
+    <name>In Antrum</name><desc>카페 · 왼쪽 15 m · 36.2 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8866920" lon="-8.5201500">
+    <name>식수대</name><desc>식수대 · 길 위 · 36.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8871420" lon="-8.5228190">
+    <name>De Mon</name><desc>카페 · 길 위 · 36.5 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8871780" lon="-8.5238370">
+    <name>식수대</name><desc>식수대 · 길 위 · 36.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8860930" lon="-8.5288990">
+    <name>식수대</name><desc>식수대 · 길 위 · 37.1 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8859730" lon="-8.5295130">
+    <name>Decotío</name><desc>카페 · 길 위 · 37.1 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8856540" lon="-8.5305210">
+    <name>식수대</name><desc>식수대 · 길 위 · 37.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8841580" lon="-8.5341430">
+    <name>Tanque</name><desc>카페 · 길 위 · 37.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8818070" lon="-8.5353560">
+    <name>Churrería San Pedro</name><desc>카페 · 길 위 · 37.9 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8811610" lon="-8.5379730">
+    <name>식수대</name><desc>식수대 · 길 위 · 38.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.8816750" lon="-8.5390130">
+    <name>Eiquí</name><desc>카페 · Mo-Th 15:30-18:30 · 길 위 · 38.3 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.8811130" lon="-8.5428220">
+    <name>A Gramola</name><desc>카페 · 길 위 · 38.6 km</desc><sym>Bar</sym>
+  </wpt>
+<trk>
     <name>Camino day13</name>
     <trkseg>
       <trkpt lat="42.9276800" lon="-8.1592800">
-        <ele>393.0</ele>
+        <ele>394.0</ele>
       </trkpt>
       <trkpt lat="42.9273200" lon="-8.1603700">
         <ele>391.8</ele>

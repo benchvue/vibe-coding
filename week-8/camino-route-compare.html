@@ -1029,7 +1029,7 @@ function drawDay0(){
     var e=ds.add({ name:w.name||"", position:Cesium.Cartesian3.fromDegrees(w.lon,w.lat,h0),
       billboard:{ image:iconFor(w.sym), width:34, height:34, verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
         disableDepthTestDistance:Number.POSITIVE_INFINITY },
-      label:{ text:(w.cmt||w.name||"").slice(0,18), font:"600 12px 'IBM Plex Sans KR', sans-serif",
+      label:{ text:wpName(w).slice(0,18), font:"600 12px 'IBM Plex Sans KR', sans-serif",
         fillColor:Cesium.Color.fromCssColorString("#3B2E00"), showBackground:true, backgroundColor:Cesium.Color.WHITE.withAlpha(.9),
         backgroundPadding:new Cesium.Cartesian2(6,4), verticalOrigin:Cesium.VerticalOrigin.TOP, pixelOffset:new Cesium.Cartesian2(0,4),
         distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,6000), disableDepthTestDistance:Number.POSITIVE_INFINITY } });
@@ -1285,7 +1285,7 @@ function hudProgress(curKm, pct){
   /* 눈금은 궤적이 바뀔 때만 다시 */
   var key=(WPX.key||"")+":"+total.toFixed(2);
   if(HP.key!==key){ HP.key=key; var t=$("hpticks"), h="";
-    (WPX.list||[]).forEach(function(w){ h+='<i class="'+(w.sym==="Summit"?"pass":"")+'" style="left:'+(w.km/total*100).toFixed(2)+'%" title="'+esc(w.cmt||w.name)+'"></i>'; });
+    (WPX.list||[]).forEach(function(w){ h+='<i class="'+(w.sym==="Summit"?"pass":"")+'" style="left:'+(w.km/total*100).toFixed(2)+'%" title="'+esc(wpName(w))+'"></i>'; });
     t.innerHTML=h; }
 }
 /* 폰 GPS 주행 요약 — 주행 끝에 바로 보이는 "오늘 오차"
@@ -1762,13 +1762,19 @@ function blkTemp(){
 /* 다음 명소 (검은 화면, 10/10 BIN·JIN) — 거리 제한 없이 항상 다음 명소까지 남은 거리.
    명소를 지나 "지나쳤습니다" 음성(30 m 지난 뒤)이 나오기 전까지는 -10 m, -20 m 로 보이고, 그 뒤 다음 명소로 바뀜.
    1 km 이상은 12.34 km (10 m 단위), 그 아래는 980 m. 이름은 한글 부분만, 명소가 있는 쪽에 그림 화살표 하나 */
-function poiKo(w){
-  var has=function(t){ return /[\uAC00-\uD7A3]/.test(t||""); };
-  var t = has(w.name) ? w.name : (has(w.cmt) ? w.cmt : (w.cmt||w.name||""));
-  if(has(t)) t=t.replace(/\([^)]*\)/g,function(x){ return has(x)?x:""; })
-               .split(/\s+/).filter(function(x){ return !/^[A-Za-zÀ-ÿ'’.\-]+$/.test(x); }).join(" ");
-  return t.replace(/\s*·\s*$/,"").replace(/^\s*·\s*/,"").trim();
+function hasKo(t){ return /[\uAC00-\uD7A3]/.test(t||""); }
+/* 12/30 BIN: 주행 화면은 한글만 — 영문·스페인어 단어, 주소, 전화번호 제거 */
+function koOnly(t){
+  t=(t||"").replace(/Tel\.?\s*[+\d][\d\s\-().]*/gi,"").replace(/\+?\d[\d\s\-().]{6,}\d/g,"")
+   .replace(/\([^)]*\)/g,function(x){ return hasKo(x)?x:""; })
+   .split(/\s+/).filter(function(x){ return !/^[A-Za-zÀ-ÿ'’.,\/\-]+$/.test(x) && !/^\d+,$/.test(x); }).join(" ");
+  return t.replace(/(\s+·)+\s*/g," · ").replace(/^\s*·\s*/,"").replace(/\s*·\s*$/,"").trim();
 }
+/* 이름: 한글 이름 → 그대로(외국어 단어 제거) · 한글이 없으면 종류 이름(알베르게·식수·카페·바·화장실) */
+function wpName(w){ return hasKo(w.name)?koOnly(w.name):(hasKo(w.cmt)?koOnly(w.cmt):symOf(w.sym).n); }
+function wpCmt(w){ var c=hasKo(w.cmt)?koOnly(w.cmt):""; return c===wpName(w)?"":c; }
+function wpSpeak(w){ var c=wpCmt(w).replace(/^#\d+\s*·\s*/,"").replace(/^\[[^\]]*\]\s*/,""); return wpName(w)+(c?", "+c.split(" · ")[0]:""); }
+function poiKo(w){ return wpName(w); }
 var POI_AR={
   L:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 L19 3 L15 12 L19 21 Z" fill="currentColor"/></svg>',
   R:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12 L5 3 L9 12 L5 21 Z" fill="currentColor"/></svg>'};
@@ -2349,7 +2355,7 @@ function wpxRender(force){
       var ahead=(w.km-cur)*1000, near=ahead<=WPX_R;
       html+='<div class="wpx'+(near?" near":"")+'">'
         +'<span class="wpx-ico">'+symOf(w.sym).e+'</span>'
-        +'<span class="wpx-txt"><b>'+esc(w.name)+'</b>'+(w.cmt?'<i>'+esc(w.cmt)+'</i>':'')+'</span>'
+        +'<span class="wpx-txt"><b>'+esc(wpName(w))+'</b>'+(wpCmt(w)?'<i>'+esc(wpCmt(w))+'</i>':'')+'</span>'
         +'<span class="wpx-d"><b>'+fmtM(ahead)+'</b><i>'+wpxSideText(w)+'</i></span></div>';
       /* 소리·음성 — 300 m 안에 처음 들어올 때, 60 m 안에서, 지나쳤을 때 각 한 번 */
       var id=wid(w);
@@ -2360,8 +2366,8 @@ function wpxRender(force){
     /* 단추: 다음 두 개 */
     if(WPX.open){
       if(up.length){
-        var t0="📍 "+fmtM((up[0].km-cur)*1000)+" "+(up[0].cmt||up[0].name).slice(0,12);
-        if(up[1]) t0+="  ·  "+fmtM((up[1].km-cur)*1000)+" "+(up[1].cmt||up[1].name).slice(0,10);
+        var t0="📍 "+fmtM((up[0].km-cur)*1000)+" "+wpName(up[0]).slice(0,12);
+        if(up[1]) t0+="  ·  "+fmtM((up[1].km-cur)*1000)+" "+wpName(up[1]).slice(0,10);
         btn.textContent=t0;
       }else btn.textContent="📍 명소";
       btn.classList.remove("mini-arrow");
@@ -2386,19 +2392,19 @@ function wpxBanner(cur, up, passed){
   /* 10/5 BIN: 지도를 더 보이게 — 명소 · 회전을 한 줄로, 설명은 작은 한 줄, "다음" 줄은 뺌 */
   if(f && a<=WPX_R){
     WPX.bannerWp=f;
-    h='<div class="wb-row"><b class="k">'+(a>15?fmtM(a):"지금")+'</b><span class="nm">'+esc(f.name)+'</span>'
+    h='<div class="wb-row"><b class="k">'+(a>15?fmtM(a):"지금")+'</b><span class="nm">'+esc(wpName(f))+'</span>'
      +'<span class="sd">'+wpxSideText(f)+'</span></div>'
-     +(f.cmt&&f.cmt!==f.name?'<div class="wb-c1">'+esc(f.cmt)+'</div>':'');
+     +(wpCmt(f)?'<div class="wb-c1">'+esc(wpCmt(f))+'</div>':'');
     b.className="wpx-banner compact";
   }else if(passed){
     var back=(cur-passed.km)*1000, id=wid(passed);
     WPX.bannerWp=passed;
-    h='<div class="wb-row"><b class="k">지나침 '+fmtM(back)+'</b><span class="nm">'+esc(passed.name)+'</span></div>';
+    h='<div class="wb-row"><b class="k">지나침 '+fmtM(back)+'</b><span class="nm">'+esc(wpName(passed))+'</span></div>';
     b.className="wpx-banner compact passed";
     if(WPX.said[id]!==3){ WPX.said[id]=3;
       var pk=id+":passed", nw=Date.now();
       if(!WPX_LAST[pk] || nw-WPX_LAST[pk]>180000){ WPX_LAST[pk]=nw;
-        wpxBeep(1); if(WPX.voice) wpxSay("지나쳤습니다. "+(passed.side>0?"왼쪽":"오른쪽")+" 뒤, "+(passed.cmt||passed.name)); } }
+        wpxBeep(1); if(WPX.voice) wpxSay("지나쳤습니다. "+(passed.side>0?"왼쪽":"오른쪽")+" 뒤, "+wpName(passed)); } }
   }else{ b.className="wpx-banner hide"; WPX.lastBanner=""; }
   if(h!==WPX.lastBanner){ WPX.lastBanner=h; b.innerHTML=h; }
   $("hud").classList.toggle("banner-on", !!h);
@@ -2433,7 +2439,7 @@ function wpxAlert(w, ahead, tag){
   if(WPX_LAST[id] && now-WPX_LAST[id]<180000) return;      /* 같은 알림 3분 안 반복 금지 */
   WPX_LAST[id]=now;
   var side=wpxSideText(w);
-  var msg=(ahead>=1000? "1 킬로미터 앞 " : ahead>0? ahead+" 미터 앞 " : "지금 ")+side+", "+(w.cmt||w.name);
+  var msg=(ahead>=1000? "1 킬로미터 앞 " : ahead>0? ahead+" 미터 앞 " : "지금 ")+side+", "+wpSpeak(w);
   try{ if(navigator.vibrate) navigator.vibrate(ahead>0?[120,80,120]:[300]); }catch(e){}
   wpxBeep(ahead>0?1:2);
   if(WPX.voice) wpxSay(msg);

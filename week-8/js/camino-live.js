@@ -153,10 +153,10 @@
     var box=$("pgBox"); if(!box) return;
     box.innerHTML=
        '<div class="pgwrap">'
-      +'<img src="images/camino-2027-elevation-profile.svg" '
+      +'<img src="images/camino-2027-elevation-profile.svg?v=20261230" '
         +'alt="카미노 프란세스 고도 프로파일 · GPX 실측" loading="lazy" '
         +'onerror="if(!this.dataset.f){this.dataset.f=1;'
-        +"this.src='images/camino-2027-elevation-profile.webp'}\">"
+        +"this.src='images/camino-2027-elevation-profile.webp?v=20261230'}\">"
       +'<svg id="pgSvg" viewBox="0 0 4840 2530" preserveAspectRatio="xMidYMid meet" '
         +'aria-hidden="true"></svg></div>'
       +'<div class="pgstat" id="pgStat"></div>'
@@ -248,9 +248,9 @@
     .catch(function(e){
       var el=$("pgBox"); if(!el) return;
       el.innerHTML='<figure class="img-card"><img '
-        +'src="images/camino-2027-elevation-profile.svg" alt="고도 프로파일" loading="lazy" '
+        +'src="images/camino-2027-elevation-profile.svg?v=20261230" alt="고도 프로파일" loading="lazy" '
         +'onerror="if(!this.dataset.f){this.dataset.f=1;'
-        +"this.src='images/camino-2027-elevation-profile.webp'}\"></figure>"
+        +"this.src='images/camino-2027-elevation-profile.webp?v=20261230'}\"></figure>"
         +'<p class="pgmsg">주행 표시를 켜려면 <b>tool/</b> 폴더에 '
         +'<b>camino-2027-profile-positions.json</b> 과 '
         +'<b>camino-2027-profile-lut.json</b> 을 넣어 주세요.<br>'

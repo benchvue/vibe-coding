@@ -3,203 +3,295 @@
   <metadata>
     <name>Camino day03</name>
   </metadata>
-    <wpt lat="42.6532110" lon="-2.0417230">
+  <wpt lat="42.6532110" lon="-2.0417230">
     <name>아예기 전통 대장간</name>
     <desc>전통 대장간의 숨결 · △ 정차·사진</desc>
     <sym>Shop</sym>
-    <cmt>#31 · 전통 대장간의 숨결 · △ 정차·사진</cmt>
+    <cmt>#30 · 전통 대장간의 숨결 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.6509140" lon="-2.0436830">
     <name>와인의 샘</name>
     <desc>와인(VINO)/물(AGUA) · △ 정차·사진</desc>
     <sym>Scenic Area</sym>
-    <cmt>#32 · 와인(VINO)/물(AGUA) · △ 정차·사진</cmt>
+    <cmt>#31 · 와인(VINO)/물(AGUA) · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.5689800" lon="-2.1931100">
     <name>로스 아르코스 마을</name>
-    <desc>Los Arcos · ○ 휴식·보급</desc>
+    <desc>로스 아르코스 마을 · ○ 휴식·보급</desc>
     <sym>Flag</sym>
-    <cmt>#33 · Los Arcos · ○ 휴식·보급</cmt>
+    <cmt>#32 · 로스 아르코스 마을 · ○ 휴식·보급</cmt>
   </wpt>
   <wpt lat="42.5689360" lon="-2.1927710">
     <name>로스 아르코스 산타 마리아 성당</name>
     <desc>[추천 1 내부] 화려한 바로크 장식의 성당 · 내부관람</desc>
     <sym>Church</sym>
-    <cmt>#34 · [추천 1 내부] 화려한 바로크 장식의 성당 · 내부관람</cmt>
+    <cmt>#33 · [추천 1 내부] 화려한 바로크 장식의 성당 · 내부관람</cmt>
   </wpt>
   <wpt lat="42.5521170" lon="-2.2714070">
     <name>토레스 델 리오 성묘 성당</name>
     <desc>[추천 2 내부] 내부 천장의 리브 돔 · 내부관람</desc>
     <sym>Church</sym>
-    <cmt>#35 · [추천 2 내부] 내부 천장의 리브 돔 · 내부관람</cmt>
+    <cmt>#34 · [추천 2 내부] 내부 천장의 리브 돔 · 내부관람</cmt>
   </wpt>
   <wpt lat="42.5152470" lon="-2.3714030">
     <name>비아나 산타 마리아 성당앞 비석</name>
     <desc>군주론의 모델인 체사레 보르자 · △ 정차·사진</desc>
     <sym>Church</sym>
-    <cmt>#36 · 군주론의 모델인 체사레 보르자 · △ 정차·사진</cmt>
+    <cmt>#35 · 군주론의 모델인 체사레 보르자 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.5146480" lon="-2.3735940">
     <name>산패트로 수도원유적지</name>
     <desc>산 페드로 성당 유적 · △ 정차·사진</desc>
     <sym>Museum</sym>
-    <cmt>#37 · 산 페드로 성당 유적 · △ 정차·사진</cmt>
+    <cmt>#36 · 산 페드로 성당 유적 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.4682600" lon="-2.4452500">
     <name>로그로뇨 시내</name>
-    <desc>Logroño · 바르 아헬에서</desc>
+    <desc>로그로뇨 시내 · 바르 아헬에서</desc>
     <sym>Flag</sym>
-    <cmt>#38 · Logroño · 바르 아헬에서</cmt>
+    <cmt>#37 · 로그로뇨 시내 · 바르 아헬에서</cmt>
   </wpt>
   <wpt lat="42.4681740" lon="-2.4442690">
     <name>산타 마리아 데 팔라시오 성당</name>
     <desc>가장 독특한 첨탑의 중세 성당 · △ 정차·사진</desc>
     <sym>Church</sym>
-    <cmt>#39 · 가장 독특한 첨탑의 중세 성당 · △ 정차·사진</cmt>
+    <cmt>#38 · 가장 독특한 첨탑의 중세 성당 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.4665850" lon="-2.4452380">
     <name>산타 마리아 데 라 레돈다 대성당</name>
     <desc>바로크 양식의 쌍둥이 첨답 · △ 정차·사진</desc>
     <sym>Church</sym>
-    <cmt>#40 · 바로크 양식의 쌍둥이 첨답 · △ 정차·사진</cmt>
+    <cmt>#39 · 바로크 양식의 쌍둥이 첨답 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.4655650" lon="-2.4482990">
     <name>바르 아헬 (Bar Angel)</name>
     <desc>식사(양송이 타파스) · 식사</desc>
     <sym>Restaurant</sym>
-    <cmt>#41 · 식사(양송이 타파스) · 식사</cmt>
+    <cmt>#40 · 식사(양송이 타파스) · 식사</cmt>
   </wpt>
   <wpt lat="42.4473340" lon="-2.5012060">
     <name>그라헤라 저수지</name>
     <desc>로그로뇨 외곽의 아름다운 쉼터 · △ 정차·사진</desc>
     <sym>Scenic Area</sym>
-    <cmt>#42 · 로그로뇨 외곽의 아름다운 쉼터 · △ 정차·사진</cmt>
+    <cmt>#41 · 로그로뇨 외곽의 아름다운 쉼터 · △ 정차·사진</cmt>
   </wpt>
   <wpt lat="42.4296500" lon="-2.5623200">
     <name>나바레테 마을</name>
-    <desc>Navarrete · 도착지 마을</desc>
+    <desc>나바레테 마을 · 도착지 마을</desc>
     <sym>Flag</sym>
-    <cmt>#43 · Navarrete · 도착지 마을</cmt>
+    <cmt>#42 · 나바레테 마을 · 도착지 마을</cmt>
   </wpt>
   <wpt lat="42.4296170" lon="-2.5612940">
     <name>나바레테 성모승천성당</name>
     <desc>성모 승천의 거대한 바로크 주제단화 · 선택 내부관람</desc>
     <sym>Church</sym>
-    <cmt>#44 · 성모 승천의 거대한 바로크 주제단화 · 선택 내부관람</cmt>
+    <cmt>#43 · 성모 승천의 거대한 바로크 주제단화 · 선택 내부관람</cmt>
   </wpt>
   <wpt lat="42.4292000" lon="-2.5648000">
     <name>★ 우리 숙소 · Ikigai Albergue · Ctra. de Burgos 9, Navarrete</name>
-    <desc>Ikigai Albergue · 숙소(Day 3) · ⚠ 좌표 확인 필요</desc>
+    <desc>Ikigai Albergue · 숙소(Day 3)</desc>
     <sym>Lodging</sym>
-    <cmt>#45 · Ikigai Albergue · 숙소(Day 3) · ⚠ 좌표 확인 필요</cmt>
+    <cmt>#44 · Ikigai Albergue · 숙소(Day 3)</cmt>
   </wpt>
-<wpt lat="42.6295262" lon="-2.1039054">
+  <wpt lat="42.6295262" lon="-2.1039054">
     <name>Albergue Oasis Trails</name>
-    <desc>C. Plaza 4, Villamayor de Monjardín · Tel +34 623 428 216</desc>
+    <desc>C. Plaza 4, Villamayor de Monjardín Â· Tel +34 623 428 216</desc>
     <sym>Lodging</sym>
-    <cmt>C. Plaza 4, Villamayor de Monjardín · Tel +34 623 428 216</cmt>
+    <cmt>C. Plaza 4, Villamayor de Monjardín Â· Tel +34 623 428 216</cmt>
   </wpt>
   <wpt lat="42.5688881" lon="-2.1941658">
     <name>Albergue de peregrinos Isaac Santiago</name>
-    <desc>C. San Lázaro 6, Los Arcos · Tel +34 948 441 091</desc>
+    <desc>C. San Lázaro 6, Los Arcos Â· Tel +34 948 441 091</desc>
     <sym>Lodging</sym>
-    <cmt>C. San Lázaro 6, Los Arcos · Tel +34 948 441 091</cmt>
+    <cmt>C. San Lázaro 6, Los Arcos Â· Tel +34 948 441 091</cmt>
   </wpt>
   <wpt lat="42.5540296" lon="-2.2674644">
     <name>Albergue Palacio de Sansol</name>
-    <desc>Pl. Del Sindicato 1, Sansol · Tel +34 617 641 852</desc>
+    <desc>Pl. Del Sindicato 1, Sansol Â· Tel +34 617 641 852</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Del Sindicato 1, Sansol · Tel +34 617 641 852</cmt>
+    <cmt>Pl. Del Sindicato 1, Sansol Â· Tel +34 617 641 852</cmt>
   </wpt>
   <wpt lat="42.5146214" lon="-2.3726548">
     <name>Albergue de peregrinos Andrés Muñoz</name>
-    <desc>C. Medio de San Pedro, Viana · Tel +34 948 645 530</desc>
+    <desc>C. Medio de San Pedro, Viana Â· Tel +34 948 645 530</desc>
     <sym>Lodging</sym>
-    <cmt>C. Medio de San Pedro, Viana · Tel +34 948 645 530</cmt>
+    <cmt>C. Medio de San Pedro, Viana Â· Tel +34 948 645 530</cmt>
   </wpt>
   <wpt lat="42.4683222" lon="-2.4447526">
     <name>Albergue municipal de peregrinos de Logroño</name>
-    <desc>Rua Vieja 32, Logroño · Tel +34 672 247 333</desc>
+    <desc>Rua Vieja 32, Logroño Â· Tel +34 672 247 333</desc>
     <sym>Lodging</sym>
-    <cmt>Rua Vieja 32, Logroño · Tel +34 672 247 333</cmt>
+    <cmt>Rua Vieja 32, Logroño Â· Tel +34 672 247 333</cmt>
   </wpt>
   <wpt lat="42.4318312" lon="-2.5581408">
     <name>Albergue Ikigai</name>
-    <desc>Ctra. De Burgos 9, Navarrete · Tel +34 676 446 815</desc>
+    <desc>Ctra. De Burgos 9, Navarrete Â· Tel +34 676 446 815</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. De Burgos 9, Navarrete · Tel +34 676 446 815</cmt>
+    <cmt>Ctra. De Burgos 9, Navarrete Â· Tel +34 676 446 815</cmt>
   </wpt>
   <wpt lat="42.4290363" lon="-2.5613611">
     <name>Albergue Buen Camino</name>
-    <desc>c/ La Cruz 2, Navarrete · Tel +34 681 252 222</desc>
+    <desc>c/ La Cruz 2, Navarrete Â· Tel +34 681 252 222</desc>
     <sym>Lodging</sym>
-    <cmt>c/ La Cruz 2, Navarrete · Tel +34 681 252 222</cmt>
+    <cmt>c/ La Cruz 2, Navarrete Â· Tel +34 681 252 222</cmt>
   </wpt>
   <wpt lat="42.4298110" lon="-2.5619607">
     <name>Albergue municipal de peregrinos de Navarette</name>
-    <desc>C. San Juan 2, Navarrete · Tel +34 941 440 722</desc>
+    <desc>C. San Juan 2, Navarrete Â· Tel +34 941 440 722</desc>
     <sym>Lodging</sym>
-    <cmt>C. San Juan 2, Navarrete · Tel +34 941 440 722</cmt>
+    <cmt>C. San Juan 2, Navarrete Â· Tel +34 941 440 722</cmt>
   </wpt>
   <wpt lat="42.4291999" lon="-2.5628934">
     <name>Albergue El Refugio Navarrete</name>
-    <desc>c/ Abadía 1, Navarrete · Tel +34 647 061 714</desc>
+    <desc>c/ Abadía 1, Navarrete Â· Tel +34 647 061 714</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Abadía 1, Navarrete · Tel +34 647 061 714</cmt>
+    <cmt>c/ Abadía 1, Navarrete Â· Tel +34 647 061 714</cmt>
   </wpt>
   <wpt lat="42.4303994" lon="-2.5639404">
     <name>Albergue El Cántaro</name>
-    <desc>c/ Herrerías 16, Navarrete · Tel +34 629 942 691</desc>
+    <desc>c/ Herrerías 16, Navarrete Â· Tel +34 629 942 691</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Herrerías 16, Navarrete · Tel +34 629 942 691</cmt>
+    <cmt>c/ Herrerías 16, Navarrete Â· Tel +34 629 942 691</cmt>
   </wpt>
-  <wpt lat="42.669415" lon="-2.029190"><name>Parranda</name><desc>바 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.660131" lon="-2.036627"><name>Fuente del piojo</name><desc>식수대 · 길 위 · 1.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.658027" lon="-2.037620"><name>식수대</name><desc>식수대 · 왼쪽 45 m · 1.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.653749" lon="-2.041645"><name>식수대</name><desc>식수대 · 길 위 · 2.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.650199" lon="-2.044326"><name>식수대</name><desc>식수대 · 길 위 · 2.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.647156" lon="-2.051663"><name>식수대</name><desc>식수대 · 오른쪽 25 m · 3.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.640468" lon="-2.072908"><name>식수대</name><desc>식수대 · 길 위 · 5.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.635910" lon="-2.086909"><name>Bar Azketako</name><desc>바 · Mo-Su 10:00-16:00 · 오른쪽 20 m · 7.2 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.635655" lon="-2.087041"><name>식수대</name><desc>식수대 · 길 위 · 7.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.628987" lon="-2.103563"><name>식수대</name><desc>식수대 · 길 위 · 9.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.614384" lon="-2.113494"><name>식수대</name><desc>식수대 · 길 위 · 11.4 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.573627" lon="-2.193290"><name>식수대</name><desc>식수대 · 길 위 · 20.9 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.568978" lon="-2.193376"><name>식수대</name><desc>식수대 · 길 위 · 21.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.553531" lon="-2.265728"><name>식수대</name><desc>식수대 · 왼쪽 25 m · 28.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.551744" lon="-2.271638"><name>식수대</name><desc>식수대 · 왼쪽 20 m · 29.1 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.550496" lon="-2.275771"><name>식수대</name><desc>식수대 · 길 위 · 29.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.515545" lon="-2.366991"><name>식수대</name><desc>식수대 · 길 위 · 39.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.514973" lon="-2.371028"><name>바</name><desc>바 · 길 위 · 39.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.514951" lon="-2.371396"><name>Café la Rúa</name><desc>바 · 길 위 · 39.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.515054" lon="-2.371850"><name>식수대</name><desc>식수대 · 길 위 · 39.7 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.515202" lon="-2.371995"><name>Café bar San Juan</name><desc>바 · 오른쪽 30 m · 39.7 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.514920" lon="-2.372473"><name>카페</name><desc>카페 · 길 위 · 39.7 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.514838" lon="-2.373481"><name>Cafetería El Portillo</name><desc>카페 · 길 위 · 39.8 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.515033" lon="-2.376045"><name>식수대</name><desc>식수대 · 길 위 · 40.1 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.497625" lon="-2.388979"><name>식수대</name><desc>식수대 · 길 위 · 42.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.476678" lon="-2.438517"><name>바</name><desc>바 · 길 위 · 47.7 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.472575" lon="-2.440238"><name>식수대</name><desc>식수대 · 길 위 · 48.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.471067" lon="-2.443341"><name>식수대</name><desc>식수대 · 길 위 · 48.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.467699" lon="-2.446678"><name>Ensayo</name><desc>바 · 길 위 · 49.2 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.467616" lon="-2.447324"><name>Fuente de Santiago</name><desc>식수대 · 길 위 · 49.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.466253" lon="-2.449519"><name>Millaray Bar Restaurante</name><desc>바 · 왼쪽 20 m · 49.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.466363" lon="-2.450840"><name>식수대</name><desc>식수대 · 오른쪽 20 m · 49.6 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.465620" lon="-2.453581"><name>Tortillería La Concordia</name><desc>카페 · 길 위 · 49.9 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.463575" lon="-2.462073"><name>Iguazu</name><desc>바 · 길 위 · 50.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.459641" lon="-2.464914"><name>식수대</name><desc>식수대 · 길 위 · 51.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.458295" lon="-2.470319"><name>식수대</name><desc>식수대 · 길 위 · 51.8 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.456981" lon="-2.472554"><name>식수대</name><desc>식수대 · 왼쪽 25 m · 52.0 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.456232" lon="-2.475270"><name>식수대</name><desc>식수대 · 길 위 · 52.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.447275" lon="-2.500464"><name>식수대</name><desc>식수대 · 길 위 · 54.8 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.448279" lon="-2.503002"><name>식수대</name><desc>식수대 · 오른쪽 30 m · 55.0 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.446861" lon="-2.504577"><name>화장실</name><desc>화장실 · 왼쪽 35 m · 55.2 km</desc><sym>Toilet</sym></wpt>
-  <wpt lat="42.447111" lon="-2.504806"><name>식수대</name><desc>식수대 · 길 위 · 55.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.441465" lon="-2.513314"><name>Fuente del guarda</name><desc>식수대 · 길 위 · 56.5 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.434935" lon="-2.550872"><name>식수대</name><desc>식수대 · 길 위 · 59.9 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.432085" lon="-2.559161"><name>바</name><desc>바 · 길 위 · 60.8 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.429229" lon="-2.560363"><name>식수대</name><desc>식수대 · 길 위 · 61.1 km</desc><sym>Water</sym></wpt>
-  <trk>
+  <wpt lat="42.6694150" lon="-2.0291900">
+    <name>Parranda</name><desc>바 · 길 위 · 0.0 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.6601310" lon="-2.0366270">
+    <name>Fuente del piojo</name><desc>식수대 · 길 위 · 1.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6580270" lon="-2.0376200">
+    <name>식수대</name><desc>식수대 · 왼쪽 45 m · 1.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6537490" lon="-2.0416450">
+    <name>식수대</name><desc>식수대 · 길 위 · 2.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6501990" lon="-2.0443260">
+    <name>식수대</name><desc>식수대 · 길 위 · 2.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6471560" lon="-2.0516630">
+    <name>식수대</name><desc>식수대 · 오른쪽 25 m · 3.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6404680" lon="-2.0729080">
+    <name>식수대</name><desc>식수대 · 길 위 · 5.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6359100" lon="-2.0869090">
+    <name>Bar Azketako</name><desc>바 · Mo-Su 10:00-16:00 · 오른쪽 20 m · 7.2 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.6356550" lon="-2.0870410">
+    <name>식수대</name><desc>식수대 · 길 위 · 7.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6289870" lon="-2.1035630">
+    <name>식수대</name><desc>식수대 · 길 위 · 9.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.6143840" lon="-2.1134940">
+    <name>식수대</name><desc>식수대 · 길 위 · 11.4 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5736270" lon="-2.1932900">
+    <name>식수대</name><desc>식수대 · 길 위 · 20.9 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5689780" lon="-2.1933760">
+    <name>식수대</name><desc>식수대 · 길 위 · 21.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5535310" lon="-2.2657280">
+    <name>식수대</name><desc>식수대 · 왼쪽 25 m · 28.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5517440" lon="-2.2716380">
+    <name>식수대</name><desc>식수대 · 왼쪽 20 m · 29.1 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5504960" lon="-2.2757710">
+    <name>식수대</name><desc>식수대 · 길 위 · 29.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5155450" lon="-2.3669910">
+    <name>식수대</name><desc>식수대 · 길 위 · 39.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5149730" lon="-2.3710280">
+    <name>바</name><desc>바 · 길 위 · 39.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.5149510" lon="-2.3713960">
+    <name>Café la Rúa</name><desc>바 · 길 위 · 39.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.5150540" lon="-2.3718500">
+    <name>식수대</name><desc>식수대 · 길 위 · 39.7 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.5152020" lon="-2.3719950">
+    <name>Café bar San Juan</name><desc>바 · 오른쪽 30 m · 39.7 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.5149200" lon="-2.3724730">
+    <name>카페</name><desc>카페 · 길 위 · 39.7 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.5148380" lon="-2.3734810">
+    <name>Cafetería El Portillo</name><desc>카페 · 길 위 · 39.8 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.5150330" lon="-2.3760450">
+    <name>식수대</name><desc>식수대 · 길 위 · 40.1 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4976250" lon="-2.3889790">
+    <name>식수대</name><desc>식수대 · 길 위 · 42.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4766780" lon="-2.4385170">
+    <name>바</name><desc>바 · 길 위 · 47.7 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4725750" lon="-2.4402380">
+    <name>식수대</name><desc>식수대 · 길 위 · 48.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4710670" lon="-2.4433410">
+    <name>식수대</name><desc>식수대 · 길 위 · 48.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4676990" lon="-2.4466780">
+    <name>Ensayo</name><desc>바 · 길 위 · 49.2 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4676160" lon="-2.4473240">
+    <name>Fuente de Santiago</name><desc>식수대 · 길 위 · 49.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4662530" lon="-2.4495190">
+    <name>Millaray Bar Restaurante</name><desc>바 · 왼쪽 20 m · 49.5 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4663630" lon="-2.4508400">
+    <name>식수대</name><desc>식수대 · 오른쪽 20 m · 49.6 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4656200" lon="-2.4535810">
+    <name>Tortillería La Concordia</name><desc>카페 · 길 위 · 49.9 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4635750" lon="-2.4620730">
+    <name>Iguazu</name><desc>바 · 길 위 · 50.6 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4596410" lon="-2.4649140">
+    <name>식수대</name><desc>식수대 · 길 위 · 51.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4582950" lon="-2.4703190">
+    <name>식수대</name><desc>식수대 · 길 위 · 51.8 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4569810" lon="-2.4725540">
+    <name>식수대</name><desc>식수대 · 왼쪽 25 m · 52.0 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4562320" lon="-2.4752700">
+    <name>식수대</name><desc>식수대 · 길 위 · 52.3 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4472750" lon="-2.5004640">
+    <name>식수대</name><desc>식수대 · 길 위 · 54.8 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4482790" lon="-2.5030020">
+    <name>식수대</name><desc>식수대 · 오른쪽 30 m · 55.0 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4468610" lon="-2.5045770">
+    <name>화장실</name><desc>화장실 · 왼쪽 35 m · 55.2 km</desc><sym>Toilet</sym>
+  </wpt>
+  <wpt lat="42.4471110" lon="-2.5048060">
+    <name>식수대</name><desc>식수대 · 길 위 · 55.2 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4414650" lon="-2.5133140">
+    <name>Fuente del guarda</name><desc>식수대 · 길 위 · 56.5 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4349350" lon="-2.5508720">
+    <name>식수대</name><desc>식수대 · 길 위 · 59.9 km</desc><sym>Water</sym>
+  </wpt>
+  <wpt lat="42.4320850" lon="-2.5591610">
+    <name>바</name><desc>바 · 길 위 · 60.8 km</desc><sym>Bar</sym>
+  </wpt>
+  <wpt lat="42.4292290" lon="-2.5603630">
+    <name>식수대</name><desc>식수대 · 길 위 · 61.1 km</desc><sym>Water</sym>
+  </wpt>
+<trk>
     <name>Camino day03</name>
     <trkseg>
       <trkpt lat="42.6694200" lon="-2.0293000">
@@ -3208,64 +3300,226 @@
       <trkpt lat="42.4690600" lon="-2.4432000">
         <ele>372.3</ele>
       </trkpt>
-      <trkpt lat="42.4689800" lon="-2.4433400">
+      <trkpt lat="42.4689820" lon="-2.4433490">
         <ele>375.2</ele>
       </trkpt>
-      <trkpt lat="42.4687600" lon="-2.4435800">
-        <ele>377.6</ele>
+      <trkpt lat="42.4689760" lon="-2.4433690">
+        <ele>375.2</ele>
       </trkpt>
-      <trkpt lat="42.4684800" lon="-2.4442500">
-        <ele>379.5</ele>
+      <trkpt lat="42.4689470" lon="-2.4433850">
+        <ele>375.3</ele>
       </trkpt>
-      <trkpt lat="42.4682600" lon="-2.4452500">
-        <ele>381.3</ele>
+      <trkpt lat="42.4688950" lon="-2.4434140">
+        <ele>375.4</ele>
       </trkpt>
-      <trkpt lat="42.4679200" lon="-2.4458800">
-        <ele>382.7</ele>
+      <trkpt lat="42.4688700" lon="-2.4434270">
+        <ele>375.5</ele>
       </trkpt>
-      <trkpt lat="42.4676100" lon="-2.4467200">
-        <ele>383.3</ele>
+      <trkpt lat="42.4688310" lon="-2.4434480">
+        <ele>375.6</ele>
       </trkpt>
-      <trkpt lat="42.4675900" lon="-2.4472100">
-        <ele>383.6</ele>
+      <trkpt lat="42.4688110" lon="-2.4434040">
+        <ele>375.7</ele>
       </trkpt>
-      <trkpt lat="42.4676700" lon="-2.4472200">
-        <ele>384.1</ele>
+      <trkpt lat="42.4684530" lon="-2.4442380">
+        <ele>377.3</ele>
       </trkpt>
-      <trkpt lat="42.4676600" lon="-2.4476200">
-        <ele>385.2</ele>
+      <trkpt lat="42.4683430" lon="-2.4446640">
+        <ele>378.0</ele>
       </trkpt>
-      <trkpt lat="42.4674500" lon="-2.4482800">
+      <trkpt lat="42.4682400" lon="-2.4452440">
+        <ele>379.0</ele>
+      </trkpt>
+      <trkpt lat="42.4683430" lon="-2.4446640">
+        <ele>380.0</ele>
+      </trkpt>
+      <trkpt lat="42.4680960" lon="-2.4445800">
+        <ele>380.6</ele>
+      </trkpt>
+      <trkpt lat="42.4678800" lon="-2.4444850">
+        <ele>381.1</ele>
+      </trkpt>
+      <trkpt lat="42.4679310" lon="-2.4443080">
+        <ele>381.4</ele>
+      </trkpt>
+      <trkpt lat="42.4679730" lon="-2.4441630">
+        <ele>381.7</ele>
+      </trkpt>
+      <trkpt lat="42.4679310" lon="-2.4443080">
+        <ele>381.9</ele>
+      </trkpt>
+      <trkpt lat="42.4678810" lon="-2.4442910">
+        <ele>382.0</ele>
+      </trkpt>
+      <trkpt lat="42.4678540" lon="-2.4442790">
+        <ele>382.1</ele>
+      </trkpt>
+      <trkpt lat="42.4678000" lon="-2.4444550">
+        <ele>382.4</ele>
+      </trkpt>
+      <trkpt lat="42.4674930" lon="-2.4443510">
+        <ele>383.1</ele>
+      </trkpt>
+      <trkpt lat="42.4674420" lon="-2.4445290">
+        <ele>383.4</ele>
+      </trkpt>
+      <trkpt lat="42.4671970" lon="-2.4453460">
+        <ele>384.9</ele>
+      </trkpt>
+      <trkpt lat="42.4667650" lon="-2.4453580">
+        <ele>385.9</ele>
+      </trkpt>
+      <trkpt lat="42.4667210" lon="-2.4453620">
+        <ele>386.0</ele>
+      </trkpt>
+      <trkpt lat="42.4667220" lon="-2.4453420">
+        <ele>386.0</ele>
+      </trkpt>
+      <trkpt lat="42.4667260" lon="-2.4452480">
+        <ele>386.2</ele>
+      </trkpt>
+      <trkpt lat="42.4667220" lon="-2.4453420">
+        <ele>386.3</ele>
+      </trkpt>
+      <trkpt lat="42.4667210" lon="-2.4453620">
+        <ele>386.4</ele>
+      </trkpt>
+      <trkpt lat="42.4667650" lon="-2.4453580">
         <ele>386.5</ele>
       </trkpt>
-      <trkpt lat="42.4672300" lon="-2.4489300">
+      <trkpt lat="42.4667640" lon="-2.4453700">
+        <ele>386.5</ele>
+      </trkpt>
+      <trkpt lat="42.4667560" lon="-2.4458350">
+        <ele>387.2</ele>
+      </trkpt>
+      <trkpt lat="42.4666540" lon="-2.4459810">
+        <ele>387.6</ele>
+      </trkpt>
+      <trkpt lat="42.4664200" lon="-2.4459820">
         <ele>388.1</ele>
       </trkpt>
-      <trkpt lat="42.4670200" lon="-2.4495900">
-        <ele>389.6</ele>
+      <trkpt lat="42.4664200" lon="-2.4461500">
+        <ele>388.4</ele>
       </trkpt>
-      <trkpt lat="42.4666800" lon="-2.4495200">
+      <trkpt lat="42.4663870" lon="-2.4461510">
+        <ele>388.5</ele>
+      </trkpt>
+      <trkpt lat="42.4663640" lon="-2.4461510">
+        <ele>388.5</ele>
+      </trkpt>
+      <trkpt lat="42.4663640" lon="-2.4462100">
+        <ele>388.6</ele>
+      </trkpt>
+      <trkpt lat="42.4663640" lon="-2.4463000">
+        <ele>388.8</ele>
+      </trkpt>
+      <trkpt lat="42.4663630" lon="-2.4464400">
+        <ele>389.0</ele>
+      </trkpt>
+      <trkpt lat="42.4663630" lon="-2.4464830">
+        <ele>389.1</ele>
+      </trkpt>
+      <trkpt lat="42.4663620" lon="-2.4465750">
+        <ele>389.2</ele>
+      </trkpt>
+      <trkpt lat="42.4663630" lon="-2.4466090">
+        <ele>389.3</ele>
+      </trkpt>
+      <trkpt lat="42.4663640" lon="-2.4466440">
+        <ele>389.3</ele>
+      </trkpt>
+      <trkpt lat="42.4663650" lon="-2.4466680">
+        <ele>389.4</ele>
+      </trkpt>
+      <trkpt lat="42.4661760" lon="-2.4466870">
+        <ele>389.8</ele>
+      </trkpt>
+      <trkpt lat="42.4658980" lon="-2.4467200">
+        <ele>390.4</ele>
+      </trkpt>
+      <trkpt lat="42.4655740" lon="-2.4467460">
         <ele>391.2</ele>
       </trkpt>
-      <trkpt lat="42.4666400" lon="-2.4498200">
-        <ele>392.0</ele>
+      <trkpt lat="42.4655740" lon="-2.4467710">
+        <ele>391.2</ele>
       </trkpt>
-      <trkpt lat="42.4663600" lon="-2.4498100">
-        <ele>393.5</ele>
+      <trkpt lat="42.4655620" lon="-2.4476370">
+        <ele>392.6</ele>
       </trkpt>
-      <trkpt lat="42.4662600" lon="-2.4497500">
+      <trkpt lat="42.4655290" lon="-2.4482960">
+        <ele>393.7</ele>
+      </trkpt>
+      <trkpt lat="42.4655210" lon="-2.4484510">
+        <ele>394.0</ele>
+      </trkpt>
+      <trkpt lat="42.4657510" lon="-2.4484780">
+        <ele>394.5</ele>
+      </trkpt>
+      <trkpt lat="42.4659910" lon="-2.4484840">
         <ele>395.0</ele>
       </trkpt>
-      <trkpt lat="42.4662000" lon="-2.4509300">
-        <ele>396.9</ele>
+      <trkpt lat="42.4659840" lon="-2.4485290">
+        <ele>395.1</ele>
       </trkpt>
-      <trkpt lat="42.4661000" lon="-2.4509400">
-        <ele>398.9</ele>
+      <trkpt lat="42.4659650" lon="-2.4486520">
+        <ele>395.3</ele>
       </trkpt>
-      <trkpt lat="42.4660000" lon="-2.4510700">
-        <ele>400.9</ele>
+      <trkpt lat="42.4659570" lon="-2.4487010">
+        <ele>395.4</ele>
       </trkpt>
-      <trkpt lat="42.4660100" lon="-2.4515300">
+      <trkpt lat="42.4659520" lon="-2.4487320">
+        <ele>395.5</ele>
+      </trkpt>
+      <trkpt lat="42.4659130" lon="-2.4489760">
+        <ele>395.9</ele>
+      </trkpt>
+      <trkpt lat="42.4658880" lon="-2.4492130">
+        <ele>396.3</ele>
+      </trkpt>
+      <trkpt lat="42.4658290" lon="-2.4501230">
+        <ele>397.8</ele>
+      </trkpt>
+      <trkpt lat="42.4662300" lon="-2.4501150">
+        <ele>398.7</ele>
+      </trkpt>
+      <trkpt lat="42.4661920" lon="-2.4507040">
+        <ele>399.7</ele>
+      </trkpt>
+      <trkpt lat="42.4661890" lon="-2.4507950">
+        <ele>399.8</ele>
+      </trkpt>
+      <trkpt lat="42.4661900" lon="-2.4508340">
+        <ele>399.9</ele>
+      </trkpt>
+      <trkpt lat="42.4660910" lon="-2.4508550">
+        <ele>400.1</ele>
+      </trkpt>
+      <trkpt lat="42.4659960" lon="-2.4508990">
+        <ele>400.3</ele>
+      </trkpt>
+      <trkpt lat="42.4659580" lon="-2.4510520">
+        <ele>400.6</ele>
+      </trkpt>
+      <trkpt lat="42.4659440" lon="-2.4511460">
+        <ele>400.8</ele>
+      </trkpt>
+      <trkpt lat="42.4659590" lon="-2.4512540">
+        <ele>401.0</ele>
+      </trkpt>
+      <trkpt lat="42.4659690" lon="-2.4513440">
+        <ele>401.1</ele>
+      </trkpt>
+      <trkpt lat="42.4659790" lon="-2.4514020">
+        <ele>401.2</ele>
+      </trkpt>
+      <trkpt lat="42.4659720" lon="-2.4514480">
+        <ele>401.3</ele>
+      </trkpt>
+      <trkpt lat="42.4659540" lon="-2.4514920">
+        <ele>401.4</ele>
+      </trkpt>
+      <trkpt lat="42.4660100" lon="-2.4515180">
         <ele>401.5</ele>
       </trkpt>
       <trkpt lat="42.4658500" lon="-2.4522000">
