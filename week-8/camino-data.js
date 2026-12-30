@@ -844,55 +844,94 @@ var CAMINO_SPOTS = {
   d:"프랑스 바스크 지방의 붉은 사암 마을로, 카미노 프란세스 800km가 시작되는 출발점입니다. 성벽으로 둘러싸인 구시가지의 시타델 언덕에 오르면 넘어야 할 피레네 산맥이 한눈에 들어옵니다. 순례자 사무소에서 크레덴시알(순례자 여권)을 발급받고 첫 세요(도장)를 찍는 곳입니다."},
  {k:"오리송 전망대",o:"Orisson",e:"Orisson Viewpoint",w:"|",q:"Orisson Route Napoleon Pyrenees",
   d:"생장에서 나폴레옹 루트를 8km 남짓 치고 올라간 해발 약 800m 지점의 산장 겸 전망대입니다. 발아래로 초원과 계곡이 겹겹이 펼쳐지고 양떼가 풀을 뜯는 풍경이 이어집니다. 첫날 가장 힘든 오르막에 대한 보상 같은 장소라 잠시 멈춰 숨을 고르기 좋습니다."},
- {k:"론세스바예스 왕립 수도원",o:"Real Colegiata de Santa María de Roncesvalles",e:"Royal Collegiate Church of Roncesvalles",w:"es|Real Colegiata de Roncesvalles",q:"Colegiata de Roncesvalles",
+ {k:"론세스바예스 왕립 수도원",o:"Real Colegiata de Santa María de Roncesvalles",t:"내부관람",e:"Royal Collegiate Church of Roncesvalles",w:"es|Real Colegiata de Roncesvalles",q:"Colegiata de Roncesvalles",
   d:"피레네를 넘어 스페인 땅에서 처음 만나는 13세기 고딕 수도원입니다. 은과 보석으로 장식된 성모상, 산초 7세 왕의 무덤, 롤랑의 전설이 깃든 곳입니다. 매일 저녁 순례자 미사와 여러 언어로 진행되는 축복 기도가 열려 순례의 시작을 실감하게 합니다."},
  {k:"수비리 중세 다리",o:"Puente de la Rabia",e:"Bridge of the Rabies",w:"|",q:"Puente de la Rabia Zubiri",
   d:"아르가 강을 건너 수비리 마을로 들어가는 14세기 고딕 다리입니다. 가축을 이 다리 아래 교각을 세 바퀴 돌게 하면 광견병이 낫는다는 전설에서 '라비아(광견병) 다리'라는 이름이 붙었습니다. 첫날 48km, 획득고도 1,350m를 마무리하는 상징적인 도착 지점입니다."}
 ],
 2:[
- {k:"팜플로나 대성당",o:"Catedral de Santa María la Real de Pamplona",e:"Pamplona Cathedral",w:"es|Catedral de Pamplona",q:"Catedral de Pamplona claustro",
+ {k:"팜플로나 대성당",o:"Catedral de Santa María la Real de Pamplona",t:"내부관람",e:"Pamplona Cathedral",w:"es|Catedral de Pamplona",q:"Catedral de Pamplona claustro",
   d:"신고전주의 파사드 뒤에 15세기 고딕 본당과 스페인에서 손꼽히는 아름다운 회랑을 감추고 있는 대성당입니다. 나바라 왕 카를로스 3세 부부의 설화석고 무덤이 본당 중앙에 놓여 있습니다. 부속 교구 박물관(Occidens)까지 둘러보면 팜플로나에서 가장 볼거리가 많은 곳입니다."},
  {k:"카스티요 광장",o:"Plaza del Castillo",e:"Castle Square",w:"es|Plaza del Castillo (Pamplona)",q:"Plaza del Castillo Pamplona",
   d:"팜플로나 시민 생활의 중심이 되는 아케이드 광장입니다. 헤밍웨이가 소설 《태양은 다시 떠오른다》를 쓰며 즐겨 앉았던 카페 이루냐가 이 광장에 있습니다. 산 페르민 축제 때 소몰이가 지나는 골목들이 이곳에서 사방으로 뻗어 나갑니다."},
  {k:"푸엔테 라 레이나 로마네스크 다리",o:"Puente Románico de Puente la Reina",e:"Romanesque Bridge of Puente la Reina",w:"es|Puente la Reina",q:"Puente la Reina puente romanico",
   d:"11세기 나바라 왕비가 순례자를 위해 놓아 마을 이름까지 '왕비의 다리'가 된 여섯 아치의 로마네스크 다리입니다. 프랑스에서 내려온 여러 길과 아라곤 길이 바로 이 지점에서 하나로 합쳐집니다. 카미노를 상징하는 가장 유명한 다리로, 강물에 비친 아치가 사진 포인트입니다."},
  {k:"에스테야 구시가지",o:"Casco Antiguo de Estella",e:"Estella Old Town",w:"es|Estella-Lizarra",q:"Estella Navarra casco antiguo",
-  d:"'북쪽의 톨레도'라 불릴 만큼 로마네스크 건축이 밀집한 중세 도시입니다. 스페인에 몇 남지 않은 로마네스크 왕궁인 나바라 왕궁과 산 페드로 데 라 루아 성당의 회랑이 대표 볼거리입니다. 에가 강을 낀 좁은 골목과 계단길이 그대로 남아 있어 하루를 마무리하기 좋습니다."}
+  d:"'북쪽의 톨레도'라 불릴 만큼 로마네스크 건축이 밀집한 중세 도시입니다. 스페인에 몇 남지 않은 로마네스크 왕궁인 나바라 왕궁과 산 페드로 데 라 루아 성당의 회랑이 대표 볼거리입니다. 에가 강을 낀 좁은 골목과 계단길이 그대로 남아 있어 하루를 마무리하기 좋습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"막달레나 다리",o:"Puente de la Magdalena",e:"Magdalena Bridge",w:"es|Puente de la Magdalena (Pamplona)",q:"Puente de la Magdalena Pamplona",
+  d:"아르가 강을 건너 팜플로나로 들어가는 순례자의 역사적인 관문입니다. 로마네스크·고딕 양식의 다리로 17세기에 다시 놓였고, 수백 년 동안 순례자들이 이 다리를 건너 나바라의 수도에 들어왔습니다. 다리를 건너면 곧바로 성벽과 프랑스 문이 이어집니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"팜플로나 성벽과 프랑스 문",o:"Murallas de Pamplona · Portal de Francia",e:"Pamplona Walls · France Gate",w:"es|Murallas de Pamplona",q:"Portal de Francia Pamplona muralla",
+  d:"순례자는 1553년 펠리페 2세 때 세운 성벽의 프랑스 문(포르탈 데 프란시아)을 지나 구시가지로 들어갑니다. 유럽에서 가장 잘 보존된 르네상스 성벽 가운데 하나로, 문 위의 문장과 도개교 장치가 남아 있습니다. 자전거를 끌고 통과하면서 성벽 위 산책로에서 강 쪽 전망을 볼 수 있습니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"트리니다드 데 아레 다리",o:"Puente de la Trinidad de Arre",e:"Bridge of La Trinidad de Arre",t:"★",w:"es|Puente de la Trinidad de Arre",q:"Puente de la Trinidad de Arre",
+  d:"팜플로나 들어가기 5 km 전, 울사마 강을 건너는 6개 아치의 로마네스크 다리입니다. 다리 건너편 트리니다드 순례자 숙소는 11세기부터 순례자를 받아 온 가장 오래된 알베르게 중 하나이고, 다리 아래 물이 맑아 사진 포인트로 좋습니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"푸엔테 라 레이나 크루시피호 성당",o:"Iglesia del Crucifijo",e:"Church of the Crucifix",t:"선택 내부관람",w:"es|Iglesia del Crucifijo (Puente la Reina)",q:"Iglesia del Crucifijo Puente la Reina",
+  d:"12세기 템플 기사단이 세운 성당으로, 14세기 독일 순례자가 가져왔다는 Y자 모양 십자가상(크루시피호)이 안에 있습니다. 마을 입구에서 아치 통로로 길과 이어져 자전거를 세우기 쉽고, 순례자 미사는 저녁 8시입니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"용서의 언덕",o:"Alto del Perdón",e:"Hill of Forgiveness",t:"★",w:"es|Alto del Perdón",q:"Alto del Perdon monumento peregrino",
+  d:"팜플로나를 내려다보는 770 m 고개, 풍력발전기 아래 1996년 세운 철판 순례자 행렬 조형물이 카미노를 상징하는 사진입니다. '별의 길과 바람의 길이 만나는 곳'이라는 문구가 새겨져 있고, 내리막은 자갈이 굵어 천천히 내려갑니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"에스테야 산 페드로 데 라 루아 성당",o:"Iglesia de San Pedro de la Rúa",e:"Church of San Pedro de la Rúa",t:"내부관람",w:"es|Iglesia de San Pedro de la Rúa",q:"San Pedro de la Rua Estella claustro",
+  d:"에스테야 옛 거리 위 절벽에 선 12세기 성당으로, 두 면만 남은 로마네스크 회랑의 기둥머리 조각이 백미입니다. 무어식 다엽 아치 정문과 성당 앞 계단에서 내려다보는 구시가지 풍경도 좋고, 세요(스탬프)도 받을 수 있습니다."}
 ],
 3:[
  {k:"이라체 수도원",o:"Monasterio de Irache",e:"Irache Monastery",w:"es|Monasterio de Irache",q:"Monasterio de Irache",
   d:"10세기부터 순례자를 돌보아 온 베네딕토회 수도원으로, 로마네스크 교회에 르네상스 회랑이 더해진 구조입니다. 16세기에는 대학으로도 쓰였을 만큼 이 지역 학문의 중심이었습니다. 지금은 조용한 회랑을 자유롭게 둘러볼 수 있어 아침 라이딩의 첫 쉼표가 됩니다."},
  {k:"이라체 와인 분수",o:"Fuente del Vino de Irache",e:"Irache Wine Fountain",w:"|",q:"Fuente del vino Irache bodegas",
   d:"보데가스 이라체가 순례자에게 와인을 무료로 내어주는 벽면 수도꼭지입니다. 왼쪽에서는 리오하 레드와인이, 오른쪽에서는 물이 나옵니다. \"산티아고까지 힘차게 가려거든 이 샘에서 한 잔\"이라는 문구가 새겨져 있지만, 자전거 순례자는 라이딩 중이니 상징적으로 한 모금만 권합니다."},
- {k:"로스 아르코스 산타 마리아 성당",o:"Iglesia de Santa María de Los Arcos",e:"Church of Santa María de Los Arcos",w:"es|Iglesia de Santa María de Los Arcos",q:"Iglesia Santa Maria Los Arcos Navarra retablo",
+ {k:"로스 아르코스 산타 마리아 성당",o:"Iglesia de Santa María de Los Arcos",t:"내부관람",e:"Church of Santa María de Los Arcos",w:"es|Iglesia de Santa María de Los Arcos",q:"Iglesia Santa Maria Los Arcos Navarra retablo",
   d:"작은 마을 규모에 비해 놀랍도록 화려한 성당으로, 카미노의 '숨은 보석'으로 불립니다. 금빛으로 뒤덮인 바로크 제단화와 회전하는 듯한 장식이 문을 여는 순간 압도합니다. 고딕 회랑과 르네상스 종탑까지 양식이 층층이 쌓여 있습니다."},
  {k:"로그로뇨 산타 마리아 라 레돈다 공동대성당",o:"Concatedral de Santa María de la Redonda",e:"Co-Cathedral of Santa María de la Redonda",w:"es|Concatedral de Santa María de la Redonda",q:"Concatedral Santa Maria la Redonda Logrono",
   d:"'쌍둥이 탑'이라 불리는 두 개의 바로크 탑이 인상적인 라 리오하의 대표 성당입니다. 원형 로마네스크 교회 자리에 세워져 '라 레돈다(둥근)'라는 이름이 붙었습니다. 내부에 미켈란젤로 화풍의 십자가 그림이 소장되어 있습니다."},
  {k:"로그로뇨 구시가지",o:"Casco Antiguo de Logroño",e:"Logroño Old Town",w:"es|Logroño",q:"Logrono calle Laurel pinchos",
-  d:"라 리오하 와인의 수도이자 카미노에서 손꼽히는 미식 도시입니다. 저녁이면 라우렐 거리(Calle Laurel)의 수십 개 바가 저마다 한 가지 핀초만 전문으로 내놓습니다. 버섯 꼬치, 감자 요리에 리오하 와인 한 잔을 곁들이며 순례 중 가장 즐거운 저녁을 보낼 수 있습니다."}
+  d:"라 리오하 와인의 수도이자 카미노에서 손꼽히는 미식 도시입니다. 저녁이면 라우렐 거리(Calle Laurel)의 수십 개 바가 저마다 한 가지 핀초만 전문으로 내놓습니다. 버섯 꼬치, 감자 요리에 리오하 와인 한 잔을 곁들이며 순례 중 가장 즐거운 저녁을 보낼 수 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"토레스 델 리오 성묘 성당",o:"Iglesia del Santo Sepulcro (Torres del Río)",t:"선택 내부관람",e:"Church of the Holy Sepulchre, Torres del Río",w:"es|Iglesia del Santo Sepulcro (Torres del Río)",q:"Santo Sepulcro Torres del Rio",
+  d:"1160~1170년에 지은 팔각형 평면의 작은 로마네스크 보석입니다. 천장의 교차 늑골 돔은 코르도바 대모스크 미흐라브 위의 돔을 떠올리게 해 이슬람 건축의 영향을 보여 줍니다. 카미노에서 불과 10 m 떨어져 있어 자전거를 세우고 잠깐 들르기 좋습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"로그로뇨 산타 마리아 데 팔라시오 성당",o:"Iglesia de Santa María de Palacio",e:"Church of Santa María de Palacio",w:"es|Iglesia de Santa María de Palacio",q:"Santa Maria de Palacio Logrono aguja",
+  d:"로그로뇨 구시가지 한가운데, 13세기 고딕 첨탑 '라 아구하(바늘)'로 유명한 성당입니다. 가늘고 긴 팔각 피라미드 첨탑은 시내 어디서나 눈에 띄어 로그로뇨의 상징이 되었습니다. 라 레돈다 공동대성당에서 200 m 거리라 함께 돌아보면 됩니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"나바레테 성모승천성당",o:"Iglesia de Santa María de la Asunción (Navarrete)",e:"Church of the Assumption, Navarrete",t:"선택 내부관람",w:"es|Iglesia de Santa María de la Asunción (Navarrete)",q:"Iglesia Asuncion Navarrete retablo",
+  d:"도착 마을 나바레테 한가운데, 밖은 수수하지만 안에는 금박을 입힌 17세기 바로크 대제단화가 벽 전체를 덮어 리오하에서 손꼽힙니다. 숙소에서 걸어서 3분이라 저녁 미사(19:30) 전후에 들르기 좋습니다."}
 ],
 4:[
- {k:"나헤라 산타 마리아 라 레알 수도원",o:"Monasterio de Santa María la Real de Nájera",e:"Monastery of Santa María la Real of Nájera",w:"es|Monasterio de Santa María la Real (Nájera)",q:"Monasterio Santa Maria la Real Najera claustro",
+ {k:"나헤라 산타 마리아 라 레알 수도원",o:"Monasterio de Santa María la Real de Nájera",t:"내부관람",e:"Monastery of Santa María la Real of Nájera",w:"es|Monasterio de Santa María la Real (Nájera)",q:"Monasterio Santa Maria la Real Najera claustro",
   d:"붉은 사암 절벽 아래 동굴 위에 세워진 11세기 왕립 수도원입니다. 나바라와 카스티야 왕들이 잠든 판테온, 레이스처럼 정교한 '기사의 회랑', 16세기 성가대석 조각이 백미입니다. 절벽과 건물이 한 몸처럼 붙어 있는 독특한 풍경을 보여줍니다."},
- {k:"산토 도밍고 데 라 칼사다 대성당",o:"Catedral de Santo Domingo de la Calzada",e:"Santo Domingo de la Calzada Cathedral",w:"es|Catedral de Santo Domingo de la Calzada",q:"Catedral Santo Domingo de la Calzada gallinero",
+ {k:"산토 도밍고 데 라 칼사다 대성당",o:"Catedral de Santo Domingo de la Calzada",t:"내부관람",e:"Santo Domingo de la Calzada Cathedral",w:"es|Catedral de Santo Domingo de la Calzada",q:"Catedral Santo Domingo de la Calzada gallinero",
   d:"성당 안에서 살아 있는 흰 수탉과 암탉을 기르는, 세계에서 유일한 대성당입니다. 억울하게 처형당한 순례자를 성인이 살려냈다는 '닭의 기적' 전설에서 비롯된 전통입니다. 순례자를 위해 길과 다리를 놓은 성 도밍고의 무덤과 로마네스크 후진도 함께 볼 수 있습니다."},
  {k:"라 리오하 포도밭",o:"Viñedos de La Rioja",e:"La Rioja Vineyards",w:"es|La Rioja (España)",q:"La Rioja vineyards landscape",
-  d:"나헤라에서 벨로라도까지 붉은 흙과 포도나무의 물결이 끝없이 이어집니다. 5월이면 새순이 올라와 줄줄이 초록빛으로 물들고, 멀리 눈이 남은 시에라 데 라 데만다 산맥이 배경이 됩니다. 자전거 속도로 달릴 때 가장 아름다운 구간 중 하나입니다."}
+  d:"나헤라에서 벨로라도까지 붉은 흙과 포도나무의 물결이 끝없이 이어집니다. 5월이면 새순이 올라와 줄줄이 초록빛으로 물들고, 멀리 눈이 남은 시에라 데 라 데만다 산맥이 배경이 됩니다. 자전거 속도로 달릴 때 가장 아름다운 구간 중 하나입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"벨로라도 산타 클라라 수도원",o:"Monasterio de Santa Clara (Belorado)",e:"Convent of Santa Clara, Belorado",w:"|",q:"Monasterio Santa Clara Belorado Bretonera",
+  d:"벨로라도 남쪽 브레토네라라는 자리에 세워진 클라라회 수녀원으로, '브레토네라의 성모'라고도 불립니다. 1358년부터 역사가 이어지며, 스페인이 유네스코에 제출한 카미노 유산 목록에도 올라 있습니다. 수녀들이 만드는 과자를 회전문으로 살 수 있어 저녁 산책 코스로 알맞습니다(마을에서 약 550 m)."},
+ /* 12/30 v5.0 반영 */
+ {k:"벨로라도 벨렌의 성모 경당",o:"Ermita de Nuestra Señora de Belén",e:"Chapel of Our Lady of Bethlehem",t:"선택 내부관람",w:"|",q:"Ermita de Belen Belorado",
+  d:"벨로라도로 들어가는 길목의 작은 경당으로, 마을 수호성인 벨렌의 성모를 모십니다. 절벽 동굴 은수자들의 흔적과 함께 벨로라도의 옛 신앙을 보여 주는 곳이고, 도착 전 마지막 1 km 지점이라 잠깐 세우기 좋습니다."}
 ],
 5:[
- {k:"산 후안 데 오르테가 수도원",o:"Monasterio de San Juan de Ortega",e:"Monastery of San Juan de Ortega",w:"es|San Juan de Ortega (Burgos)",q:"Iglesia San Juan de Ortega Burgos",
+ {k:"산 후안 데 오르테가 수도원",o:"Monasterio de San Juan de Ortega",t:"선택 내부관람",e:"Monastery of San Juan de Ortega",w:"es|San Juan de Ortega (Burgos)",q:"Iglesia San Juan de Ortega Burgos",
   d:"험한 산길에 다리와 순례자 숙소를 지어 길을 닦은 성 후안을 기리는 12세기 로마네스크 성당입니다. 춘분과 추분 무렵 오후 햇빛이 수태고지 주두를 정확히 비추는 '빛의 기적'으로 유명합니다. 깊은 참나무 숲 한가운데라 인적이 드물고 고요합니다."},
- {k:"부르고스 대성당",o:"Catedral de Santa María de Burgos",e:"Burgos Cathedral",w:"es|Catedral de Burgos",q:"Catedral de Burgos exterior",
+ {k:"부르고스 대성당",o:"Catedral de Santa María de Burgos",t:"내부관람",e:"Burgos Cathedral",w:"es|Catedral de Burgos",q:"Catedral de Burgos exterior",
   d:"유네스코 세계유산이자 스페인 고딕 건축의 정점으로 꼽히는 대성당입니다. 별처럼 뚫린 팔각 랜턴 돔 아래에 엘 시드 부부의 무덤이 있고, 황금 계단과 파피모스카 시계 인형이 유명합니다. 카미노 전체에서 가장 압도적인 건축물이라 시간을 넉넉히 쓸 만합니다."},
  {k:"부르고스 구시가지",o:"Casco Antiguo de Burgos",e:"Burgos Old Town",w:"es|Burgos",q:"Burgos Arco de Santa Maria",
   d:"아를란손 강변 산책로와 개선문 같은 산타 마리아 문, 엘 시드 기마상이 이어지는 도시입니다. 강가 플라타너스 그늘 아래 벤치가 많아 자전거를 세우고 쉬기 좋습니다. 모르시야(선지 순대)와 부르고스 프레시 치즈가 이 도시의 대표 먹거리입니다."},
  {k:"오르니요스 델 카미노",o:"Hornillos del Camino",e:"Hornillos del Camino",w:"es|Hornillos del Camino",q:"Hornillos del Camino village",
   d:"메세타 한가운데 길 하나만 관통하는 전형적인 카미노 마을입니다. 밀밭 사이에 낮게 엎드린 돌집들과 종탑, 그리고 마을 어귀의 수탉 조형물이 전부입니다. 순례길 특유의 고요함과 단순함이 가장 잘 드러나는 곳입니다."},
  {k:"카스트로헤리스 성",o:"Castillo de Castrojeriz",e:"Castrojeriz Castle",w:"es|Castrojeriz",q:"Castillo de Castrojeriz",
-  d:"마을 위 원뿔형 언덕에 서 있는 9세기 성채 유적입니다. 해 질 무렵 올라가면 끝없이 펼쳐진 메세타 평원과 마을의 붉은 지붕이 황금빛으로 물듭니다. 이날 96.5km를 달린 뒤 맞이하는 보상 같은 전망입니다."}
+  d:"마을 위 원뿔형 언덕에 서 있는 9세기 성채 유적입니다. 해 질 무렵 올라가면 끝없이 펼쳐진 메세타 평원과 마을의 붉은 지붕이 황금빛으로 물듭니다. 이날 96.5km를 달린 뒤 맞이하는 보상 같은 전망입니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"아타푸에르카 언덕 십자가",o:"Cruz de Atapuerca",e:"Cross of Atapuerca",t:"★",w:"|",q:"Cruz de Atapuerca Camino",
+  d:"아타푸에르카 마을을 지나 1,080 m 돌밭 언덕을 오르면 나무 십자가와 돌탑들이 서 있고, 뒤로 부르고스 평원이 처음 펼쳐집니다. 세계유산 아타푸에르카 선사 유적지가 바로 옆 산이며, 여기부터 부르고스까지는 내리막입니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"카스트로헤리스 만사노 성모 성당",o:"Colegiata de Santa María del Manzano",e:"Collegiate Church of Our Lady of the Apple Tree",t:"선택 내부관람",w:"es|Colegiata de Santa María del Manzano",q:"Colegiata Santa Maria del Manzano Castrojeriz",
+  d:"마을 동쪽 입구의 13세기 참사회 성당으로, 알폰소 10세의 '성모 찬가'에 기적 이야기가 실린 만사노(사과나무)의 성모상이 있습니다. 성당 박물관에 멩스의 수태고지 그림이 있고, 숙소 Orión에서 300 m라 도착 뒤 산책으로 알맞습니다."}
 ],
 6:[
- {k:"프로미스타 산 마르틴 성당",o:"Iglesia de San Martín de Frómista",e:"Church of San Martín de Frómista",w:"es|Iglesia de San Martín de Tours (Frómista)",q:"Iglesia San Martin de Fromista",
+ {k:"프로미스타 산 마르틴 성당",o:"Iglesia de San Martín de Frómista",t:"내부관람",e:"Church of San Martín de Frómista",w:"es|Iglesia de San Martín de Tours (Frómista)",q:"Iglesia San Martin de Fromista",
   d:"1066년에 세워진 스페인 로마네스크 건축의 교과서 같은 성당입니다. 군더더기 없는 완벽한 비례와 원통형 탑 두 개가 특징입니다. 처마를 따라 사람·동물·괴물을 새긴 300여 개의 칸세요 조각을 하나씩 찾아보는 재미가 있습니다."},
  {k:"카리온 산타 마리아 델 카미노 성당",o:"Iglesia de Santa María del Camino",e:"Church of Santa María del Camino",w:"es|Iglesia de Santa María del Camino (Carrión de los Condes)",q:"Santa Maria del Camino Carrion de los Condes",
   d:"무어인에게 해마다 처녀 100명을 바치던 시절, 황소가 나타나 그들을 구했다는 전설이 남문 조각에 새겨진 12세기 로마네스크 성당입니다. 소박한 외관과 달리 문 주변 조각의 밀도가 대단합니다."},
@@ -901,7 +940,19 @@ var CAMINO_SPOTS = {
  {k:"카스티야 메세타 평원",o:"Meseta Castellana",e:"Castilian Meseta",w:"es|Meseta Central",q:"Meseta Castilla wheat fields Camino",
   d:"지평선까지 밀밭과 하늘만 이어지는 해발 800m의 고원입니다. 걷는 순례자에게는 가장 힘든 구간이지만, 자전거로는 시원하게 속도를 낼 수 있습니다. 다만 그늘이 없고 맞바람이 변수라 아침 일찍 통과하는 편이 좋습니다."},
  {k:"사아군 라 페레그리나 성소",o:"Santuario de la Peregrina",e:"Sanctuary of La Peregrina",w:"es|Santuario de la Peregrina",q:"Santuario de la Peregrina Sahagun",
-  d:"무데하르 양식 벽돌 건축이 아름다운 13세기 수도원으로, 언덕 위에서 마을을 내려다봅니다. 사아군은 카미노 프란세스의 지리적 중간 지점이라 이곳에서 '중간 지점 증명서(Carta Peregrina)'를 받을 수 있습니다."}
+  d:"무데하르 양식 벽돌 건축이 아름다운 13세기 수도원으로, 언덕 위에서 마을을 내려다봅니다. 사아군은 카미노 프란세스의 지리적 중간 지점이라 이곳에서 '중간 지점 증명서(Carta Peregrina)'를 받을 수 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"보아디야 델 카미노 고딕 재판 기둥",o:"Rollo de Justicia de Boadilla del Camino",e:"Gothic Rollo of Boadilla del Camino",w:"|",q:"Rollo Boadilla del Camino",
+  d:"15세기 고딕 양식의 가늘고 높은 돌기둥으로, 순례자 가리비·동물·천사 조각이 빼곡합니다. 엔리케 4세가 마을에 준 자치 재판권의 상징으로 세워졌고, 스페인에서 가장 아름다운 '로요'로 꼽힙니다. 프로미스타 7 km 전, 성당 앞 광장에 있어 지나는 길에 바로 보입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"프로미스타 카스티야 운하 4단 갑문",o:"Esclusas del Canal de Castilla",e:"Canal de Castilla Locks, Frómista",w:"es|Canal de Castilla",q:"Esclusas Fromista Canal de Castilla",
+  d:"18세기 계몽주의 시대에 곡물을 실어 나르려 판 카스티야 운하의 17~20번 갑문 네 개가 계단처럼 잇달아 놓인 곳입니다. 운하 207 km 가운데 가장 유명한 구간으로, 프로미스타 마을로 들어가는 길이 갑문 바로 옆을 지납니다. 물이 떨어지는 4단 수문과 옛 선착장이 사진 포인트입니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"모스텔라레스 언덕",o:"Alto de Mostelares",e:"Mostelares Hill",t:"★",w:"es|Alto de Mostelares",q:"Alto de Mostelares mirador",
+  d:"카스트로헤리스를 나서자마자 12 % 경사로 150 m를 오르는 메세타의 관문입니다. 꼭대기 전망대에서 뒤로 카스트로헤리스 성과 마을, 앞으로 끝없는 밀밭이 보이고, 내려가는 길은 18 % 급경사라 브레이크를 미리 점검하세요."},
+ /* 12/30 v5.0 반영 */
+ {k:"비야칼사르 데 시르가 산타 마리아 라 블랑카",o:"Iglesia de Santa María la Blanca",e:"Church of Santa María la Blanca",t:"내부관람",w:"es|Iglesia de Santa María la Blanca (Villalcázar de Sirga)",q:"Santa Maria la Blanca Villalcazar de Sirga",
+  d:"템플 기사단이 세운 13세기 요새 같은 성당으로, 알폰소 10세 '성모 찬가' 여러 편의 무대입니다. 정문 위 2단 조각 띠와 안에 있는 왕자 펠리페(알폰소 10세의 동생) 부부의 채색 석관이 볼거리이고, 카리온 6 km 전이라 점심 겸 들르기 좋습니다."}
 ],
 7:[
  {k:"엘 부르고 라네로 산 페드로 성당",o:"Iglesia de San Pedro de El Burgo Ranero",e:"Church of San Pedro",w:"es|El Burgo Ranero",q:"El Burgo Ranero iglesia adobe",
@@ -910,13 +961,19 @@ var CAMINO_SPOTS = {
   d:"12세기 성벽이 상당 부분 그대로 남아 있는 성곽 마을입니다. 두께 2m가 넘는 흙과 자갈 벽이 마을을 감싸고 네 개의 문이 남아 있습니다. 에슬라 강가에 자리해 레온에 들어가기 전 마지막으로 쉬어 가는 곳입니다."},
  {k:"에슬라강 다리",o:"Puente sobre el Río Esla",e:"Bridge over the Esla River",w:"es|Río Esla",q:"Rio Esla puente Mansilla",
   d:"만시야를 나서며 건너는 긴 다리로, 두에로 강의 가장 큰 지류인 에슬라 강을 지납니다. 강변 포플러 숲과 물새가 어우러진 초록빛 풍경이 잠시 이어집니다. 메마른 메세타에서 갑자기 물이 나타나는 반가운 구간입니다."},
- {k:"레온 대성당",o:"Catedral de León",e:"León Cathedral",w:"es|Catedral de León (España)",q:"Catedral de Leon vidrieras",
-  d:"1,800㎡가 넘는 스테인드글라스 덕에 '빛의 대성당'이라 불리는 프랑스식 고딕 걸작입니다. 벽 대신 유리를 세운 듯한 구조라 해가 기울 무렵 들어가면 내부 전체가 색으로 물듭니다. 카미노에서 가장 감동적인 실내로 꼽히는 공간입니다."}
+ {k:"레온 대성당",o:"Catedral de León",t:"내부관람",e:"León Cathedral",w:"es|Catedral de León (España)",q:"Catedral de Leon vidrieras",
+  d:"1,800㎡가 넘는 스테인드글라스 덕에 '빛의 대성당'이라 불리는 프랑스식 고딕 걸작입니다. 벽 대신 유리를 세운 듯한 구조라 해가 기울 무렵 들어가면 내부 전체가 색으로 물듭니다. 카미노에서 가장 감동적인 실내로 꼽히는 공간입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"레온 메르카도 성모 성당",o:"Iglesia de Nuestra Señora del Mercado",e:"Church of Our Lady of the Market, León",w:"es|Iglesia de Nuestra Señora del Mercado (León)",q:"Iglesia Nuestra Senora del Mercado Leon",
+  d:"레온 구시가지에서 가장 오래된 로마네스크 성당으로, 가장 옛 부분은 11세기에 지었습니다. 프랑스 길 바로 위에 서 있어 '카미노 데 로스 프란세세스의 산타 마리아'라고도 불립니다. 레온 시내로 들어와 처음 만나는 성당이라 도착을 알리는 표지 같은 곳입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"레온 구스마네스 궁전",o:"Palacio de los Guzmanes",t:"내부관람",e:"Palace of the Guzmanes",w:"es|Palacio de los Guzmanes",q:"Palacio de los Guzmanes Leon",
+  d:"16세기 르네상스 궁전으로 부르고스 대성당 첨탑을 설계한 로드리고 힐 데 온타뇬의 작품입니다. 지금은 레온 도의회 청사로 쓰이며, 바로 옆에 가우디의 카사 보티네스가 나란히 서 있어 두 건물을 한 장에 담을 수 있습니다. 안뜰(파티오)은 평일 낮에 무료로 볼 수 있습니다."}
 ],
 8:[
  {k:"레온 대성당",o:"Catedral de León",e:"León Cathedral",w:"es|Catedral de León (España)",q:"Leon cathedral stained glass interior",
   d:"휴식일이니 서두르지 말고 오디오 가이드를 빌려 천천히 둘러보기를 권합니다. 130개가 넘는 창을 채운 13~15세기 색유리와 장미창, 회랑의 벽화까지 시간이 넉넉해야 제대로 보입니다. 오후 늦은 빛이 가장 아름답습니다."},
- {k:"산 이시도로 대성당",o:"Real Colegiata de San Isidoro de León",e:"Basilica of San Isidoro",w:"es|Basílica de San Isidoro de León",q:"Panteon Real San Isidoro Leon frescos",
+ {k:"산 이시도로 대성당",o:"Real Colegiata de San Isidoro de León",t:"내부관람",e:"Basilica of San Isidoro",w:"es|Basílica de San Isidoro de León",q:"Panteon Real San Isidoro Leon frescos",
   d:"'로마네스크의 시스티나 성당'이라 불리는 왕실 판테온 천장화가 있는 성당입니다. 12세기 프레스코가 덧칠 없이 원형 그대로 남아 색이 놀랍도록 선명합니다. 레온 왕국 왕들의 무덤과 성 이시도로의 유해가 안치되어 있습니다."},
  {k:"카사 보티네스",o:"Casa Botines",e:"Casa Botines",w:"es|Casa Botines",q:"Casa Botines Leon Gaudi",
   d:"가우디가 바르셀로나 밖에 남긴 몇 안 되는 건물로, 1892년에 지은 네오고딕 양식의 상가 주택입니다. 뾰족한 첨탑과 화강암 외벽이 동화 속 성처럼 보입니다. 앞 벤치에 앉아 있는 가우디 동상 옆자리가 사진 명소입니다."},
@@ -930,15 +987,21 @@ var CAMINO_SPOTS = {
 9:[
  {k:"오르비고 다리",o:"Puente de Órbigo",e:"Órbigo Bridge",w:"es|Hospital de Órbigo",q:"Puente de Orbigo Paso Honroso",
   d:"20개의 아치가 이어지는 스페인에서 가장 긴 중세 다리 중 하나입니다. 1434년 기사 수에로 데 키뇨네스가 사랑의 맹세를 지키려 한 달 동안 이 다리를 막고 마상 창 시합을 벌인 '명예의 통로(Paso Honroso)'로 유명합니다. 돌바닥이 울퉁불퉁하니 자전거는 속도를 줄이는 편이 좋습니다."},
- {k:"아스토르가 대성당",o:"Catedral de Santa María de Astorga",e:"Astorga Cathedral",w:"es|Catedral de Astorga",q:"Catedral de Astorga fachada",
+ {k:"아스토르가 대성당",o:"Catedral de Santa María de Astorga",t:"내부관람",e:"Astorga Cathedral",w:"es|Catedral de Astorga",q:"Catedral de Astorga fachada",
   d:"고딕에서 바로크까지 300년에 걸쳐 지어져 양식이 층층이 쌓인 대성당입니다. 색이 다른 두 개의 사암 탑과 은세공 제단화가 특징입니다. 바로 옆 가우디의 주교궁과 나란히 서 있어 한 프레임에 담을 수 있습니다."},
- {k:"아스토르가 주교궁",o:"Palacio Episcopal de Astorga",e:"Episcopal Palace of Astorga",w:"es|Palacio Episcopal de Astorga",q:"Palacio Episcopal de Astorga Gaudi",
+ {k:"아스토르가 주교궁",o:"Palacio Episcopal de Astorga",t:"내부관람",e:"Episcopal Palace of Astorga",w:"es|Palacio Episcopal de Astorga",q:"Palacio Episcopal de Astorga Gaudi",
   d:"가우디가 설계한 동화 속 성 같은 네오고딕 건물로, 지금은 카미노 박물관으로 쓰입니다. 흰 화강암과 뾰족한 첨탑, 빛이 쏟아지는 내부 아치가 인상적입니다. 아스토르가에서는 초콜릿과 만테카다(버터 카스텔라)도 함께 맛볼 만합니다."},
  {k:"라바날 델 카미노",o:"Rabanal del Camino",e:"Rabanal del Camino",w:"es|Rabanal del Camino",q:"Rabanal del Camino village",
-  d:"이라고 산으로 오르기 전 마지막 돌담 마을로, 템플 기사단이 순례자를 보호하던 곳입니다. 산타 마리아 성당에서는 베네딕토회 수도사들이 저녁마다 그레고리오 성가로 만과를 드립니다. 해발 1,150m라 5월에도 밤에는 제법 쌀쌀합니다."}
+  d:"이라고 산으로 오르기 전 마지막 돌담 마을로, 템플 기사단이 순례자를 보호하던 곳입니다. 산타 마리아 성당에서는 베네딕토회 수도사들이 저녁마다 그레고리오 성가로 만과를 드립니다. 해발 1,150m라 5월에도 밤에는 제법 쌀쌀합니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"아스토르가 로마 목욕탕 유적",o:"Termas romanas de Asturica Augusta",e:"Roman Baths of Asturica Augusta",w:"|",q:"Termas romanas Astorga",
+  d:"로마 도시 아스투리카 아우구스타에는 공중목욕탕이 적어도 두 곳 있었습니다. 1984년에 발견된 대욕장과, 시청 가까이의 소욕장 유적이 남아 있고 로마 박물관(라 에르가스툴라)에서 하수도 터널과 함께 둘러볼 수 있습니다. 가우디 주교궁·대성당과 함께 아스토르가 '로마 길' 코스의 한 점입니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"라 비르헨 델 카미노 성모 성당",o:"Basílica de la Virgen del Camino",e:"Basilica of the Virgin of the Way",t:"내부관람",w:"es|Basílica de la Virgen del Camino",q:"Basilica Virgen del Camino Subirachs",
+  d:"레온 출발 7 km, 1961년에 지은 현대 성당입니다. 정면에 수비락스가 만든 6 m 청동 사도 12인과 성모상이 서 있고, 안에는 16세기 '길의 성모' 조각과 추상 스테인드글라스가 있습니다. 레온 지방의 수호 성모라 아침에도 문을 엽니다."}
 ],
 10:[
- {k:"철십자가",o:"Cruz de Ferro",e:"Iron Cross",w:"es|Cruz de Ferro",q:"Cruz de Ferro Camino de Santiago",
+ {k:"철십자가",o:"Cruz de Ferro",t:"★",e:"Iron Cross",w:"es|Cruz de Ferro",q:"Cruz de Ferro Camino de Santiago",
   d:"해발 1,505m, 카미노 프란세스의 최고 지점에 서 있는 철 십자가입니다. 순례자들이 고향에서 가져온 돌을 발밑 돌무더기에 내려놓으며 짐과 근심을 함께 두고 가는, 순례길에서 가장 상징적인 장소입니다. 이른 아침에 도착하면 안개 속에 홀로 서 있는 십자가를 만날 수 있습니다."},
  {k:"몰리나세카 순례자 다리",o:"Puente de los Peregrinos de Molinaseca",e:"Pilgrims' Bridge of Molinaseca",w:"es|Molinaseca",q:"Molinaseca puente peregrinos rio Meruelo",
   d:"메루엘로 강을 건너는 중세 다리와 강변 천연 수영장이 있는 예쁜 마을입니다. 이라고 산의 가파른 자갈 내리막을 끝낸 직후라 발을 담그고 쉬어 가기에 완벽합니다. 돌바닥 골목과 문장이 새겨진 저택들이 잘 보존되어 있습니다."},
@@ -947,22 +1010,34 @@ var CAMINO_SPOTS = {
  {k:"비에르소 포도밭",o:"Viñedos del Bierzo",e:"Bierzo Vineyards",w:"es|El Bierzo",q:"Bierzo vineyards landscape",
   d:"산으로 둘러싸인 분지의 온화한 기후 덕에 멘시아(Mencía) 품종 레드와인으로 이름난 산지입니다. 폰페라다에서 카카벨로스까지 포도밭과 체리 과수원이 번갈아 이어집니다. 갈리시아로 넘어가기 전 마지막으로 부드러운 풍경을 즐기는 구간입니다."},
  {k:"카카벨로스",o:"Cacabelos",e:"Cacabelos",w:"es|Cacabelos",q:"Cacabelos Leon village",
-  d:"쿠아 강변의 와인 마을로, 고고학 박물관과 강 건너 킨타 앙구스티아 성소가 있습니다. 다음 날 오 세브레이로 대오르막을 앞두고 물과 먹거리를 넉넉히 보급하기 좋은 지점입니다."}
+  d:"쿠아 강변의 와인 마을로, 고고학 박물관과 강 건너 킨타 앙구스티아 성소가 있습니다. 다음 날 오 세브레이로 대오르막을 앞두고 물과 먹거리를 넉넉히 보급하기 좋은 지점입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"오테로 산타 마리아 데 비스바요 성당",o:"Iglesia de Santa María de Vizbayo",e:"Church of Santa María de Vizbayo",w:"es|Iglesia de Santa María de Vizbayo",q:"Santa Maria de Vizbayo Otero Ponferrada",
+  d:"폰페라다 외곽 오테로 마을, 파하리엘 산 기슭의 11세기 작은 성당입니다. 말굽형 아치는 모사라베 양식에서 로마네스크로 넘어가는 과정을 카미노의 어느 건물보다 또렷하게 보여 줍니다. 몰리나세카에서 폰페라다로 들어가는 길에서 400 m 벗어나 있습니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"비야프랑카 산티아고 성당 · 용서의 문",o:"Iglesia de Santiago · Puerta del Perdón",e:"Church of Santiago · Door of Forgiveness",w:"es|Iglesia de Santiago (Villafranca del Bierzo)",q:"Iglesia de Santiago Villafranca del Bierzo Puerta del Perdon",
+  d:"12세기 로마네스크 성당 북쪽에 '용서의 문'이 있습니다. 성년(聖年)에 병이 깊어 산티아고까지 갈 수 없는 순례자가 이 문을 지나면 산티아고에 도착한 것과 같은 대사(大赦)를 받았습니다. 비야프랑카로 들어가는 길 바로 옆이라 자전거를 세우고 문 앞에 서 볼 수 있습니다."}
 ],
 11:[
  {k:"오 세브레이로",o:"O Cebreiro",e:"O Cebreiro",w:"es|O Cebreiro",q:"O Cebreiro village Galicia",
   d:"해발 1,300m, 갈리시아의 관문이 되는 돌마을입니다. 8km에 걸쳐 이어지는 카미노 최대 난이도의 오르막 끝에 나타나 성취감이 남다릅니다. 안개가 자주 끼는 능선 위 마을 풍경이 비현실적으로 아름다워 많은 순례자가 최고의 장소로 꼽습니다."},
- {k:"오 세브레이로 산타 마리아 라 레알 성당",o:"Iglesia de Santa María la Real do Cebreiro",e:"Church of Santa María la Real of O Cebreiro",w:"es|Iglesia de Santa María la Real (O Cebreiro)",q:"Iglesia Santa Maria O Cebreiro",
+ {k:"오 세브레이로 산타 마리아 라 레알 성당",o:"Iglesia de Santa María la Real do Cebreiro",t:"내부관람",e:"Church of Santa María la Real of O Cebreiro",w:"es|Iglesia de Santa María la Real (O Cebreiro)",q:"Iglesia Santa Maria O Cebreiro",
   d:"9세기에 세워진 카미노에서 가장 오래된 성당 중 하나입니다. 눈보라를 뚫고 미사에 온 농부 앞에서 빵과 포도주가 살과 피로 변했다는 '성배의 기적' 전설이 전해집니다. 그 기적의 성배와 성반이 지금도 이곳에 보관되어 있습니다."},
  {k:"오 세브레이로 파요사 전통가옥",o:"Pallozas de O Cebreiro",e:"Traditional Pallozas of O Cebreiro",w:"es|Palloza",q:"Palloza O Cebreiro",
   d:"켈트 시대부터 이어진 타원형 돌집에 짚으로 이엉을 얹은 갈리시아 전통 가옥입니다. 사람과 가축이 한 지붕 아래 살던 구조로, 몇 채는 민속 박물관으로 공개되어 내부를 볼 수 있습니다."},
  {k:"산 로케 고개",o:"Alto de San Roque",e:"San Roque Pass",w:"|",q:"Alto de San Roque peregrino estatua Camino",
   d:"해발 1,270m 고개에 바람을 맞으며 걷는 거대한 순례자 청동상이 서 있습니다. 모자를 붙잡고 앞으로 나아가는 자세가 이 구간의 바람을 그대로 보여줍니다. 갈리시아의 산줄기가 겹겹이 펼쳐지는 최고의 전망 포인트입니다."},
  {k:"트리아카스텔라",o:"Triacastela",e:"Triacastela",w:"es|Triacastela",q:"Triacastela Galicia",
-  d:"'세 개의 성'이라는 이름을 가진 계곡 마을로, 오 세브레이로 내리막이 끝나는 지점입니다. 중세 순례자들은 이곳에서 석회석을 짊어지고 산티아고까지 날라 대성당 건축을 도왔다고 합니다. 사모스 수도원 길과 산실 길이 여기서 갈라집니다."}
+  d:"'세 개의 성'이라는 이름을 가진 계곡 마을로, 오 세브레이로 내리막이 끝나는 지점입니다. 중세 순례자들은 이곳에서 석회석을 짊어지고 산티아고까지 날라 대성당 건축을 도왔다고 합니다. 사모스 수도원 길과 산실 길이 여기서 갈라집니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"사모스 사이프러스 경당",o:"Capela do Ciprés (Samos)",e:"Cypress Chapel, Samos",w:"|",q:"Capela do Cipres Samos",
+  d:"사모스 수도원 뒤편, 천 년 된 사이프러스 나무 곁에 선 9세기의 소박한 모사라베 경당입니다. 갈리시아에서 가장 오래된 건물 가운데 하나로, 옆의 거대한 수도원과 대비되어 더 인상적입니다. 우리 노선은 트리아카스텔라에서 산실(San Xil) 쪽으로 가므로 사모스 경유(약 6 km 더)를 택할 때만 볼 수 있습니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"사모스 수도원",o:"Mosteiro de Samos",e:"Monastery of Samos",t:"내부관람 · 우회",w:"es|Monasterio de Samos",q:"Mosteiro de Samos claustro",
+  d:"6세기에 시작된 스페인 최대 수도원 중 하나로, 르네상스·바로크 회랑 두 개와 1950년대 벽화, 거대한 성당이 있습니다. 가이드 투어(매시 정각, €5)로만 들어갑니다. 우리 노선(산실 경유)에서 2.7 km 벗어나 트리아카스텔라에서 사모스 길로 돌면 6 km 더 갑니다."}
 ],
 12:[
- {k:"포르토마린 산 니콜라스 성당",o:"Iglesia de San Nicolás de Portomarín",e:"Church of San Nicolás of Portomarín",w:"es|Iglesia de San Juan de Portomarín",q:"Iglesia San Nicolas Portomarin",
+ {k:"포르토마린 산 니콜라스 성당",o:"Iglesia de San Nicolás de Portomarín",t:"내부관람",e:"Church of San Nicolás of Portomarín",w:"es|Iglesia de San Juan de Portomarín",q:"Iglesia San Nicolas Portomarin",
   d:"댐 건설로 마을이 수몰될 때 돌 하나하나에 번호를 매겨 언덕 위로 옮겨 재조립한 12세기 요새형 성당입니다. 지금도 벽돌에 새겨진 번호를 눈으로 찾아볼 수 있습니다. 장미창과 마태오 마에스트로 화풍의 정문 조각이 볼거리입니다."},
  {k:"미뇨강",o:"Río Miño",e:"Miño River",w:"es|Río Miño",q:"Portomarin puente rio Mino",
   d:"갈리시아에서 가장 긴 강으로, 벨레사르 저수지 위로 놓인 긴 다리를 건너 포르토마린으로 들어갑니다. 다리를 건넌 뒤 가파른 계단을 올라야 마을에 닿습니다. 가뭄으로 수위가 낮아지면 물속에 잠긴 옛 마을과 다리의 잔해가 드러납니다."},
@@ -973,21 +1048,36 @@ var CAMINO_SPOTS = {
  {k:"멜리데",o:"Melide",e:"Melide",w:"es|Melide",q:"pulpo a feira Melide pulperia",
   d:"북쪽에서 내려온 카미노 프리미티보가 합류하는 갈리시아 미식의 중심 마을입니다. 문어를 구리솥에 삶아 나무 접시에 올리고 올리브유와 파프리카 가루를 뿌린 풀포 아 페이라(pulpo á feira)가 명물입니다. 순례자들이 일부러 점심시간을 맞춰 도착하는 곳입니다."},
  {k:"아르수아",o:"Arzúa",e:"Arzúa",w:"es|Arzúa",q:"Arzua queso Galicia",
-  d:"부드럽고 크리미한 아르수아-우요아(Arzúa-Ulloa) 치즈로 유명한 마을입니다. 산티아고 전 마지막 큰 마을이라 여러 갈래에서 온 순례자들이 한꺼번에 모입니다. 이날 76.5km를 마무리하고 마지막 날을 준비하는 지점입니다."}
+  d:"부드럽고 크리미한 아르수아-우요아(Arzúa-Ulloa) 치즈로 유명한 마을입니다. 산티아고 전 마지막 큰 마을이라 여러 갈래에서 온 순례자들이 한꺼번에 모입니다. 이날 76.5km를 마무리하고 마지막 날을 준비하는 지점입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"바르바델로 산티아고 성당",o:"Igrexa de Santiago de Barbadelo",e:"Church of Santiago de Barbadelo",w:"es|Iglesia de Santiago de Barbadelo",q:"Igrexa de Santiago de Barbadelo",
+  d:"사리아를 벗어나 4~5 km, 12세기 말 로마네스크 성당으로 11세기 초 수도사와 수녀가 함께 살던 수도원의 후신입니다. 정문 팀파눔의 사람 형상과 동물 조각이 독특하고, 1980년부터 문화재로 지정되어 있습니다. 마지막 100 km 구간이 시작되는 아침에 처음 만나는 갈리시아 로마네스크입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"카스트로마이오르 켈트 요새 유적",o:"Castro de Castromaior",e:"Castromaior Hillfort",w:"es|Castro de Castromaior",q:"Castro de Castromaior",
+  d:"포르토마린과 팔라스 데 레이 사이 언덕 위의 철기시대 요새 마을(카스트로) 유적으로, 갈리시아에서 가장 큰 축에 듭니다. 기원전 4세기부터 로마 시대까지 사람이 살았고, 겹겹의 흙벽과 둥근 집터가 발굴되어 있습니다. 도보 순례길 바로 옆이며 우리 자전거 노선(도로)에서는 약 2 km 벗어나 있습니다."},
+ /* 12/30 v5.0 반영 */
+ {k:"멜리데 산 로케 경당",o:"Capela de San Roque (Melide)",e:"Chapel of San Roque, Melide",t:"선택 내부관람",w:"|",q:"Capela de San Roque Melide cruceiro",
+  d:"멜리데 입구의 작은 경당으로, 옆에 선 14세기 돌 십자가(크루세이로)가 갈리시아에서 가장 오래된 것으로 꼽힙니다. 한 면은 십자가의 그리스도, 다른 면은 영광의 그리스도가 새겨져 있고, 유명한 문어 식당 에세키엘이 바로 옆이라 점심 전에 들르면 됩니다."}
 ],
 13:[
  {k:"오 페드로우소",o:"O Pedrouzo",e:"O Pedrouzo",w:"es|O Pino",q:"O Pedrouzo eucalyptus forest Camino",
   d:"유칼립투스 숲에 둘러싸인, 산티아고 20km 전 마지막 마을입니다. 이른 새벽 숲길로 출발하면 나무 사이로 빛이 스며드는 장면과 함께 특유의 향을 맡을 수 있습니다."},
  {k:"라바코야",o:"Lavacolla",e:"Lavacolla",w:"es|Lavacolla",q:"Lavacolla Santiago Camino",
   d:"중세 순례자들이 성지에 들어가기 전 개울에서 몸을 씻던 곳으로, 지명 자체가 '씻다'라는 말에서 유래했습니다. 지금은 산티아고 공항이 자리한 마을이라 하늘로 내려앉는 비행기를 보며 지나게 됩니다."},
- {k:"몬테 도 고소 · 기쁨의 언덕",o:"Monte do Gozo",e:"Mount of Joy",w:"es|Monte do Gozo",q:"Monte do Gozo monumento peregrinos",
+ {k:"몬테 도 고소 · 기쁨의 언덕",o:"Monte do Gozo",t:"★",e:"Mount of Joy",w:"es|Monte do Gozo",q:"Monte do Gozo monumento peregrinos",
   d:"대성당의 첨탑이 처음 눈에 들어오는 언덕으로, 순례자들이 환호했다 하여 '기쁨의 산'이라 불립니다. 요한 바오로 2세 방문 기념 조형물과 산티아고를 가리키는 두 순례자 동상이 서 있습니다. 여기서 대성당까지는 내리막 4.5km입니다."},
- {k:"산티아고 데 콤포스텔라 대성당",o:"Catedral de Santiago de Compostela",e:"Cathedral of Santiago de Compostela",w:"es|Catedral de Santiago de Compostela",q:"Catedral de Santiago de Compostela Obradoiro",
+ {k:"산티아고 데 콤포스텔라 대성당",o:"Catedral de Santiago de Compostela",t:"내부관람",e:"Cathedral of Santiago de Compostela",w:"es|Catedral de Santiago de Compostela",q:"Catedral de Santiago de Compostela Obradoiro",
   d:"808km 순례의 종착점입니다. 마태오 장인의 걸작 '영광의 문'과 천장을 가로지르는 거대한 향로 보타푸메이로로 유명합니다. 정오 순례자 미사에서는 그날 도착한 순례자들의 출발지와 인원이 호명됩니다."},
  {k:"오브라도이로 광장",o:"Praza do Obradoiro",e:"Obradoiro Square",w:"es|Plaza del Obradoiro",q:"Praza do Obradoiro Santiago",
   d:"대성당의 바로크 정면을 마주 보는 광장으로, 모든 순례자의 도착 지점입니다. 배낭과 자전거를 내려놓고 바닥에 누워 첨탑을 올려다보는 사람들, 서로 얼싸안는 순례자들을 언제나 볼 수 있습니다. 광장 한가운데 0km 표시가 새겨져 있습니다."},
  {k:"성 야고보 사도 무덤",o:"Sepulcro del Apóstol Santiago",e:"Tomb of Saint James the Apostle",w:"|",q:"cripta sepulcro apostol Santiago catedral",
-  d:"대성당 중앙 제단 아래 지하 묘실에 은제 유골함으로 모셔진 사도 야고보의 무덤입니다. 제단 뒤 계단을 올라 성인상을 뒤에서 안는 '아브라소' 의식과 함께, 순례자가 마지막으로 치르는 순서입니다. 이어서 순례자 사무소에서 콤포스텔라 증서를 받으면 여정이 완성됩니다."}
+  d:"대성당 중앙 제단 아래 지하 묘실에 은제 유골함으로 모셔진 사도 야고보의 무덤입니다. 제단 뒤 계단을 올라 성인상을 뒤에서 안는 '아브라소' 의식과 함께, 순례자가 마지막으로 치르는 순서입니다. 이어서 순례자 사무소에서 콤포스텔라 증서를 받으면 여정이 완성됩니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"산티아고 아니마스 경당",o:"Capela de Ánimas",e:"Chapel of Souls, Santiago",w:"es|Capilla de las Ánimas (Santiago de Compostela)",q:"Capela de Animas Santiago de Compostela",
+  d:"1784~1788년 '영혼의 형제회'가 연옥의 영혼을 위해 세운 신고전주의 경당으로, 대성당으로 들어가는 카사스 레아이스 거리에 있습니다. 정면 부조의 연옥 장면과 내부의 수난 조각 연작이 볼거리입니다. 순례자 사무소로 가는 길목이라 도착 직전 마지막으로 지나는 성당입니다."},
+ /* 12/26 Bicigrino 계획서 대조로 추가 */
+ {k:"산 파이오 데 안테알타레스 수도원",o:"Mosteiro de San Paio de Antealtares",e:"Monastery of San Paio de Antealtares",w:"es|Monasterio de San Pelayo de Antealtares",q:"Mosteiro de San Paio de Antealtares Quintana",
+  d:"대성당 뒤 킨타나 광장을 막아선 봉쇄 베네딕토회 수녀원으로, 9세기 사도의 무덤을 지키려 세운 수도원에서 비롯되었습니다. 광장을 향한 거대한 민무늬 벽과 '성스러운 문' 맞은편 풍경이 산티아고의 대표 장면입니다. 수녀들이 만든 아몬드 과자 '타르타 데 산티아고'를 회전문으로 살 수 있습니다."}
 ]
 };
 
@@ -1146,7 +1236,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         +'<span class="szoom">⤢ 크게</span>'
         +'</span>'
         +'<span class="sbody">'
-        +'<b>'+esc(s.k)+'</b>'
+        +'<b>'+esc(s.k)+(s.t?' <span class="stag'+(s.t.indexOf('선택')===0?' opt':(s.t==='★'?' star':''))+'">'+(s.t==='★'?'★ 전망·사진':esc(s.t))+'</span>':'')+'</b>'
         +'<span class="sorig">'+esc(s.o)+'</span>'
         +'<span class="sdesc">'+esc(s.d)+'</span>'
         +'<span class="smore">탭하면 사진 확대 + 설명 전체보기 →</span>'
@@ -1453,8 +1543,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     cast : {k:"키스트로헤리스",    o:"Castrojeriz",             la:42.2886, lo:-4.1383},
     saha : {k:"사아군",            o:"Sahagún",                 la:42.3713, lo:-5.0296},
     leon : {k:"레온",              o:"León",                    la:42.5987, lo:-5.5671},
-    raba : {k:"라바날 델 까미노",  o:"Rabanal del Camino",      la:42.4817, lo:-6.2839},
-    vega : {k:"베가 데 발까르세",  o:"Vega de Valcarce",        la:42.6597, lo:-6.9250},
+    fonc : {k:"폰세바돈",          o:"Foncebadón · 1,416 m",    la:42.4911, lo:-6.3422},
+    herr : {k:"라스 에레리아스",   o:"Las Herrerías",           la:42.6717, lo:-6.9857},
     sarr : {k:"사리아",            o:"Sarria",                  la:42.7776, lo:-7.4144},
     arzu : {k:"아르수아",          o:"Arzúa",                   la:42.9296, lo:-8.1620},
     sant : {k:"산티아고 데 콤포스텔라", o:"Santiago de Compostela", la:42.8805, lo:-8.5457},
@@ -1469,7 +1559,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   var DAY = {
     1:["sjpp","zubi"],  2:["zubi","este"],  3:["este","nava"], 4:["nava","belo"],
     5:["belo","cast"],  6:["cast","saha"],  7:["saha","leon"], 8:["leon","leon"],
-    9:["leon","raba"], 10:["raba","vega"], 11:["vega","sarr"],12:["sarr","arzu"],
+    9:["leon","fonc"], 10:["fonc","herr"], 11:["herr","sarr"],12:["sarr","arzu"],
    13:["arzu","sant"]
   };
   var REST_DAY = 8;                                  /* 휴식일 — 라이딩 표시 제외 */
@@ -1808,7 +1898,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         s+='<text x="'+Xp(h+0.5)+'" y="'+WIND_TXT+'" font-size="7.2" text-anchor="middle" fill="'+col+'"'+(g>=25?' font-weight="700"':'')+'>'
           +Math.round(WS[h])+(WG[h]!=null&&WG[h]-WS[h]>=8?'<tspan font-size="6">/'+Math.round(WG[h])+'</tspan>':'')+'</text>';
       });
-      s+='<text x="'+(XR)+'" y="'+(WIND_TXT)+'" font-size="6" text-anchor="end" fill="#8A8A8A">km/h · /돌풍</text>';
+      s+='<text x="'+(XR)+'" y="'+(WIND_TXT+8)+'" font-size="6" text-anchor="end" fill="#8A8A8A">풍속/돌풍 km/h · 화살표 = 바람이 가는 방향</text>';
     }
 
     /* 시간축 */
@@ -1847,6 +1937,114 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   }
 
   /* ══════ 카드 ══════ */
+  /* ══ 🚴💨 주행 바람 (11/29) — 그날 진행 방향 기준 맞바람·뒷바람 ══
+     실제 달려 보니 20 km/h 넘는 맞바람이 하루 속도를 좌우함. 출발·고개·도착 세 곳의 시간별 바람을 평균해
+     진행 방향(출발 도시 → 도착 도시 방위)과 견줘 앞에서 오는 성분(맞바람)을 구합니다. */
+  function brg(a,b){ var r=Math.PI/180, la1=a.la*r, la2=b.la*r, dl=(b.lo-a.lo)*r;
+    var y=Math.sin(dl)*Math.cos(la2), x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dl);
+    return ((Math.atan2(y,x)/r)+360)%360; }
+  function windRowHTML(d, pair, days, ride){
+    var H=brg(L[pair[0]], L[pair[1]]), sh=8, eh=17;
+    if(ride && ride.sh!=null && ride.eh!=null){ sh=Math.max(5,Math.floor(ride.sh)); eh=Math.min(21,Math.ceil(ride.ehReal!=null?ride.ehReal:ride.eh)); if(eh<=sh) eh=sh+1; }
+    var cells=[], head=0, tail=0, worst=0, worstH=null, sumS=0, nS=0, maxS=0;
+    for(var h=sh; h<eh; h++){
+      var ux=0, uy=0, n=0, g=0;
+      days.forEach(function(dd){ if(!dd||!dd.ws||dd.ws[h]==null||!dd.wd||dd.wd[h]==null) return;
+        var r=dd.wd[h]*Math.PI/180; ux+=dd.ws[h]*Math.sin(r); uy+=dd.ws[h]*Math.cos(r); n++; if(dd.wg&&dd.wg[h]!=null&&dd.wg[h]>g) g=dd.wg[h]; });
+      if(!n){ cells.push(null); continue; }
+      ux/=n; uy/=n; var ws=Math.sqrt(ux*ux+uy*uy), wd=(Math.atan2(ux,uy)*180/Math.PI+360)%360;   /* wd = 불어오는 방향 */
+      var rel=((wd-H)%360+360)%360, comp=ws*Math.cos(rel*Math.PI/180);                      /* +맞바람 −뒷바람 */
+      var kind = comp>=12 ? "head" : comp<=-10 ? "tail" : "cross";
+      if(comp>=20){ head++; if(comp>worst){ worst=comp; worstH=h; } } else if(kind==="tail") tail++;
+      sumS+=ws; nS++; if(ws>maxS) maxS=ws;
+      cells.push({h:h, ws:ws, rel:rel, comp:comp, kind:kind, g:g});
+    }
+    if(!nS) return "";
+    var avg=sumS/nS, lvl = worst>=30 ? "bad" : (head ? "warn" : (avg>=20 ? "warn" : "ok"));
+    var sum = head ? '<b>맞바람 20 km/h 이상 '+head+'시간</b> (최대 '+Math.round(worst)+' · '+worstH+'시)' : (tail>=3 ? '<b>뒷바람</b> '+tail+'시간 — 밀어 줌' : '맞바람 심한 시간 없음');
+    var kd=DAYKIND[d-1];
+    var srcLab = kd==="fc" ? ' · <b>실제 예보</b>' : kd==="lock" ? ' · 그날 실제 바람' : ' · <b>예년 평균</b>('+INFO_YEARS+'년 같은 날 실측)';
+    var h='<div class="wxwrow '+lvl+'"><div class="wxwhead"><span class="wxwt">🚴💨 주행 바람 <small>'+sh+'–'+eh+'시 · 진행 방향 '+Math.round(H)+'° 기준 · 위 = 앞'+srcLab+'</small></span>'
+         +'<span class="wxwsum">'+sum+' · 평균 '+Math.round(avg)+' · 최대 '+Math.round(maxS)+' km/h</span></div><div class="wxwcells">';
+    cells.forEach(function(c,k){
+      if(!c){ h+='<span class="wxwc na"><i>'+(sh+k)+'</i>–</span>'; return; }
+      var col = c.kind==="head" ? (c.comp>=20 ? "#B91C1C" : "#D97706") : c.kind==="tail" ? "#1E7A46" : "#7B8794";
+      /* 화살표: 바람이 가는 방향, 내 진행 방향이 위 → rel+180 회전 */
+      h+='<span class="wxwc" title="'+c.h+'시 '+Math.round(c.ws)+' km/h · '+(c.kind==="head"?"맞바람 ":c.kind==="tail"?"뒷바람 ":"옆바람 ")+Math.abs(Math.round(c.comp))+'"><i>'+c.h+'</i>'
+        +'<svg viewBox="0 0 20 20"><g transform="rotate('+Math.round(c.rel+180)+' 10 10)"><line x1="10" y1="17" x2="10" y2="6" stroke="'+col+'" stroke-width="'+(c.ws>=20?3:2)+'"/><polygon points="10,2 5.5,9 14.5,9" fill="'+col+'"/></g></svg>'
+        +'<b style="color:'+col+'">'+Math.round(c.ws)+'</b></span>';
+    });
+    return h+'</div><div class="wxwleg">숫자 = 그 시각 풍속 km/h(출발·고개·도착 평균) · 화살표 = 바람이 가는 방향, 위가 내 진행 방향 → <span style="color:#B91C1C">↓ 맞바람</span> · <span style="color:#1E7A46">↑ 뒷바람</span> · 회색 옆바람 · 20 km/h 이상 맞바람이면 붉게</div></div>';
+  }
+
+
+  /* ══ 주행 계획 카드 (12/26 BIN) — 소요시간계산_v3.xlsx 의 값. 주행 바람 다음, 폰 세로 화면 한 장에 들어가게 ══
+     [출발지, 도착지, 출발, 도착, 주행시간, 소요시간, 거리 km, 획득고도 m, 일출, 일몰, Effort, 난이도]
+     주행시간 = 거리/시속, 소요시간 = 주행 + 휴식 20분/시간 + 점심 60분 · 일출/일몰 = 출발지/도착지 현지시각(CEST) */
+  var PLAN = {
+    1:["생장","수비리","07:00","16:33","6:40","9:33",60.0,1943,"06:49","21:15",5.0,"Very Hard"],
+    2:["수비리","에스테야","07:00","15:20","5:45","8:20",69.0,1071,"06:49","21:18",3.7,"Hard"],
+    3:["에스테야","나바레테","08:00","14:57","4:43","6:57",61.3,972,"06:51","21:20",3.5,"Hard"],
+    4:["나바레테","벨로라도","08:00","14:43","4:32","6:43",59.0,868,"06:52","21:24",3.4,"Hard"],
+    5:["벨로라도","카스트로헤리스","06:30","17:36","7:50","11:06",90.0,979,"06:54","21:29",3.9,"Hard"],
+    6:["카스트로헤리스","사아군","08:00","15:45","5:19","7:45",82.3,546,"06:57","21:33",2.9,"Moderate"],
+    7:["사아군","레온","09:00","13:43","3:02","4:43",54.7,279,"06:59","21:37",1.9,"Easy"],
+    8:["레온","레온 (휴식)","","","","",0,0,"07:00","21:38",0,"Rest"],
+    9:["레온","폰세바돈","07:00","15:57","6:13","8:57",74.6,970,"06:59","21:42",3.8,"Hard"],
+    10:["폰세바돈","라스 에레리아스","08:00","15:54","5:26","7:54",73.3,806,"07:01","21:46",3.3,"Hard"],
+    11:["라스 에레리아스","사리아","08:00","15:39","5:14","7:39",57.6,1040,"07:02","21:49",4.1,"Hard"],
+    12:["사리아","아르수아","06:30","17:53","8:02","11:23",76.3,1394,"07:03","21:54",4.8,"Very Hard"],
+    13:["아르수아","산티아고","09:00","12:49","2:21","3:49",38.9,661,"07:04","21:56",2.7,"Moderate"]
+  };
+  /* 12/30 v5.1: 그날 들를 명소 — camino_photo_waypoints_v5.1.xlsx (JIN) · n=New# k=이름 s=GPX기호 o=원본설명 j=Jin-final z=내부관람추천 a=추천이유 km=DAY누적 f=이격m p=도착후(13-1) */
+  var SPOTS={"1":[{"n":4,"k":"순례자의 문 (생 자크)","s":"Scenic Area","o":"성 야고보의 다른 이름","j":"△ 정차·사진","km":"0","f":"308"},{"n":5,"k":"오리손 산장","s":"Scenic Area","o":"오리손 산장 · 해발 792 m","j":"○ 휴식·보급","km":"8.5","f":"10"},{"n":6,"k":"푸드트럭","s":"Shop","o":"상시 영업하는 곳은 아님","j":"△ 정차·사진","km":"15.5","f":"3"},{"n":7,"k":"론세스바예스 마을","s":"Flag","o":"론세스바예스 마을","j":"○ 휴식·보급","km":"34.2","f":"74"},{"n":8,"k":"산타 마리아 왕립 성당","s":"Church","o":"나바라 왕실이 건립한 고딕 성당","j":"내부관람","z":"추천 1","a":"13세기 프랑스 고딕 내부 · 은을 입힌 13세기 '론세스바예스의 성모'상(제단 위) · 저녁 8시 순례자 미사·축복 (DAY 1 성당은 이곳뿐)","km":"34.2","f":"63"},{"n":9,"k":"오스탈 부르게테 (헤밍웨이)","s":"Scenic Area","o":"태양은 다시 떠오른다의 배경 여관","j":"△ 정차·사진","km":"37.1","f":"148"},{"n":10,"k":"수비리 마을","s":"Flag","o":"수비리 마을","j":"도착지 마을","km":"59.9","f":"140"},{"n":11,"k":"광견병 전설 라비아 다리","s":"Bridge","o":"광견병을 낫게 한다는 전설의 다리","j":"★ 전망·사진","km":"59.7","f":"0"},{"n":12,"k":"숙소","s":"Lodging","o":"Cabañas Agotzenea","j":"숙소(Day 1)","km":"59.9","f":"881"}],"2":[{"n":13,"k":"라 파라다 데 수리아인","s":"Restaurant","o":"커피와 간단한 식사","j":"○ 휴식·보급","km":"9.2","f":"5"},{"n":14,"k":"트리니다드 데 아레의 아치형 다리","s":"Bridge","o":"아치형 석조 구조 사진 촬영 명소","j":"★ 전망·사진","km":"15.8","f":"1"},{"n":15,"k":"막달레나 다리","s":"Bridge","o":"순례자 모습의 성 야고보상","j":"★ 전망·사진","km":"19.5","f":"2"},{"n":16,"k":"팜플로나 프랑스문/성벽","s":"Scenic Area","o":"구시가지 성벽에 남아 있는 역사적 성문","j":"△ 정차·사진","km":"20","f":"0"},{"n":17,"k":"팜플로나 시내","s":"Flag","o":"팜플로나 시내","a":"카페 이루냐에서","km":"20.6","f":"0"},{"n":18,"k":"팜플로나 대성당","s":"Church","o":"나바라 왕국의 역사적인 고딕 대성당","j":"내부관람","z":"추천 1","a":"14~15세기 고딕 회랑이 유럽 최고 수준 · 카를로스 3세 부부 설화석고 묘 · 박물관 'Occidens' · 입장 €6 (순례자 할인)","km":"20.3","f":"140"},{"n":19,"k":"카페 이루냐 (헤밍웨이)","s":"Restaurant","o":"헤밍웨이의 단골 카페","j":"○ 휴식·보급","km":"20.4","f":"101"},{"n":20,"k":"팜플로나 시청","s":"Scenic Area","o":"투우축제거리 (산 페르민) 개막","j":"△ 정차·사진","km":"20.4","f":"44"},{"n":21,"k":"산 사투르니노 성당","s":"Church","o":"도시 방어를 위한 요새 역할","j":"△ 정차·사진","km":"20.6","f":"23"},{"n":22,"k":"용서의 언덕","s":"Summit","o":"순례자 조형물","j":"★ 전망·사진","km":"33.7","f":"4"},{"n":23,"k":"푸엔테 라 레이나 마을","s":"Flag","o":"푸엔테 라 레이나 마을","j":"○ 휴식·보급","km":"44.4","f":"0"},{"n":24,"k":"크루시피호 성당","s":"Church","o":"십자가상 성당","j":"선택 내부관람","a":"고딕양식의 Y 모양 십자가 (짧게)","km":"44.1","f":"13"},{"n":25,"k":"여왕의 다리","s":"Bridge","o":"로마시대 다리, 6개의 아치","j":"★ 전망·사진","km":"44.8","f":"1"},{"n":26,"k":"에스테야 마을","s":"Flag","o":"에스테야 마을","j":"도착지 마을","km":"66.1","f":"0"},{"n":27,"k":"산토 세풀크로(성무덤) 성당","s":"Church","o":"정문 상단 예수의 수난,죽음,부활의 조각","j":"△ 정차·사진","km":"65.8","f":"14"},{"n":28,"k":"산 페드로 데 라 루아 성당","s":"Church","o":"독특한 회랑의 로마네스크 성당","j":"내부관람","z":"추천 2","a":"12세기 로마네스크 회랑(두 면만 남음)의 기둥머리 조각 · 북문 무어식 아치 · 에스테야 세요 받는 곳 · 입장 €1 (에우나테 팔각 성당은 1.9 km 벗어나고 개방시간 짧아 대안)","km":"66.1","f":"58"},{"n":29,"k":"숙소","s":"Lodging","o":"CASA DANIELA APARTAMENTOS","j":"숙소(Day 2)","km":"66.1","f":"440"}],"3":[{"n":30,"k":"아예기 전통 대장간","s":"Shop","o":"전통 대장간의 숨결","j":"△ 정차·사진","km":"2.2","f":"3"},{"n":31,"k":"와인의 샘","s":"Scenic Area","o":"와인(VINO)/물(AGUA)","j":"△ 정차·사진","km":"2.5","f":"9"},{"n":32,"k":"로스 아르코스 마을","s":"Flag","o":"로스 아르코스 마을","j":"○ 휴식·보급","km":"21.4","f":"0"},{"n":33,"k":"로스 아르코스 산타 마리아 성당","s":"Church","o":"화려한 바로크 장식의 성당","j":"내부관람","z":"추천 1","a":"바로크 제단화와 1,700년대 오르간이 압도적 · 르네상스 회랑 · 천장 프레스코 · 저녁 7시 순례자 미사 뒤 성가대석 개방","km":"21.4","f":"15"},{"n":34,"k":"토레스 델 리오 성묘 성당","s":"Church","o":"내부 천장의 리브 돔","j":"내부관람","z":"추천 2","a":"12세기 팔각 평면의 교차 늑골 돔(코르도바 모스크 영향) — 바깥에서는 안 보이고 내부에서만 보임 · 마을 열쇠 관리인 €1 (로그로뇨 라 레돈다는 대안)","km":"29.1","f":"12"},{"n":35,"k":"비아나 산타 마리아 성당앞 비석","s":"Church","o":"군주론의 모델인 체사레 보르자","j":"△ 정차·사진","km":"39.6","f":"32"},{"n":36,"k":"산패트로 수도원유적지","s":"Museum","o":"산 페드로 성당 유적","j":"△ 정차·사진","km":"39.8","f":"18"},{"n":37,"k":"로그로뇨 시내","s":"Flag","o":"로그로뇨 시내","j":"바르 아헬에서","a":"바르 아헬에서","km":"48.9","f":"0"},{"n":38,"k":"산타 마리아 데 팔라시오 성당","s":"Church","o":"가장 독특한 첨탑의 중세 성당","j":"△ 정차·사진","km":"48.9","f":"32"},{"n":39,"k":"산타 마리아 데 라 레돈다 대성당","s":"Church","o":"바로크 양식의 쌍둥이 첨답","j":"△ 정차·사진","km":"49.1","f":"156"},{"n":40,"k":"바르 아헬 (Bar Angel)","s":"Restaurant","o":"식사(양송이 타파스)","j":"식사","km":"49.5","f":"142"},{"n":41,"k":"그라헤라 저수지","s":"Scenic Area","o":"로그로뇨 외곽의 아름다운 쉼터","j":"△ 정차·사진","km":"54.8","f":"1"},{"n":42,"k":"나바레테 마을","s":"Flag","o":"나바레테 마을","j":"도착지 마을","km":"61.3","f":"0"},{"n":43,"k":"나바레테 성모승천성당","s":"Church","o":"성모 승천의 거대한 바로크 주제단화","j":"선택 내부관람","km":"61.2","f":"27"},{"n":44,"k":"숙소","s":"Lodging","o":"Ikigai Albergue","j":"숙소(Day 3)","km":"61.3","f":"210"}],"4":[{"n":45,"k":"나헤라 마을","s":"Flag","o":"나헤라 마을","j":"○ 휴식·보급","km":"15.6","f":"0"},{"n":46,"k":"Restaurante El Trinquete","s":"Restaurant","o":"나헤리야강 강변 사진","j":"△ 정차·사진","a":"점심시간 부터 영업","km":"16","f":"32"},{"n":47,"k":"나헤라 산타 마리아 라 레알 수도원","s":"Church","o":"왕실 묘역과 고딕 회랑이 아름다운 수도원","j":"내부관람","z":"추천 2","a":"나바라 왕들의 판테온(왕릉 30기) · 성모가 발견된 동굴을 품은 제단 · 플랑부아양 고딕 성가대석 · 입장 €4 (월요일 휴관 주의)","km":"16.1","f":"52"},{"n":48,"k":"산토 도밍고 데 라 칼사다 마을","s":"Flag","o":"산토 도밍고 데 라 칼사다 마을","j":"○ 휴식·보급","km":"36.7","f":"0"},{"n":49,"k":"산토 도밍고 데 라 칼사다 대성당","s":"Church","o":"닭의 기적 전설이 살아있는 대성당","j":"내부관람","z":"추천 1","a":"성당 안에 산 닭 한 쌍을 기르는 닭장(기적 전설) · 성 도밍고 묘 · 탑(70 m) 오르기 · 입장 €7 · 순례자 미사 19:00","km":"36.9","f":"20"},{"n":50,"k":"벨로라도 마을","s":"Flag","o":"벨로라도 마을","j":"도착지 마을","km":"58.6","f":"0"},{"n":51,"k":"벨렌의 성모 경당","s":"Church","o":"경당내 성모상","j":"선택 내부관람","km":"58","f":"107"},{"n":52,"k":"산타 마리아 성당/산 카프라시오 동굴","s":"Church","o":"성당 옆 바위 언덕에 여러개의 동굴 입구","j":"△ 정차·사진","km":"58.2","f":"22"},{"n":53,"k":"숙소","s":"Lodging","o":"Hotel La Huella Del Camino","j":"숙소(Day 4)","km":"58.3","f":"10"},{"n":54,"k":"산타 클라라 수도원","s":"Church","o":"수도원 정문과 건물 외관","j":"선택 (식사전후)","a":"아니면 5일차 (숙소에서 500-600m 뒤에 있음)","km":"58.6","f":"552"}],"5":[{"n":55,"k":"라 페드라하 기념비","s":"Museum","o":"스페인 내전 사망자를 위한 기념비","j":"△ 정차·사진","km":"14.9","f":"87"},{"n":56,"k":"산 후안 데 오르테가 마을","s":"Flag","o":"산 후안 데 오르테가 마을","j":"○ 휴식·보급","km":"23.3","f":"0"},{"n":57,"k":"산 후안 데 오르테가 성당","s":"Church","o":"순례자의 수호성인의 중세 성당- 빛의기적","j":"내부관람","z":"추천 2","a":"'빛의 기적': 춘·추분 오후 5시 햇빛이 수태고지 기둥머리만 비춤(5월은 아님) — 그 기둥머리 조각 자체가 로마네스크 걸작 · 성인 석관 · 무료","km":"23.3","f":"20"},{"n":58,"k":"아타푸에르카 언덕 십자가","s":"Summit","o":"순례길의 상징적 이정표","j":"★ 전망·사진","km":"31.8","f":"5"},{"n":59,"k":"부르고스 시내","s":"Flag","o":"부르고스 시내","a":"광장에서 휴식 및 보급","km":"49.5","f":"0"},{"n":60,"k":"부르고스 마요르 광장","s":"Scenic Area","o":"화려한 건축물이 둘러싼 중심 광장","j":"○ 휴식·보급","km":"49.3","f":"203"},{"n":61,"k":"산타 마리아 아치문","s":"Scenic Area","o":"중세 성문이며 도시의 상징적인 건축물","j":"△ 정차·사진","km":"49.6","f":"141"},{"n":62,"k":"부르고스 산타 마리아 카테드랄","s":"Church","o":"스페인 최고의 고딕 건축물","j":"내부관람","z":"추천 1","a":"유네스코 · 엘 시드 부부 묘(교차랑 아래) · 황금 계단 · 콘데스타블레 예배당 별 모양 천창 · 파파모스카스 시계(정시) · 2~3시간, 입장 €10 순례자 €5","km":"49.6","f":"31"},{"n":63,"k":"오르니요스 델 카미노 마을","s":"Flag","o":"오르니요스 델 카미노 마을","j":"○ 휴식·보급","km":"70","f":"0"},{"n":64,"k":"산 안톤 수도원 아치 유적","s":"Scenic Area","o":"순례길이 통과하는 아치","j":"△ 정차·사진","km":"86.2","f":"17"},{"n":65,"k":"카스트로헤리스 마을","s":"Flag","o":"카스트로헤리스 마을","j":"도착지 마을","km":"90","f":"0"},{"n":66,"k":"만사노 성모 성당","s":"Church","o":"장미창과 성모상","j":"선택 내부관람","km":"88.5","f":"63"},{"n":67,"k":"숙소","s":"Lodging","o":"Albergue Orion","j":"숙소(Day 5)","km":"88.8","f":"93"},{"n":68,"k":"카스트로헤리스 성터","s":"Museum","o":"카스티야 평원을 내려다보는 고성 유적","j":"선택 (식사전후)","km":"89.1","f":"298"}],"6":[{"n":69,"k":"모스텔라레스 언덕 전망대","s":"Summit","o":"순례길과 카스티야 평원을 조망하는 고성","j":"★ 전망·사진","km":"3.3","f":"5"},{"n":70,"k":"보아디야 델 카미노 사법 기둥","s":"Scenic Area","o":"15C 사법권을 상징하는 석조 기둥","j":"△ 정차·사진","km":"18.7","f":"237"},{"n":71,"k":"카스티야 수로 17-20 갑문","s":"Scenic Area","o":"가장 유명한 수리공학 구조물","j":"△ 정차·사진","km":"23.6","f":"59"},{"n":72,"k":"프로미스타 마을","s":"Flag","o":"프로미스타 마을","a":"산텔모 광장에서","km":"24.3","f":"0"},{"n":73,"k":"프로미스타 산 페드로 성당","s":"Church","o":"베드로/산 텔모(배)/바오로","j":"△ 정차·사진","km":"24.2","f":"246"},{"n":74,"k":"산 텔모 광장","s":"Scenic Area","o":"산텔모 동상","j":"○ 휴식·보급","km":"24.3","f":"183"},{"n":75,"k":"프로미스타 산 마르틴 성당","s":"Church","o":"쌍둥이 종탑의 중세 로마네스크 성당","j":"내부관람","z":"추천 1","a":"1066년 스페인 로마네스크의 교과서 · 외벽 300여 개 코벨 조각 · 내부 50여 기둥머리(아담과 이브, 여우와 까마귀) · 입장 €1.5 (산 페드로는 외관만)","km":"24.4","f":"92"},{"n":76,"k":"산타 마리아 라 블랑카 성당","s":"Church","o":"성당 외관과 정문을 촬영","j":"내부관람","z":"추천 2","a":"템플 기사단이 세운 요새 성당 · 알폰소 10세 '성모 찬가'의 무대 · 왕자 펠리페(알폰소 10세 동생) 부부 석관 · 정문 위 2단 조각 · 입장 €1 (카리온 산 소일로 회랑은 대안)","km":"37.5","f":"169"},{"n":77,"k":"카리온 데 로스 콘데스 마을","s":"Flag","o":"카리온 데 로스 콘데스 마을","j":"○ 휴식·보급","km":"43.2","f":"0"},{"n":78,"k":"산타 마리아 델 카미노 성당","s":"Church","o":"100처녀와 황소머리가 조각","j":"△ 정차·사진","km":"43.2","f":"20"},{"n":79,"k":"산티아고 성당","s":"Church","o":"정문 상단의 부조","j":"△ 정차·사진","km":"43.4","f":"62"},{"n":80,"k":"산 소일로 수도원 (호텔)","s":"Church","o":"아치형 구조물과 기둥에 묶인 예수 상","j":"△ 정차·사진","km":"44.2","f":"50"},{"n":81,"k":"칼사디야 데 라 쿠에사 마을","s":"Flag","o":"칼사디야 데 라 쿠에사 마을","j":"○ 휴식·보급","km":"60.3","f":"0"},{"n":82,"k":"푸엔테 성모 예배당","s":"Scenic Area","o":"작은 예배당과 돌다리 구경","j":"△ 정차·사진","km":"79.6","f":"22"},{"n":83,"k":"사아군 마을","s":"Flag","o":"사아군 마을","j":"도착지 마을","km":"82.2","f":"0"},{"n":84,"k":"숙소","s":"Lodging","o":"Hostal San Juan","j":"숙소(Day 6)","a":"숙소 후 약 500 m 에 있음","km":"81.9","f":"49"},{"n":85,"k":"산 티르소 성당","s":"Church","o":"로마네스크 양식의 정문","j":"선택 (식사전후)","km":"82.2","f":"196"},{"n":86,"k":"산 베니토 아치/왕립 수도원","s":"Scenic Area","o":"거대한 수도원 유적지","j":"선택 (식사전후)","km":"82.2","f":"248"}],"7":[{"n":87,"k":"세아강 칸토 다리","s":"Bridge","o":"역사적인 순례길 다리","j":"△ 정차·사진","km":"0.6","f":"2"},{"n":88,"k":"페랄레스 은총의 성모 성당","s":"Church","o":"소박한 벽돌 건축과 종탑","j":"△ 정차·사진","km":"8.5","f":"74"},{"n":89,"k":"엘 부르고 라네로 마을","s":"Flag","o":"엘 부르고 라네로 마을","j":"○ 휴식·보급","km":"20.8","f":"0"},{"n":90,"k":"만시야 데 라스 물라스 마을","s":"Flag","o":"만시야 데 라스 물라스 마을","j":"○ 휴식·보급","km":"36.2","f":"0"},{"n":91,"k":"레온 시내","s":"Flag","o":"레온 시내","j":"도착지 마을","km":"54.6","f":"0"},{"n":92,"k":"누에스트라 세뇨라 델 메르카도 성당","s":"Church","o":"로마네스크 양식의제단뒤 반원형 아치","j":"내부관람","z":"추천 2","a":"레온에서 가장 오래된 성당(11세기) · 카미노 위에 서 있어 '길의 성모' · 작은 로마네스크 내부와 후진 · 무료 · 5분이면 충분","km":"54.3","f":"21"},{"n":93,"k":"숙소","s":"Lodging","o":"Inn Boutique León","j":"숙소(Day 7,8)","km":"54.5","f":"403"}],"8":[{"n":94,"k":"레온 대성당","s":"Church","o":"스테인드글라스가 빛나는 고딕 건축 걸작","j":"내부관람","z":"추천 1","a":"1,800 m² 스테인드글라스 — 유럽 최대 · 오후 3~5시 서쪽 빛이 가장 좋음 · 입장 €7 · 휴식일(DAY 8)에 산 이시도로 왕립 성당 판테온(로마네스크 천장화, 가이드 €5)도 꼭 — 목록에서 빠져 있음","km":"54.6","f":"339"},{"n":95,"k":"가우디의 카사 보티네스","s":"Museum","o":"중세 성을 연상시키는 가우디의 건축물","j":"△ 정차·사진","km":"54.6","f":"56"},{"n":96,"k":"레온 구스마네스 궁전","s":"Scenic Area","o":"유력 귀족 가문을 상징하는 궁전","j":"내부관람","km":"— (휴식일)","f":"53"},{"n":97,"k":"레온 산 이시도로 대성당","s":"Church","o":"성서의 주요 장면의 천장과 벽면,용서의 문","j":"내부관람","km":"— (휴식일)","f":"310"}],"9":[{"n":98,"k":"산 마르코스 수도원","s":"Church","o":"정면외관과 순례자 동상 촬영","j":"△ 정차·사진","km":"— (휴식일)","f":"1073"},{"n":99,"k":"라 비르헨 델 카미노 성모 성당","s":"Church","o":"청동 사도 12인과 성모상","j":"내부관람","z":"추천 2","a":"1961년 모더니즘 성당 — 정면 수비락스의 6 m 청동 사도 12인과 성모상 · 내부 스테인드글라스 · 레온 출발 7 km, 무료","km":"7.5","f":"14"},{"n":100,"k":"발베르데 성당 종탑의 황새 둥지","s":"Church","o":"종탑의 황새 둥지","j":"△ 정차·사진","km":"11.3","f":"3"},{"n":101,"k":"산 마르틴 델 카미노 마을","s":"Flag","o":"산 마르틴 델 카미노 마을","a":"돈수레도바","km":"24.8","f":"0"},{"n":102,"k":"오르비고 다리 (명예로운 통행)","s":"Bridge","o":"돈 수에로 기념비","j":"△ 정차·사진","km":"31.8","f":"0"},{"n":103,"k":"돈 수레도바","s":"Restaurant","o":"오르비고 다리 Best spot","j":"○ 휴식·보급","km":"31.9","f":"4"},{"n":104,"k":"산토 토리비오 십자가","s":"Scenic Area","o":"산토 토리비오 십자가","j":"△ 정차·사진","km":"43.6","f":"11"},{"n":105,"k":"아스토르가 시내","s":"Flag","o":"아스토르가 시내","j":"○ 휴식·보급","km":"48.5","f":"0"},{"n":106,"k":"아스토르가 시청사 종탑","s":"Scenic Area","o":"마라가토 전통 복장을 한 인형","j":"△ 정차·사진","km":"48.5","f":"19"},{"n":107,"k":"가우디 궁전","s":"Scenic Area","o":"가우디가 설계한 동화 속 궁전","j":"△ 정차·사진","km":"49","f":"56"},{"n":108,"k":"아스토르가 산타 마리아 대성당","s":"Church","o":"가스파르 베세라의 르네상스 대제단화","j":"내부관람","z":"추천 1","a":"가스파르 베세라의 르네상스 대제단화(1558) · 성당 박물관 + 가우디 주교궁 통합권 €6~ · 종탑의 '마라가토 인형' 시계 · 2시간","km":"49.1","f":"64"},{"n":109,"k":"라바날 델 카미노 마을","s":"Flag","o":"라바날 델 카미노 마을","j":"도착지 마을","km":"58.4","f":"0"},{"n":110,"k":"산 살바도르 델 몬테 이라고 베네딕도 수도원","s":"Church","o":"나는 산티아고 신부다의 인영균 신부","j":"△ 정차·사진","km":"58.5","f":"35"},{"n":111,"k":"숙소","s":"Lodging","o":"La Posada del Druida","j":"숙소(Day 9)","km":"74.3","f":"88"}],"10":[{"n":112,"k":"철십자가","s":"Summit","o":"철십자가 · 해발 1505 m","j":"★ 전망·사진","km":"2.1","f":"15"},{"n":113,"k":"몰리나세카 입구의 아치 다리","s":"Bridge","o":"카미노 최고의 아치교 중 하나","j":"★ 전망·사진","km":"21.8","f":"1"},{"n":114,"k":"몰리나세카 마을","s":"Flag","o":"몰리나세카 마을","j":"○ 휴식·보급","km":"21.8","f":"0"},{"n":115,"k":"폰페라다 시내","s":"Flag","o":"폰페라다 시내","j":"○ 휴식·보급","km":"29.9","f":"0"},{"n":116,"k":"템플 기사단 성채","s":"Scenic Area","o":"기사단이 순례자를 보호하기 위해 건설한 성","j":"△ 정차·사진","km":"29.4","f":"80"},{"n":117,"k":"카카벨로스 마을","s":"Flag","o":"카카벨로스 마을","j":"○ 휴식·보급","km":"41.5","f":"0"},{"n":118,"k":"비야프랑카 델 비에르소 마을","s":"Flag","o":"비야프랑카 델 비에르소 마을","j":"○ 휴식·보급","km":"52.3","f":"0"},{"n":119,"k":"비야프랑카 산티아고 성당/용서의 문","s":"Church","o":"서쪽 측면 (성년에만 열림)","j":"내부관람","z":"추천 1","a":"12세기 로마네스크 · 북문 '용서의 문'(성년에 아픈 순례자는 여기서 대사) · 소박한 내부 · 무료 · 5/18은 성년이 아니라 문은 닫혀 있음(바깥 조각 감상)","km":"51.9","f":"14"},{"n":120,"k":"비야프랑카 후작의 성곽 궁전","s":"Scenic Area","o":"16세기 귀족 가문의 역사","j":"△ 정차·사진","km":"52.1","f":"54"},{"n":121,"k":"TvN 스페인 하숙","s":"Scenic Area","o":"TvN 스페인 하숙 장소","j":"△ 정차·사진","km":"52.5","f":"190"},{"n":122,"k":"산 니콜라스 성당","s":"Church","o":"스페인하숙에 소개된 성당","j":"△ 정차·사진","km":"52.5","f":"231"},{"n":123,"k":"비야프랑카 산타 마리아 참사회 성당","s":"Church","o":"클뤼니 수도회와 중세 순례자 숙소","j":"△ 정차·사진","km":"52.6","f":"137"},{"n":124,"k":"베가 데 발카르세 마을","s":"Flag","o":"베가 데 발카르세 마을","j":"도착지 마을","km":"68.6","f":"0"},{"n":125,"k":"숙소","s":"Lodging","o":"Casa Polín","j":"숙소(Day 10)","km":"73.3","f":"137"}],"11":[{"n":126,"k":"갈리시아 경계석","s":"Scenic Area","o":"아름다운 산악 풍경을 배경으로 사진 촬영","j":"△ 정차·사진","km":"13.2","f":"23"},{"n":127,"k":"오 세브레이로 마을","s":"Flag","o":"오 세브레이로 마을","j":"○ 휴식·보급","km":"13.8","f":"0"},{"n":128,"k":"왕립 산타 마리아 성당","s":"Church","o":"성배 기적의 성작·성반","j":"내부관람","z":"추천 1","a":"9세기 프리로마네스크 · 14세기 '성배 기적'의 성작·성반(은 성골함) · 발리냐 신부(노란 화살표) 묘 · 24시간 개방 · 순례자 미사 19:00","km":"13.2","f":"55"},{"n":129,"k":"파요사스 (Pallozas) 전통 원형가옥","s":"Scenic Area","o":"전통 초가지붕 가옥","j":"△ 정차·사진","km":"13.8","f":"35"},{"n":130,"k":"산 로케 언덕 순례자 동상","s":"Summit","o":"바람을 이겨내는 순례자의 전통적인 모습","j":"★ 전망·사진","km":"17.6","f":"1"},{"n":131,"k":"트리아카스텔라 마을","s":"Flag","o":"트리아카스텔라 마을","j":"○ 휴식·보급","km":"40.7","f":"0"},{"n":132,"k":"사모스 수도원","s":"Church","o":"수도원 안뜰의 대회장","j":"내부관람","z":"추천 2","a":"⚠ 우리 노선에서 2.7 km 벗어남(사모스 우회 시) · 가이드 투어 €5, 매시 정각 · 회랑 2개(네레이다 분수) · 1950년대 벽화 · 스페인 최대 수도원 중 하나","km":"42.4","f":"2672"},{"n":133,"k":"사모스 사이프러스 경당","s":"Church","o":"27m의 거대한 사이프러스 나무","j":"△ 정차·사진","km":"42.4","f":"2585"},{"n":134,"k":"사리아 마을","s":"Flag","o":"사리아 마을","j":"도착지 마을","km":"57.6","f":"0"},{"n":135,"k":"숙소","s":"Lodging","o":"Baixo a Lua Rooming","j":"숙소(Day 11)","km":"57.6","f":"44"}],"12":[{"n":136,"k":"산 살바도르 성당","s":"Church","o":"뾰족한 아치와 석조 장식의 서쪽 정문","j":"△ 정차·사진","km":"0.8","f":"11"},{"n":137,"k":"막달레나 수도원","s":"Church","o":"고딕·르네상스 수도원(수도원회랑)","j":"△ 정차·사진","km":"1.1","f":"49"},{"n":138,"k":"바르바델로 산티아고 성당","s":"Church","o":"1000년,정면 출입구의 로마네스크 석조 장식","j":"내부관람","z":"추천 2","a":"12세기 로마네스크 · 정문 팀파눔의 사람 형상과 북문 동물 조각 · 소박한 내부 · 종종 잠겨 있음(외관만이라도) · 마지막 100 km 첫 성당","km":"4.7","f":"79"},{"n":139,"k":"산티아고까지 100 km 표지석","s":"Scenic Area","o":"100 km 표지석 사진찍기","j":"△ 정차·사진","km":"14.6","f":"11"},{"n":140,"k":"빌라차 마을","s":"Flag","o":"빌라차 마을","j":"○ 휴식·보급","km":"21.1","f":"29"},{"n":141,"k":"포르토마린의 두 다리","s":"Bridge","o":"포르토마린 신·구 다리","j":"△ 정차·사진","km":"22.8","f":"3"},{"n":142,"k":"포르토마린 마을","s":"Flag","o":"포르토마린 마을","j":"○ 휴식·보급","km":"23.1","f":"0"},{"n":143,"k":"산 소안 성당 (산 니콜라스 성당)","s":"Church","o":"원형 그대로 복원 성당,요새처럼 생긴 성당 외관","j":"내부관람","z":"추천 1","a":"1960년대 저수지 수몰 때 돌마다 번호를 매겨 옮긴 요새 성당 · 마테오 공방(영광의 문) 양식 정문 · 장미창 · 내부는 미사 전후만 개방 · 사리아 세요 뒤 첫 세요","km":"23.1","f":"313"},{"n":144,"k":"팔라스 데 레이 마을","s":"Flag","o":"팔라스 데 레이 마을","j":"○ 휴식·보급","km":"48.1","f":"0"},{"n":145,"k":"산 티르소 성당","s":"Church","o":"주 출입문은 원래의 12세기 성당에서 보존됨","j":"△ 정차·사진","km":"47.9","f":"13"},{"n":146,"k":"멜리데 마을","s":"Flag","o":"멜리데 마을","j":"△ 정차·사진","km":"62.5","f":"0"},{"n":147,"k":"뽈뽀 맛집 에세키엘","s":"Restaurant","o":"스페인 최고의 뽈뽀 맛집","j":"식사","km":"62.5","f":"12"},{"n":148,"k":"산 로케 예배당","s":"Church","o":"중세 석조 십자가/로마네스크 약식의 정문","j":"선택 내부관람","km":"62.5","f":"20"},{"n":149,"k":"아르수아 마을","s":"Flag","o":"아르수아 마을","j":"도착지 마을","km":"76.2","f":"0"},{"n":150,"k":"숙소","s":"Lodging","o":"La Puerta de Arzúa","j":"숙소(Day 12)","km":"75.3","f":"24"}],"13":[{"n":151,"k":"오 페드로우소 마을","s":"Flag","o":"오 페드로우소 마을","j":"○ 휴식·보급","km":"19.5","f":"0"},{"n":152,"k":"몬테 도 고소 순례자 동상","s":"Scenic Area","o":"두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징","j":"△ 정차·사진","km":"34","f":"54"},{"n":153,"k":"산티아고 아니마스 경당","s":"Church","o":"연옥의 영혼을 표현한 제단 장식","j":"△ 정차·사진","km":"38.5","f":"19"},{"n":154,"k":"산티아고 대성당","s":"Church","o":"오브라도이로 광장과 대성당 정면","j":"△ 정차·사진","km":"38.7","f":"72"},{"n":155,"k":"자전거 반납","s":"Scenic Area","p":1},{"n":156,"k":"숙소","s":"Lodging","o":"Hotel Universal","j":"숙소(Day 13)","km":"38.8","f":"463","p":1},{"n":157,"k":"순례자 사무소","s":"Scenic Area","p":1},{"n":158,"k":"산 파이오 데 안테알타레스 수도원","s":"Church","o":"야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소","j":"내부관람","z":"추천 2","a":"대성당 뒤 킨타나 광장 벽 · 성미술관(Museo de Arte Sacro)의 '안테알타레스 제단(ara)' — 사도 묘 위 최초 제단석 · 수녀들 아몬드 과자 회전문 · 입장 €1.5","km":"38.6","f":"93","p":1},{"n":159,"k":"산티아고 영혼의 예배당","s":"Church","o":"예수의 수난을 묘사한 내부 부조 작품.","km":"38.5","f":"19","p":1},{"n":160,"k":"산 마르틴 피나리오 수도원","s":"Church","o":"갈리시아 바로크 건축을 대표하는 역사적인 건축물","km":"38.7","f":"106","p":1},{"n":161,"k":"라호이 궁전","s":"Scenic Area","o":"산티아고 시청과 갈리시아 자치정부의 역사적인 궁전","km":"38.8","f":"39","p":1},{"n":162,"k":"산티아고 대성당","s":"Church","o":"산티아고 대성당","j":"내부관람","z":"추천 1","a":"'영광의 문'(Pórtico de la Gloria) 예약 필수 €12 · 사도 상 포옹 + 지하 사도 묘 · 순례자 미사 12:00 / 19:30 (보타푸메이로는 특정 날만) · 지붕 투어 €15","km":"38.7","f":"72","p":1}]};
+  var SPOT_E={"Lodging":"🛏","Church":"⛪","Scenic Area":"📷","Restaurant":"🍽","Summit":"⛰","Bar":"☕","Flag":"🚩","Water":"🚰","Bridge":"🌉","Museum":"🏛","Park":"🌳","Shop":"🛒"};
+  function jinCls(j){ if(!j) return ""; if(j.indexOf("숙소")===0) return "lod"; if(j.indexOf("내부관람")>=0) return "in"; if(j.indexOf("★")===0) return "star"; if(j.indexOf("식사")===0||j.indexOf("휴식")>=0) return "rest"; if(j.indexOf("도착")===0) return "arr"; return ""; }
+  function spotsHTML(d){
+    var L=SPOTS[d]; if(!L||!L.length) return "";
+    var ride=L.filter(function(x){ return !x.p; }), after=L.filter(function(x){ return x.p; });
+    function rows(arr, start){
+      return arr.map(function(x,i){
+        var more=[]; if(x.z||x.a){ if(x.j) more.push('<b>Jin</b> '+esc(x.j)); if(x.z) more.push('<b>'+esc(x.z)+'</b>'); if(x.a) more.push(esc(x.a)); }
+        var tag=x.j?'<em class="sptag '+jinCls(x.j)+'">'+esc(x.j.replace(/\(Day.*\)/,"").trim())+'</em>':'';
+        return '<li class="sprow'+(more.length?' has':'')+'"'+(more.length?' onclick="this.classList.toggle(\'open\')"':'')+'>'
+          +'<i class="spno">'+(start+i)+'</i><div class="spbody"><div class="spl1"><span class="spk">'+(SPOT_E[x.s]||"📍")+' '+esc(x.k)+'</span>'+tag
+          +(x.km&&x.km!=="—"?'<small class="spkm">'+esc(x.km)+' km</small>':'')+(more.length?'<span class="spchev">›</span>':'')+'</div>'
+          +(x.o?'<div class="spo">'+esc(x.o)+'</div>':'')
+          +(more.length?'<div class="spmore">'+more.join('<span class="spsep"> · </span>')+'</div>':'')
+          +'</div></li>';
+      }).join("");
+    }
+    var h='<div class="wxspots"><div class="wxphead"><span class="wxpt0">📍 오늘 들를 명소 <small>DAY '+d+' · '+ride.length+'곳'+(after.length?' + 도착 후 '+after.length+'곳':'')+' · v5.1</small></span><span class="sphint">› 있는 줄을 누르면 내부 관람 추천·이유</span></div>'
+         +'<ol class="splist">'+rows(ride,1)+'</ol>';
+    if(after.length) h+='<div class="spafter">도착 후 (자전거 반납 뒤 도보)</div><ol class="splist">'+rows(after,ride.length+1)+'</ol>';
+    return h+'</div>';
+  }
+  function planHTML(d){
+    var p=PLAN[d]; if(!p) return "";
+    var lv={"Very Hard":"wxp-vh","Hard":"wxp-hd","Moderate":"wxp-md","Easy":"wxp-ez","Rest":"wxp-rs"}[p[11]]||"";
+    var ko={"Very Hard":"매우 힘듦","Hard":"힘듦","Moderate":"보통","Easy":"쉬움","Rest":"휴식"}[p[11]]||p[11];
+    function t(l,v,u,cls){ return '<span class="wxpt'+(cls?' '+cls:'')+'"><i>'+l+'</i><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></span>'; }
+    var h='<div class="wxplan '+lv+'"><div class="wxphead"><span class="wxpt0">📋 주행 계획 <small>DAY '+d+' · '+esc(p[0])+' → '+esc(p[1])+'</small></span>'
+         +'<span class="wxpdiff">'+ko+' <small>'+esc(p[11])+(p[10]?' · Effort '+p[10]:'')+'</small></span></div><div class="wxpgrid">';
+    if(d===REST_DAY){
+      h+=t("일출",p[8])+t("일몰",p[9])+t("낮 길이","14:38");
+    }else{
+      /* 출발 전 라이트: 출발이 일출보다 이르면 표시 */
+      var dep=p[2].split(":"), sr=p[8].split(":"), dm=(+dep[0])*60+(+dep[1])-((+sr[0])*60+(+sr[1]));
+      h+=t("출발",p[2],esc(p[0]))
+        +t("도착",p[3],esc(p[1]))
+        +t("소요시간",p[5],"휴식·점심 포함")
+        +t("주행시간",p[4],"페달 시간")
+        +t("총거리",p[6].toFixed(1),"km")
+        +t("획득고도","+"+p[7].toLocaleString(),"m")
+        +t("일출 · 출발지",p[8],dm<0?'🔦 출발 '+(-dm)+'분 뒤':'')
+        +t("일몰 · 도착지",p[9])
+        +t("Effort Index",p[10],ko);
+    }
+    return h+'</div></div>'+spotsHTML(d);
+  }
+
   function cardHTML(role, loc, day, uid, ride){
     var w = wmo(day.code!=null?day.code:2);
     var dayCodes = day.c.slice(6,21).filter(function(v){return v!=null;});
@@ -1906,7 +2104,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     var grid = box.querySelector(".wxgrid");
     var i = d-1, pair = DAY[d];
     var a = WX[pair[0]], b = WX[pair[1]];
-    if(!a || !a.days[i]){ grid.innerHTML='<p class="wxerr">날씨 데이터를 불러오지 못했습니다.</p>'; return; }
+    if(!a || !a.days[i]){ grid.innerHTML='<p class="wxerr">날씨 데이터를 불러오지 못했습니다.</p>'+planHTML(d); return; }
     var ride = (d===REST_DAY) ? null : RIDE[d];
     var pid=PASS[d], pw = pid && WX[pid] && WX[pid].days[i] ? WX[pid].days[i] : null;
     if(pair[0]===pair[1]){
@@ -1918,6 +2116,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
                      + (pw ? cardHTML("p", L[pid], pw, ++uidN, ride) : "")
                      + cardHTML("e", L[pair[1]], b.days[i], ++uidN, ride);
     }
+    if(pair[0]!==pair[1]) grid.insertAdjacentHTML("beforeend", windRowHTML(d, pair, [a.days[i], pw, b&&b.days[i]], ride));
+    grid.insertAdjacentHTML("beforeend", planHTML(d));   /* 12/26: 주행 계획 카드 — 주행 바람 바로 다음 */
     grid.insertAdjacentHTML("beforeend", stripHTML(d, pid||pair[1]));
     var note = box.querySelector(".wxnote");
     if(note){
@@ -1952,7 +2152,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
 
   function fail(msg){
     document.querySelectorAll(".dwx .wxgrid").forEach(function(g){
-      g.innerHTML = '<p class="wxerr">'+esc(msg)+' <button type="button" class="wxretry">다시 시도</button></p>';
+      g.innerHTML = '<p class="wxerr">'+esc(msg)+' <button type="button" class="wxretry">다시 시도</button></p>'
+        + planHTML(+g.parentNode.dataset.day);   /* 12/26: 날씨가 없어도 주행 계획은 보임 */
     });
     document.querySelectorAll(".wxretry").forEach(function(b){
       b.addEventListener("click", function(){
@@ -1966,7 +2167,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   /* ══════ 불러오기 ══════ */
   function load(){
     document.querySelectorAll(".dwx .wxgrid").forEach(function(g){
-      g.innerHTML = '<p class="wxload">날씨 불러오는 중…</p>';
+      g.innerHTML = '<p class="wxload">날씨 불러오는 중…</p>' + planHTML(+g.parentNode.dataset.day);
     });
 
     var now = new Date(); now.setHours(0,0,0,0);
@@ -2299,7 +2500,10 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       {k:"registration", n:"Online Registration", sub:"온라인 등록 QR", icon:"",
        d:"도착 전 온라인 등록을 마치면 나오는 QR과 등록번호입니다. 사무소에서 제시합니다."}
     ],
-    startDate : new Date(2027,4,9)
+    startDate : new Date(2027,4,9),
+    /* 11/30: 온라인 등록 완료 — Drive 여권 파일에 등록 QR 이 없거나 예시(123456)면 이 값을 보여 줌 */
+    regDefault : { bin:{img:"images/compostela-qr-bin.png", code:"A26112CGO", date:"2026-11-30"},
+                   jin:{img:"images/compostela-qr-jin.png", code:"A2612IXBV", date:"2026-11-30"} }
   };
 
   var DATA = {bin:null, jin:null}, who="bin", loaded=false;
@@ -2612,7 +2816,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       +'<div class="cpg-b"><b>1. 자전거 순례자의 발급 조건</b>'
         +'<ul class="cpg-l">'
         +'<li><em>거리</em>Santiago까지 <b>마지막 200 km 이상</b> 자전거 주행 '
-          +'<span class="ok">이번 일정 793.6 km — 충족</span></li>'
+          +'<span class="ok">이번 일정 799.7 km — 충족</span></li>'
         +'<li><em>여권</em>Credencial(순례자 여권)에 경로를 따라 세요를 받을 것</li>'
         +'<li><em>세요</em>마지막 구간은 <b>하루 2개</b>를 받아 두는 것이 안전합니다 '
           +'<span class="sub">공식 규정문에는 개수가 명시되어 있지 않지만, 사무소 확인 관행입니다. '
@@ -2632,14 +2836,15 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<table class="cpg-t"><tbody>'
             +'<tr><th>Way</th><td>French Way</td></tr>'
             +'<tr><th>Conveyance</th><td>Bicycle</td></tr>'
-            +'<tr><th>Start of the way</th><td>Resto Europa</td></tr>'
+            +'<tr><th>Start of the way</th><td><b>S. Jean P. Port</b> (목록 S 부근 · Saint Palais 아님)</td></tr>'
+            +'<tr><th>Name / Surname</th><td>여권 영문 그대로 · Nationality 각자 (USA / Korea)</td></tr>'
+            +'<tr><th>Reasons for pilgrimage</th><td><b>Religious</b> — Not Religious 면 콤포스텔라 대신 환영 증서만</td></tr>'
             +'<tr><th>Start date</th><td>5/9/2027</td></tr>'
             +'<tr><th>Arrival date</th><td>5/21/2027</td></tr>'
             +'<tr><th>Print mileage certificate</th><td>체크 (거리 인증서 같이 신청)</td></tr>'
           +'</tbody></table>'
-          +'<p class="cpg-note"><b>메모</b> Start of the way 목록에 '
-          +'Saint-Jean-Pied-de-Port 가 없어 <b>Resto Europa</b>(스페인 밖 출발)를 골랐습니다. '
-          +'실제 출발지와 거리는 거리 인증서에 기재됩니다.</p>'
+          +'<p class="cpg-note"><b>완료</b> BIN 2026-11-30 등록 — 코드 <b>A26112CGO</b> (아래 QR 칸). '
+          +'JIN 도 같은 양식으로 등록한 뒤 올리기 페이지 📕 여권 탭에 QR 화면과 코드를 올리면 여기에 표시됩니다.</p>'
         +'</div></div>'
 
       +'<div class="cpg-b warn"><b>3. 등록 후 반드시 저장</b>'
@@ -2656,7 +2861,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<li>Credencial 확인</li><li>Compostela 수령</li>'
         +'</ol>'
         +'<p class="cpg-p"><b>Rúa Carretas 33</b>, 15705 Santiago de Compostela · '
-        +'매일 <b>09:00–19:00</b> (12/25, 1/1 휴무)<br>'
+        +'매일 <b>10:00–19:00</b> (12/25, 1/1 휴무)<br>'
         +'대기표의 QR로 현재 순번을 실시간 확인할 수 있고, 성수기에는 당일 수령이 보장되지 않습니다.</p></div>'
 
       +'</div>';
@@ -2683,11 +2888,11 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<tr><th>경로</th><td>Camino Francés (French Way)</td></tr>'
           +'<tr><th>출발</th><td>Saint-Jean-Pied-de-Port, France · 2027년 5월 9일</td></tr>'
           +'<tr><th>도착</th><td>Santiago de Compostela · 2027년 5월 21일</td></tr>'
-          +'<tr><th>계획 거리</th><td>793.6 km</td></tr>'
+          +'<tr><th>계획 거리</th><td>799.7 km</td></tr>'
         +'</tbody></table>'
         +'<p class="cpg-note" style="margin-top:10px">'
         +'<b>주의</b> 증서에 적히는 거리는 Pilgrim Office 가 크레덴시알과 인정 경로를 확인해 '
-        +'<b>직접 결정</b>합니다. 793.6 km 는 우리 계획 거리일 뿐, 그대로 기재된다고 볼 수 없습니다.</p></div>'
+        +'<b>직접 결정</b>합니다. 799.7 km 는 우리 계획 거리일 뿐, 그대로 기재된다고 볼 수 없습니다.</p></div>'
 
       +'<div class="cpg-b"><b>3. 신청 방법</b>'
         +'<p class="cpg-p">따로 등록하는 곳은 없습니다. 앞의 <b>온라인 등록</b> 화면에서 '
@@ -2718,7 +2923,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
           +'<tr><th>도착일</th><td class="yes">있음</td><td class="yes">있음</td></tr>'
           +'<tr><th>가격</th><td>무료</td><td>3 €</td></tr>'
         +'</tbody></table></div>'
-        +'<p class="cpg-p">Compostela 에는 793.6 km 가 남지 않습니다. '
+        +'<p class="cpg-p">Compostela 에는 799.7 km 가 남지 않습니다. '
         +'이번 자전거 순례의 기록으로는 <b>두 가지를 함께 받는 편</b>을 권합니다.</p></div>'
       +'</div>';
   }
@@ -2733,6 +2938,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       +'<div class="ppcertrow">';
     PP.certs.forEach(function(c){
       var v=C[c.k]||{};
+      if(c.k==="registration"){ var rd=PP.regDefault&&PP.regDefault[who];
+        if(rd && (!v.fileId || !v.code || String(v.code)==="123456")) v={local:rd.img, code:rd.code, date:rd.date}; }
       var meta=[];
       if(v.date) meta.push(v.date);
       if(c.k==="distancia"){
@@ -2741,11 +2948,11 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       }else if(c.k==="registration"){
         if(v.code) meta.push("Code "+v.code);
       }else if(v.latin) meta.push(v.latin);
-      h+='<div class="ppcert'+(v.fileId?"":" none")+'" data-c="'+c.k+'">'
+      h+='<div class="ppcert'+((v.fileId||v.local)?"":" none")+'" data-c="'+c.k+'">'
         +'<div class="ppcert-t">'+c.icon+' <b>'+esc(c.n)+'</b><span>'+esc(c.sub)+'</span></div>'
-        +(v.fileId
-          ? '<button type="button" class="ppcert-i"><img src="'+imgUrl(v.fileId,900)
-            +'" alt="'+esc(c.n)+'" loading="lazy"><span class="ppcert-z">⤢ 크게 보기</span></button>'
+        +((v.fileId||v.local)
+          ? '<button type="button" class="ppcert-i"><img src="'+(v.local?v.local:imgUrl(v.fileId,900))
+            +'" alt="'+esc(c.n)+'" loading="lazy"'+(v.local?' style="image-rendering:pixelated;max-width:280px;margin:0 auto;display:block"':'')+'><span class="ppcert-z">⤢ 크게 보기</span></button>'
           : '<div class="ppcert-e">아직 등록되지 않았습니다</div>')
         +'<p class="ppcert-d">'+esc(c.d)+'</p>'
         +(meta.length?'<div class="ppcert-m">'+meta.map(esc).join(' · ')+'</div>':'')
@@ -2775,6 +2982,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     root.querySelectorAll(".ppcert-i").forEach(function(b){
       b.addEventListener("click",function(){
         var ck=b.closest(".ppcert").dataset.c, v=C[ck]||{};
+        if(ck==="registration"){ var rd=PP.regDefault&&PP.regDefault[who]; if(rd && (!v.fileId || !v.code || String(v.code)==="123456")) v={local:rd.img, code:rd.code, date:rd.date}; }
         var c=PP.certs.filter(function(x){return x.k===ck;})[0]||{};
         openCert(v,c);
       });
@@ -2793,8 +3001,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       document.addEventListener("keydown",function(e){
         if(clb.classList.contains("show")&&e.key==="Escape") closeCert(); });
     }
-    clb.querySelector("img").src=imgUrl(v.fileId,2000);
-    var m=[]; if(v.date)m.push(v.date);
+    clb.querySelector("img").src=v.local?v.local:imgUrl(v.fileId,2000);
+    var m=[]; if(v.date)m.push(v.date); if(v.code)m.push("Code "+v.code);
     if(v.km!=null&&v.km!=="")m.push((+v.km).toFixed(1)+" km");
     if(v.from)m.push(v.from+" 출발");
     if(v.latin)m.push(v.latin);
@@ -2809,7 +3017,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     return '<div class="ppc-t">CREDENCIAL DEL PEREGRINO</div>'
       +'<div class="ppc-n">'+p.n+'</div>'
       +'<div class="ppc-s">Camino Francés · 2027</div>'
-      +'<div class="ppc-d">Saint-Jean-Pied-de-Port → Santiago de Compostela · 793.6 km</div>';
+      +'<div class="ppc-d">Saint-Jean-Pied-de-Port → Santiago de Compostela · 799.7 km</div>';
   }
   function whoTabs(){
     return '<div class="ppwhobar">'+PP.people.map(function(p){
@@ -2984,7 +3192,16 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
   }
   function eur0(v){ return "€" + Math.round(v).toLocaleString(); }
   function cat(k){ for(var i=0;i<XC.length;i++) if(XC[i].k===k) return XC[i]; return XC[XC.length-1]; }
-  function dayName(d){ return d<=0 ? "출발 전" : (d>DAYS ? "완주 후" : "DAY "+d); }
+  function dayName(d){ return d==="paris" ? "5/7 파리" : (d==="sjpp" ? "5/8 생장" : (d<=0 ? "출발 전" : (d>DAYS ? "완주 후" : "DAY "+d))); }
+  var DAY_CITY={paris:"파리",sjpp:"생장",1:"수비리",2:"에스테야",3:"나바레테",4:"벨로라도",5:"카스트로",6:"사아군",7:"레온",8:"레온",9:"폰세바돈",10:"에레리아스",11:"사리아",12:"아르수아",13:"산티아고"};
+  function dayDate(d){ return d==="paris" ? "5/7" : (d==="sjpp" ? "5/8" : (d>=1 && d<=DAYS ? "5/"+(8+d) : "")); }
+  /* 기간별 자리: 숙박은 "어느 밤"(night) 우선 (-1 파리 · 0 생장) · 그 밖은 구간(day: -1 파리 · -2 생장 · 0 출발 전) · 옛 기록은 날짜로 */
+  function slotOf(x){
+    if(x.cat==="stay" && x.night!==null && x.night!==undefined){ if(x.night===-1) return "paris"; if(x.night===0) return "sjpp"; return x.night; }
+    if(x.day===-1) return "paris"; if(x.day===-2) return "sjpp";
+    if(x.day<=0){ if(x.date==="2027-05-07") return "paris"; if(x.date==="2027-05-08") return "sjpp"; return 0; }
+    return x.day;
+  }
 
   function norm(j){
     if(!j || !j.items) return [];
@@ -2993,7 +3210,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         return { id:x.id, eur:+x.eur||0, amt:+x.amt||0, cur:x.cur||"EUR",
           cat:x.cat||"etc", sub:x.sub||"", payer:x.payer||"bin",
           split:x.split||"half", settle:(x.settle===undefined?true:!!x.settle),
-          day:(x.day===undefined?0:+x.day), place:x.place||"", memo:x.memo||"",
+          date:x.date||"", day:(x.day===undefined?0:+x.day), night:(x.night===undefined||x.night===null||x.night==="")?null:+x.night, place:x.place||"", memo:x.memo||"",
           fileId:x.fileId||"" };
       });
   }
@@ -3021,13 +3238,16 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     return DATA.bin.concat(DATA.jin).sort(function(a,b){ return a.day-b.day; });
   }
   function totals(){
-    var t={all:0,bin:0,jin:0,cat:{},day:{},sBin:0,sJin:0,pre:0,ride:0,post:0,n:0};
+    var t={all:0,bin:0,jin:0,cat:{},day:{},dayCat:{},sBin:0,sJin:0,pre:0,ride:0,post:0,n:0};
     all().forEach(function(x){
       var v=x.eur; t.all+=v; t.n++;
       t[x.payer]=(t[x.payer]||0)+v;
       t.cat[x.cat]=(t.cat[x.cat]||0)+v;
-      t.day[x.day]=(t.day[x.day]||0)+v;
-      if(x.day<=0) t.pre+=v; else if(x.day>DAYS) t.post+=v; else t.ride+=v;
+      /* 기간별 자리: 숙박은 "어느 밤"(night)이 있으면 그 밤으로 — 미리 결제한 숙소가 전부 "전"에 몰리지 않게 */
+      var slot = slotOf(x);
+      t.day[slot]=(t.day[slot]||0)+v;
+      (t.dayCat[slot]=t.dayCat[slot]||{})[x.cat]=((t.dayCat[slot]||{})[x.cat]||0)+v;
+      if(slot===0) t.pre+=v; else if(slot!=="paris" && slot!=="sjpp" && slot>DAYS) t.post+=v; else t.ride+=v;
       if(!x.settle) return;
       var owed = x.split==="half" ? v/2 : (x.split==="other" ? v : 0);
       if(x.payer==="bin") t.sBin+=owed; else t.sJin+=owed;
@@ -3075,9 +3295,9 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     var bp = t.all ? Math.round((t.bin||0)/t.all*100) : 50;
     h+='<h3 class="xh3">누가 얼마를 냈나</h3>'
       +'<div class="xpay"><div class="xpbar">'
-        +'<i class="bin" style="width:'+bp+'%"></i><i class="jin" style="width:'+(100-bp)+'%"></i></div>'
-      +'<div class="xpl"><span><b class="who bin">BIN</b> '+eur(t.bin||0)+'</span>'
-        +'<span>'+eur(t.jin||0)+' <b class="who jin">JIN</b></span></div></div>';
+        +'<i class="bin" style="width:'+bp+'%"><em>'+Math.round(bp)+' %</em></i><i class="jin" style="width:'+(100-bp)+'%"><em>'+Math.round(100-bp)+' %</em></i></div>'
+      +'<div class="xpl"><span><b class="who bin">BIN</b> '+eur(t.bin||0)+' <small>'+Math.round(bp)+' %</small></span>'
+        +'<span><small>'+Math.round(100-bp)+' %</small> '+eur(t.jin||0)+' <b class="who jin">JIN</b></span></div></div>';
 
     /* 분류별 */
     var cats=XC.map(function(c){ return {c:c, v:t.cat[c.k]||0}; })
@@ -3094,17 +3314,37 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     h+='</div>';
 
     /* 기간별 */
-    var max=0;
-    for(var i=0;i<=DAYS+1;i++) if((t.day[i]||0)>max) max=t.day[i]||0;
-    h+='<h3 class="xh3">기간별</h3><div class="xdays">';
-    for(var d2=0;d2<=DAYS+1;d2++){
-      var v=t.day[d2]||0, hh=max?Math.round(v/max*100):0;
-      h+='<div class="xd'+(d2===0||d2>DAYS?" sp":"")+'" title="'+dayName(d2)+' '+eur(v)+'">'
-        +'<span class="xdb"><i style="height:'+hh+'%"></i></span>'
-        +'<span class="xdl">'+(d2===0?"전":(d2>DAYS?"후":d2))+'</span></div>';
-    }
-    h+='</div><p class="xdnote">막대에 손을 올리면 금액이 보입니다 · '
-      +'<b>전</b> 출발 전 · <b>후</b> 완주 후</p>';
+    /* 기간별 — 출발 전·완주 후는 금액이 크게 달라 따로, DAY 1~13 은 자기 눈금으로. 막대 위에 금액을 적어 손 안 올려도 보이게 */
+    var bar=function(d2,max,wide){
+      var v=t.day[d2]||0, dc=t.dayCat[d2]||{}, tip=dayName(d2)+' '+eur(v), segs='';
+      if(!wide){ /* 하루하루: 가로 막대 한 줄씩 — 핸드폰에서도 라벨·금액이 안 잘림 */
+        XC.forEach(function(c){ var cv=dc[c.k]||0; if(!cv) return; tip+=' · '+c.n+' '+eur(cv);
+          segs+='<i style="width:'+(max?(cv/max*100):0).toFixed(1)+'%;background:'+c.c+'" title="'+c.n+' '+eur(cv)+'"></i>'; });
+        return '<div class="xr'+(v?"":" zero")+'" title="'+tip+'">'
+          +'<span class="xrl"><b>'+(d2==="paris"?"D-1":(d2==="sjpp"?"D0":"D"+d2))+'</b><i>'+dayDate(d2)+' '+(DAY_CITY[d2]||"")+'</i></span>'
+          +'<span class="xrb">'+segs+'</span>'
+          +'<span class="xrv">'+(v?eur0(v):"–")+'</span></div>';
+      }
+      XC.forEach(function(c){ var cv=dc[c.k]||0; if(!cv) return; tip+=' · '+c.n+' '+eur(cv);
+        segs+='<i style="height:'+(max?(cv/max*100):0).toFixed(1)+'%;background:'+c.c+'" title="'+c.n+' '+eur(cv)+'"></i>'; });
+      return '<div class="xd'+(wide?" wide":"")+'" title="'+tip+'">'
+        +'<span class="xdv">'+(v?eur0(v):"")+'</span>'
+        +'<span class="xdb xdb-stack">'+segs+'</span>'
+        +(wide ? '<span class="xdl">'+(d2===0?"출발 전":"완주 후")+'</span>'
+               : '<span class="xdl"><b>'+(d2==="paris"?"D-1":(d2==="sjpp"?"D0":"D"+d2))+'</b><i>'+dayDate(d2)+'</i><i class="xdc">'+(DAY_CITY[d2]||"")+'</i></span>')
+        +'</div>';
+    };
+    var maxPP=Math.max(t.day[0]||0, t.day[DAYS+1]||0), maxD=0;
+    for(var i=1;i<=DAYS;i++) if((t.day[i]||0)>maxD) maxD=t.day[i]||0;
+    maxD=Math.max(maxD, t.day.paris||0, t.day.sjpp||0);
+    h+='<h3 class="xh3">기간별 <small style="font-weight:400;color:var(--ink-soft)">· 분류 색으로 쌓음 · 숙박은 묵는 밤 기준</small></h3>'
+      +'<div class="xdays xdays-pp">'+bar(0,maxPP,true)+bar(DAYS+1,maxPP,true)
+      +'<div class="xdleg">'+XC.map(function(c){ return (t.cat[c.k]?'<span><i style="background:'+c.c+'"></i>'+c.n+'</span>':''); }).join("")+'</div></div>'
+      +'<div class="xdays-cap">여행 중 하루하루 <small>· 5/7 파리 ~ 5/21 산티아고 · 눈금이 위와 다릅니다 (최대 '+eur0(maxD)+')</small></div>'
+      +'<div class="xrows">';
+    h+=bar("paris",maxD,false)+bar("sjpp",maxD,false);
+    for(var d2=1;d2<=DAYS;d2++) h+=bar(d2,maxD,false);
+    h+='</div><p class="xdnote"><b>출발 전</b> 항공·자전거·예약금 등 · <b>D-1</b> 5/7 파리 · <b>D0</b> 5/8 생장 · <b>완주 후</b> 귀국길 · 미리 결제한 숙박은 업로드 페이지에서 <b>어느 밤</b>을, 그 밖의 지출은 <b>구간</b>(5/7 파리 · 5/8 생장)을 고르면 그 날로 옮겨집니다</p>';
 
     h+='<p class="tsfoot">기록은 <b>upload-camino.html → 💶 비용</b> 탭에서 합니다. '
       +'금액은 모두 유로로 환산한 값이며, 원화·달러는 결제 당시 환율로 계산했습니다.</p>';
@@ -3139,6 +3379,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     none   : {n:"미예약",    c:"none",  i:"·"},
     asked  : {n:"문의 발송",  c:"asked", i:"✉"},
     waiting: {n:"오픈 대기",  c:"wait",  i:"⏳"},
+    pending: {n:"예약 대기",  c:"pend",  i:"🕓"},
     booked : {n:"예약 완료",  c:"book",  i:"✓"},
     paid   : {n:"결제 완료",  c:"paid",  i:"✓✓"},
     cancel : {n:"취소됨",     c:"canc",  i:"✕"}
@@ -3155,8 +3396,8 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     ["2027-05-14",  6, "사아군",            "Sahagún"],
     ["2027-05-15",  7, "레온",              "León"],
     ["2027-05-16",  8, "레온 (휴식)",        "León"],
-    ["2027-05-17",  9, "라바날 델 카미노",   "Rabanal"],
-    ["2027-05-18", 10, "베가 데 발카르세",   "Las Herrerías"],
+    ["2027-05-17",  9, "폰세바돈",          "Foncebadón"],
+    ["2027-05-18", 10, "라스 에레리아스",    "Las Herrerías"],
     ["2027-05-19", 11, "사리아",            "Sarria"],
     ["2027-05-20", 12, "아르수아",          "Arzúa"],
     ["2027-05-21", 13, "산티아고",          "Santiago"]
@@ -3188,25 +3429,69 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     var p = PLAN.filter(function(x){ return x[0]===iso; })[0];
     var d = DATA[iso] || {};
     return {
-      iso:iso, day:p?p[1]:null, city:d.city || (p?p[2]:""), area:p?p[3]:"",
+      iso:iso, day:p?p[1]:null, city:(p?p[2]:"") || d.city || "", area:p?p[3]:"",   /* 도시는 사이트 일정표 기준 (저장된 옛 이름보다 우선) */
       name:d.name||"", status:d.status||"none", ref:d.ref||"",
       by:d.by||"", price:d.price||"", memo:d.memo||"", url:d.url||"",
-      addr:d.addr||"", tel:d.tel||""
+      addr:d.addr||"", tel:d.tel||"",
+      hist:Array.isArray(d.hist)?d.hist:[],
+      ck:{bike:d.c_bike||"", late:d.c_late||"", bf:d.c_bf||"", din:d.c_din||"", cancel:d.c_cancel||"", pay:d.c_pay||"", payamt:d.c_payamt||"", wash:d.c_wash||"", note:d.c_note||""},
+      b:(d.b_name?{name:d.b_name, status:d.b_status||"none", ref:d.b_ref||"", by:d.b_by||"", price:d.b_price||"", addr:d.b_addr||"", memo:d.b_memo||""}:null)
     };
   }
 
+  var CKL={bike:{in:"실내 잠금",ok:"보관 가능",no:"없음"}, pay:{paid:"결제 완료",onsite:"현장 결제",deposit:"예약금만"}, wash:{yes:"세탁기",hand:"손빨래",no:"없음"}};
+  function ckMd(iso){ return iso ? md(iso) : ""; }
+  /* 점검 칩 — 빈 칸은 빈 대로 보여서 뭘 더 물어봐야 하는지 보이게 */
+  function ckChips(r){
+    var c=r.ck, out='';
+    var chip=function(icon,txt,cls){ return '<span class="ckc '+(cls||"")+'">'+icon+' '+esc(txt)+'</span>'; };
+    out+= c.bike ? chip("🚲",CKL.bike[c.bike]||c.bike, c.bike==="no"?"bad":"ok") : chip("🚲","보관 미확인","todo");
+    out+= c.late ? chip("🕗",c.late,"ok") : chip("🕗","늦은 도착 ?","todo");
+    out+= c.bf ? chip("🥐",c.bf,"ok") : chip("🥐","아침 ?","todo");
+    out+= c.din ? chip("🍽",c.din,"ok") : '';
+    out+= c.cancel ? chip("↩","무료취소 "+ckMd(c.cancel)+"까지","ok") : '';
+    out+= c.pay ? chip("💳",(CKL.pay[c.pay]||c.pay)+(c.payamt?" "+c.payamt:""), c.pay==="onsite"?"warn":"ok") : '';
+    out+= c.wash ? chip("🧺",CKL.wash[c.wash]||c.wash,"ok") : '';
+    out+= c.note ? chip("📝",c.note,"ok") : '';
+    return '<div class="lc-ck">'+out+'</div>';
+  }
+  function ckTable(rows){
+    var td=function(v,cls){ return '<td class="'+(cls||"")+'">'+v+'</td>'; };
+    var h='<details class="lckt"><summary>✅ 숙소 점검표 <small>— 자전거 보관 · 늦은 도착 · 아침 · 저녁 · 무료 취소 · 결제 · 세탁 (올리기 페이지 숙소 탭에서 적습니다)</small></summary>'
+      +'<div class="lckt-w"><table><thead><tr><th>날짜</th><th>숙소</th><th>🚲 자전거</th><th>🕗 늦은 도착</th><th>🥐 아침</th><th>🍽 저녁</th><th>↩ 무료취소</th><th>💳 결제</th><th>🧺 세탁</th><th>📝 기타</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var c=r.ck, q='<i class="ckq">?</i>';
+      h+='<tr><td class="ckd"><b>'+md(r.iso)+'</b> '+(r.day>0?'D'+r.day:(r.day===0?'D0':'D-1'))+'</td>'
+        +td('<a href="#lodge-'+r.iso.slice(5,7)+r.iso.slice(8,10)+'">'+esc(r.name||r.city)+'</a>','ckn')
+        +td(c.bike?esc(CKL.bike[c.bike]||c.bike):q, c.bike==="no"?"bad":(c.bike?"ok":"todo"))
+        +td(c.late?esc(c.late):q, c.late?"":"todo")
+        +td(c.bf?esc(c.bf):q, c.bf?"":"todo")
+        +td(c.din?esc(c.din):"")
+        +td(c.cancel?ckMd(c.cancel):"")
+        +td(c.pay?esc((CKL.pay[c.pay]||c.pay)+(c.payamt?" "+c.payamt:"")):"", c.pay==="onsite"?"warn":"")
+        +td(c.wash?esc(CKL.wash[c.wash]||c.wash):"")
+        +td(c.note?esc(c.note):"")
+        +'</tr>';
+    });
+    var onsite=0; rows.forEach(function(r){ var m=/([\d.,]+)/.exec(r.ck.payamt||""); if(r.ck.pay==="onsite"&&m) onsite+=parseFloat(m[1].replace(/,/g,""))||0; });
+    h+='</tbody></table></div>'
+      +'<p class="tsfoot" style="margin-top:6px">? = 아직 안 물어본 것 · 현장 결제 합계 <b>€'+onsite.toFixed(2)+'</b> (현금·카드 준비)</p></details>';
+    return h;
+  }
   function render(){
     var root=document.getElementById("lodgeRoot"); if(!root) return;
     if(state==="load"){ root.innerHTML='<p class="tsload">예약 현황을 불러오는 중…</p>'; return; }
 
     var rows = PLAN.map(function(p){ return row(p[0]); });
+    var eff=function(r){ var ok=function(k){ return k==="booked"||k==="paid"; }; if(ok(r.status)) return r.status; if(r.b&&ok(r.b.status)) return r.b.status; return r.status; };
+    rows.forEach(function(r){ r.eff=eff(r); });
     var cnt = {};
-    rows.forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; });
+    rows.forEach(function(r){ cnt[r.eff]=(cnt[r.eff]||0)+1; });
 
     var h = '<div class="lsum">'
       + lc("전체", rows.length+"박", "5/7 ~ 5/21")
       + lc("예약 완료", (cnt.booked||0)+(cnt.paid||0)+"곳", "결제 포함", "book")
-      + lc("문의 · 대기", (cnt.asked||0)+(cnt.waiting||0)+"곳", "답을 기다리는 중", "asked")
+      + lc("문의 · 대기", (cnt.asked||0)+(cnt.waiting||0)+(cnt.pending||0)+"곳", "답·확정을 기다리는 중", "asked")
       + lc("미예약", (cnt.none||0)+"곳", "아직 손대지 않음", "none")
       + '</div>';
 
@@ -3229,39 +3514,46 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
         h += '<div class="lcd out"><span class="lcn">'+day+'</span></div>';
         continue;
       }
-      var s = st(r.status), anchor="#lodge-05"+(day<10?"0":"")+day;
-      h += '<a class="lcd '+s.c+'" href="'+anchor+'" title="'+esc(r.city+" · "+s.n)+' · 자세히">'
+      var s = st(r.status), se=st(r.eff), anchor="#lodge-05"+(day<10?"0":"")+day;
+      h += '<a class="lcd '+se.c+'" href="'+anchor+'" title="'+esc(r.city+" · "+se.n)+' · 자세히">'
         + '<span class="lcn">'+day+'</span>'
         + '<span class="lct">'+esc(r.city)+'</span>'
         + '<span class="lcs">'+s.i+' '+s.n+'</span>'
         + (r.name?'<span class="lcm">'+esc(r.name)+'</span>':'')
         + (r.addr?'<span class="lcm" style="color:#A79E86">'+esc(r.addr)+'</span>':'')
+        + (r.b?'<span class="lcm lcbk">🛟 '+st(r.b.status).i+' '+esc(r.b.name)+'</span>':'')
         + '<span class="lcm" style="color:var(--camino-blue)">자세히 →</span>'
         + '</a>';
     }
     h += '</div></div>';
 
-    /* ── 좁은 화면: 세로 카드 ── */
+    /* ── 좁은 화면: 날짜별 카드 (세로로 쌓음 · 잘리는 칸 없음) ── */
     h += '<div class="llist">';
     rows.forEach(function(r){
-      var s = st(r.status);
-      h += '<a class="lrow '+s.c+'" href="#lodge-'+r.iso.slice(5,7)+r.iso.slice(8,10)+'" style="text-decoration:none;color:inherit">'
-        + '<div class="ld"><b>'+md(r.iso)+'</b><span>'+dow(r.iso)+'</span>'
-          + (r.day>0?'<em>DAY '+r.day+'</em>':(r.day===0?'<em>생장</em>':'<em>파리</em>'))+'</div>'
-        + '<div class="li"><b>'+esc(r.city)+'</b>'
-          + (r.name?'<span>'+esc(r.name)+'</span>':'<span class="dim">숙소 미정</span>')
-          + (r.addr?'<small>📍 '+esc(r.addr)+(r.tel?' · '+esc(r.tel):'')+'</small>':'')
-          + (r.memo?'<small>'+esc(r.memo)+'</small>':'')
-          + '</div>'
-        + '<div class="lz"><span class="lst '+s.c+'">'+s.i+' '+s.n+'</span>'
-          + (r.ref?'<code>'+esc(r.ref)+'</code>':'')
-          + (r.by?'<i class="who '+r.by+'">'+r.by.toUpperCase()+'</i>':'')
-          + (r.price?'<em>'+esc(r.price)+'</em>':'')
-          + '<span style="font-size:.66rem;color:var(--camino-blue)">자세히 →</span>'
-          + '</div>'
+      var s = st(r.status), se=st(r.eff);
+      var tag = r.day>0 ? 'DAY '+r.day : (r.day===0 ? 'D0 · 생장' : 'D-1 · 파리');
+      h += '<a class="lcard '+se.c+'" href="#lodge-'+r.iso.slice(5,7)+r.iso.slice(8,10)+'">'
+        + '<div class="lc-top"><b class="lc-date">'+md(r.iso)+'<small>'+dow(r.iso)+'</small></b><em class="lc-day">'+tag+'</em><span class="lst '+s.c+'">'+s.i+' '+s.n+'</span></div>'
+        + '<div class="lc-city">'+esc(r.city)+(r.area&&r.area!==r.city?' <small>'+esc(r.area)+'</small>':'')+'</div>'
+        + (r.name?'<div class="lc-name">'+esc(r.name)+'</div>':'<div class="lc-name dim">숙소 미정</div>')
+        + ((r.price||r.by||r.ref)?'<div class="lc-meta">'
+            + (r.price?'<em>'+(/^\d/.test(String(r.price).trim())?'€':'')+esc(r.price)+'</em>':'')
+            + (r.by?'<i class="who '+r.by+'">'+r.by.toUpperCase()+'</i>':'')
+            + (r.ref?'<code>'+esc(r.ref)+'</code>':'')
+            + '</div>':'')
+        + (r.addr?'<div class="lc-addr">📍 '+esc(r.addr)+'</div>':'')
+        + (r.tel?'<div class="lc-addr">☎ '+esc(r.tel)+'</div>':'')
+        + (r.memo?'<div class="lc-memo">'+esc(r.memo)+'</div>':'')
+        + (r.b?'<div class="lc-bk"><b>🛟 보조 · '+esc(r.b.name)+'</b> <span class="lst '+st(r.b.status).c+'">'+st(r.b.status).i+' '+st(r.b.status).n+'</span>'
+            + (r.b.price?'<span class="lc-bkp">'+(/^\d/.test(String(r.b.price).trim())?'€':'')+esc(r.b.price)+'</span>':'')
+            + (r.b.addr?'<small>📍 '+esc(r.b.addr)+'</small>':'')
+            + (r.b.memo?'<small>'+esc(r.b.memo)+'</small>':'')+'</div>':'')
+        + ckChips(r)
+        + '<div class="lc-go">자세히 · 지도 보기 →</div>'
         + '</a>';
     });
     h += '</div>';
+    h += ckTable(rows);
 
     h += '<div class="lleg">'
       + Object.keys(ST).map(function(k){
@@ -3282,23 +3574,50 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       var d=card.querySelector(".d"); if(!d) return;
       var m=(d.textContent||"").match(/(\d+)\/(\d+)/); if(!m) return;
       var iso="2027-"+(m[1].length<2?"0":"")+m[1]+"-"+(m[2].length<2?"0":"")+m[2];
-      var r=rows.filter(function(x){ return x.iso===iso; })[0]; if(!r||!r.name) return;
+      var r=rows.filter(function(x){ return x.iso===iso; })[0]; if(!r||(!r.name&&!r.b)) return;
       var old=card.querySelector(".stay-bk"); if(old) old.remove();
-      var s=st(r.status), el=document.createElement("div"); el.className="stay-bk "+s.c;
-      el.innerHTML='<b>'+s.i+' '+esc(r.name)+'</b>'+(r.addr?'<span>📍 '+esc(r.addr)+'</span>':'')
+      var s=st(r.status), el=document.createElement("div"); el.className="stay-bk "+st(r.eff).c;
+      el.innerHTML=(r.name?'<b>'+s.i+' '+esc(r.name)+'</b>':'')+(r.addr?'<span>📍 '+esc(r.addr)+'</span>':'')
         +(r.ref?'<span>예약 '+esc(r.ref)+(r.by?' · '+r.by.toUpperCase():'')+'</span>':'')
+        +(r.b?'<span class="bk">🛟 보조 '+st(r.b.status).i+' <b>'+esc(r.b.name)+'</b>'+(r.b.price?' · '+esc(r.b.price):'')+'</span>':'')
         +(r.addr?'<a href="'+mapLink(r)+'" target="_blank" rel="noopener">지도 열기</a> ':'')
         +'<a href="'+anchor(r)+'">숙소 자세히 →</a>';
       card.querySelector("div:last-child").appendChild(el);
     });
     /* DAY n 카드: 출발 숙소(전날 밤) + 도착 숙소(그날 밤) 둘 다 */
+    /* 숙소 절의 날짜 상자(#lodge-MMDD): 예약·대기 중인 숙소가 있으면 그 내용을 맨 위에 두고, 후보 목록·Booking 단추는 접습니다 */
+    rows.forEach(function(r){
+      var box=document.getElementById("lodge-"+r.iso.slice(5,7)+r.iso.slice(8,10)); if(!box||!box.classList.contains("nb")) return;
+      var has = (r.name && r.status!=="none") || r.b;
+      var old=box.querySelector(".nbooked"); if(old) old.remove();
+      var gen=box.querySelector(".ngen");
+      if(!gen){ /* 후보 목록·Booking·지도 단추를 한 덩이로 묶어 접을 수 있게 */
+        gen=document.createElement("details"); gen.className="ngen";
+        var sm=document.createElement("summary"); sm.textContent="다른 후보 · Booking 검색 · 지도에서 보기"; gen.appendChild(sm);
+        var kids=Array.prototype.slice.call(box.children).filter(function(k){ return !k.classList.contains("nh") && !k.classList.contains("nx") && !k.classList.contains("townmap") && !k.classList.contains("booking") && k.tagName!=="FIGURE"; });
+        if(kids.length){ kids.forEach(function(k){ gen.appendChild(k); }); box.appendChild(gen); } else gen=null;
+      }
+      if(gen) gen.open = !has;
+      if(!has) return;
+      var el=document.createElement("div"); el.className="nbooked";
+      var one=function(label,n){ if(!n) return ""; var s=st(n.status);
+        return '<div class="nbk-row '+s.c+'"><span class="lst '+s.c+'">'+s.i+' '+s.n+'</span> <b>'+esc(n.name)+'</b>'
+          +(label?' <small>'+label+'</small>':'')
+          +(n.addr?'<div class="nbk-sub">📍 '+esc(n.addr)+(n.tel?' · '+esc(n.tel):'')+'</div>':'')
+          +'<div class="nbk-sub">'+(n.ref?'예약 '+esc(n.ref)+' · ':'')+(n.by?n.by.toUpperCase()+' · ':'')+(n.price?esc(n.price)+' · ':'')+(n.memo?esc(n.memo):'')+'</div>'
+          +(n.addr?'<a class="nbk-map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n.name+", "+n.addr)+'" target="_blank" rel="noopener">지도 열기</a>':'')
+          +'</div>'; };
+      el.innerHTML = one("", r.name?r:null) + one("🛟 보조 (알베르게 확정되면 취소)", r.b);
+      var nh=box.querySelector(".nh"); if(nh) nh.insertAdjacentElement("afterend", el); else box.prepend(el);
+    });
     var byDay={}; rows.forEach(function(r){ if(r.day!=null) byDay[r.day]=r; });
     var line=function(label,r){
       if(!r) return '';
-      var s=st(r.status);
+      var s=st(r.status), bk=r.b?' <span class="bk">🛟 보조 '+st(r.b.status).i+' '+esc(r.b.name)+'</span>':'';
+      if(!r.name && r.b) return '<div>🛏 <b>'+label+'</b> '+bk+' <a class="dstay-go" href="'+anchor(r)+'">숙소 자세히 →</a></div>';
       if(!r.name) return '<div>🛏 <b>'+label+'</b> <span style="color:#A79E86">'+esc(r.city)+' · 숙소 미정</span> <a class="dstay-go" href="'+anchor(r)+'">후보 보기 →</a></div>';
       return '<div>🛏 <b>'+label+'</b> '+s.i+' '+esc(r.name)+' <small>('+esc(r.city)+')</small>'+(r.addr?' · '+esc(r.addr):'')+(r.tel?' · '+esc(r.tel):'')
-        +(r.addr?' <a href="'+mapLink(r)+'" target="_blank" rel="noopener">지도</a>':'')
+        +(r.addr?' <a href="'+mapLink(r)+'" target="_blank" rel="noopener">지도</a>':'')+bk
         +' <a class="dstay-go" href="'+anchor(r)+'">숙소 자세히 →</a></div>';
     };
     document.querySelectorAll(".dcard[id^='day']").forEach(function(card){
@@ -3306,7 +3625,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       var from=byDay[n-1], to=byDay[n];           /* DAY 1: 출발 5/8 생장 · 도착 5/9 수비리 */
       if(!from && !to) return;
       var old=card.querySelector(".dstay"); if(old) old.remove();
-      var el=document.createElement("div"); el.className="dstay "+(to?st(to.status).c:"none");
+      var el=document.createElement("div"); el.className="dstay "+(to?st(to.eff||to.status).c:"none");
       el.innerHTML=line("출발 숙소 "+(from?md(from.iso):""), from)+line("도착 숙소 "+(to?md(to.iso):""), to);
       card.appendChild(el);                                   /* 카드 맨 끝 (세요 줄 다음) */
     });

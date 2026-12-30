@@ -1093,6 +1093,28 @@
   .effbar b{position:relative;font-weight:800;color:#1F2A37;font-variant-numeric:tabular-nums}
   .effbar.rest{color:var(--ink-soft)}
   /* 12/26 주행 계획 카드 — 주행 바람 다음. 폰 세로 화면 한 장에 3×3 */
+  /* 12/30: 오늘 들를 명소 (v5.1) */
+  .wxspots{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-left:5px solid #1E7A46;border-radius:12px;background:#FFFDF8;padding:10px 12px 10px}
+  .wxspots .sphint{font-size:.68rem;color:#A79E86}
+  .splist{list-style:none;margin:0;padding:0}
+  .sprow{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed #EAE6DC}
+  .sprow:first-child{border-top:0}
+  .sprow.has{cursor:pointer}
+  .spno{flex:0 0 22px;height:22px;border-radius:50%;background:#1E7A46;color:#fff;font-style:normal;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .spbody{min-width:0;flex:1}
+  .spl1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .spk{font-weight:700;font-size:.86rem;color:#1B2430;line-height:1.35}
+  .spkm{color:#A79E86;font-size:.7rem;margin-left:auto}
+  .sptag{font-style:normal;font-size:.66rem;padding:1px 7px;border-radius:999px;background:#EEE9DC;color:#6B604A;white-space:nowrap}
+  .sptag.star{background:#FFF1CC;color:#8A5A12}.sptag.in{background:#E8E1F5;color:#5B3E9E}.sptag.lod{background:#DCE8F7;color:#1E5FB4}.sptag.rest{background:#E3F1E6;color:#1E7A46}.sptag.arr{background:#FBE1E1;color:#A02020}
+  .spo{font-size:.76rem;color:#5B5B57;line-height:1.4;margin-top:1px}
+  .spchev{margin-left:4px;color:#A79E86;font-size:1rem;line-height:1;transition:transform .15s;transform:rotate(90deg)}
+  .sprow.open .spchev{transform:rotate(-90deg)}
+  .spmore{display:none;margin-top:5px;padding:6px 8px;background:#F3F7F3;border-radius:8px;font-size:.74rem;line-height:1.5;color:#2B4A33}
+  .sprow.open .spmore{display:block}
+  .spmore b{color:#1E7A46}
+  .spafter{margin:8px 0 2px;font-size:.72rem;font-weight:700;color:#A02020}
+  @media(min-width:900px){ .splist{columns:2;column-gap:18px} .sprow{break-inside:avoid} }
   .wxplan{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-left:5px solid #7B8794;border-radius:12px;background:#FFFDF8;padding:10px 12px 12px}
   .wxplan.wxp-vh{border-left-color:#B91C1C} .wxplan.wxp-hd{border-left-color:#D97706} .wxplan.wxp-md{border-left-color:#1E5FB4} .wxplan.wxp-ez{border-left-color:#1E7A46} .wxplan.wxp-rs{border-left-color:#7B8794}
   .wxphead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -4236,7 +4258,7 @@
 
 
 <script src="js/camino-ui.js?v=20261107b" defer></script>
-<script src="js/camino-data.js?v=20261230b" defer></script>
+<script src="js/camino-data.js?v=20261230c" defer></script>
 <script src="js/camino-live.js?v=20261130" defer></script>
 <!-- DAY 0 (BIN · JIN) 시험 주행 카드 — 날짜별 상세 카드 맨 앞. 비교하기와 저장소를 함께 씁니다 -->
 <script src="js/camino-shared.js" defer></script>
