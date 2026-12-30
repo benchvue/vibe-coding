@@ -215,7 +215,7 @@ window.addEventListener("resize",function(){ if(cur==="all")drawProfileAll();els
 
 /* ═══ BIN · JIN 실시간 위치 (12/30) — 주행 페이지가 올리는 누적 km 를 위성 지도·고도 그림에 표시
    · 부모 페이지(camino-live.js) 가 postMessage 로 넘겨주면 그걸 쓰고, 없으면 Apps Script 를 직접 15초마다 읽습니다 */
-var PROF=null, LIVE={}, liveLayer=L.layerGroup().addTo(map), liveMk={};
+var PROF=null; window.LIVE={}; var liveLayer=L.layerGroup().addTo(map), liveMk={};
 var WHO={bin:{n:"BIN",c:"#1E5FB4"},jin:{n:"JIN",c:"#C92A2A"}};
 var EXEC="https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec", KEY="camino2027-bin-jin-x7k2m9", STALE=45*60*1000;
 var DAYOFF={}; (function(){ var o=0; ORDER.forEach(function(d){ DAYOFF[d]=o; o+=TR[d].km; }); })();
@@ -246,7 +246,7 @@ function drawLive(){
   profLive();
 }
 function profLive(){            /* 고도 그림 위 세로선 + 이름표 */
-  if(!PROF) return; var svg=document.querySelector("#prof svg"); if(!svg) return;
+  if(!PROF||!window.LIVE) return; var svg=document.querySelector("#prof svg"); if(!svg) return;
   var old=svg.querySelector("g.lv"); if(old) old.remove();
   var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","lv"); var h="";
   ["bin","jin"].forEach(function(w,i){
