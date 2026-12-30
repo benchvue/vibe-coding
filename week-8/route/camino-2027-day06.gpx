@@ -3,122 +3,181 @@
   <metadata>
     <name>Camino day06</name>
   </metadata>
-  <wpt lat="42.2789399" lon="-4.2431500">
-    <name>Albergue de San Nicolás de Puente Fitero</name>
-    <desc>Ermita de San Nicolás, Ermita de San Nicolás de Puente Fitero Â· Tel +39 366 449</desc>
+    <wpt lat="42.2872360" lon="-4.1790710">
+    <name>모스텔라레스 언덕 전망대</name>
+    <desc>순례길과 카스티야 평원을 조망하는 고성 · ★ 전망·사진</desc>
+    <sym>Summit</sym>
+    <cmt>#70 · 순례길과 카스티야 평원을 조망하는 고성 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.2584530" lon="-4.3467850">
+    <name>보아디야 델 카미노 사법 기둥</name>
+    <desc>15C 사법권을 상징하는 석조 기둥 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#71 · 15C 사법권을 상징하는 석조 기둥 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.2633300" lon="-4.3994400">
+    <name>카스티야 수로 17-20 갑문</name>
+    <desc>가장 유명한 수리공학 구조물 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#72 · 가장 유명한 수리공학 구조물 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.2660300" lon="-4.4063200">
+    <name>프로미스타 마을</name>
+    <desc>Frómista</desc>
+    <sym>Flag</sym>
+    <cmt>#73 · Frómista</cmt>
+  </wpt>
+  <wpt lat="42.2683240" lon="-4.4051880">
+    <name>프로미스타 산 페드로 성당</name>
+    <desc>베드로/산 텔모(배)/바오로 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#74 · 베드로/산 텔모(배)/바오로 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.2677000" lon="-4.4060000">
+    <name>산 텔모 광장</name>
+    <desc>산텔모 동상 · ○ 휴식·보급</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#75 · 산텔모 동상 · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.2667280" lon="-4.4069470">
+    <name>프로미스타 산 마르틴 성당</name>
+    <desc>[추천 1 내부] 쌍둥이 종탑의 중세 로마네스크 성당 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#76 · [추천 1 내부] 쌍둥이 종탑의 중세 로마네스크 성당 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.3168110" lon="-4.5425070">
+    <name>산타 마리아 라 블랑카 성당</name>
+    <desc>[추천 2 내부] 성당 외관과 정문을 촬영 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#77 · [추천 2 내부] 성당 외관과 정문을 촬영 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.3372400" lon="-4.6018600">
+    <name>카리온 데 로스 콘데스 마을</name>
+    <desc>Carrión de los Condes · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#78 · Carrión de los Condes · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.3373790" lon="-4.6015280">
+    <name>산타 마리아 델 카미노 성당</name>
+    <desc>100처녀와 황소머리가 조각 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#79 · 100처녀와 황소머리가 조각 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3382610" lon="-4.6033950">
+    <name>산티아고 성당</name>
+    <desc>정문 상단의 부조 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#80 · 정문 상단의 부조 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3402690" lon="-4.6110570">
+    <name>산 소일로 수도원 (호텔)</name>
+    <desc>아치형 구조물과 기둥에 묶인 예수 상 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#81 · 아치형 구조물과 기둥에 묶인 예수 상 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3291700" lon="-4.8038000">
+    <name>칼사디야 데 라 쿠에사 마을</name>
+    <desc>Calzadilla de la Cueza · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#82 · Calzadilla de la Cueza · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.3708000" lon="-4.9999050">
+    <name>푸엔테 성모 예배당</name>
+    <desc>작은 예배당과 돌다리 구경 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#83 · 작은 예배당과 돌다리 구경 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3707400" lon="-5.0301700">
+    <name>사아군 마을</name>
+    <desc>Sahagún · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#84 · Sahagún · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.3704250" lon="-5.0262020">
+    <name>★ 우리 숙소 · Hostal San Juan · Av. de la Constitución 103, Sahagún</name>
+    <desc>Hostal San Juan · 숙소(Day 6)</desc>
     <sym>Lodging</sym>
-    <cmt>Ermita de San Nicolás, Ermita de San Nicolás de Puente Fitero Â· Tel +39 366 449</cmt>
+    <cmt>#85 · Hostal San Juan · 숙소(Day 6)</cmt>
+  </wpt>
+  <wpt lat="42.3709290" lon="-5.0325400">
+    <name>산 티르소 성당</name>
+    <desc>로마네스크 양식의 정문 · 선택 (식사전후)</desc>
+    <sym>Church</sym>
+    <cmt>#86 · 로마네스크 양식의 정문 · 선택 (식사전후)</cmt>
+  </wpt>
+  <wpt lat="42.3710490" lon="-5.0331540">
+    <name>산 베니토 아치/왕립 수도원</name>
+    <desc>거대한 수도원 유적지 · 선택 (식사전후)</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#87 · 거대한 수도원 유적지 · 선택 (식사전후)</cmt>
+  </wpt>
+<wpt lat="42.2789399" lon="-4.2431500">
+    <name>Albergue de San Nicolás de Puente Fitero</name>
+    <desc>Ermita de San Nicolás, Ermita de San Nicolás de Puente Fitero · Tel +39 366 449</desc>
+    <sym>Lodging</sym>
+    <cmt>Ermita de San Nicolás, Ermita de San Nicolás de Puente Fitero · Tel +39 366 449</cmt>
   </wpt>
   <wpt lat="42.2603191" lon="-4.3482214">
     <name>Juntos Albergue de Peregrinos</name>
-    <desc>c/ Mayor 7, Boadilla del Camino Â· Tel +34 682 181 175</desc>
+    <desc>c/ Mayor 7, Boadilla del Camino · Tel +34 682 181 175</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Mayor 7, Boadilla del Camino Â· Tel +34 682 181 175</cmt>
+    <cmt>c/ Mayor 7, Boadilla del Camino · Tel +34 682 181 175</cmt>
   </wpt>
   <wpt lat="42.2671665" lon="-4.4071030">
     <name>Albergue municipal de Frómista</name>
-    <desc>Pl. San Martin, Frómista Â· Tel +34 979 811 089</desc>
+    <desc>Pl. San Martin, Frómista · Tel +34 979 811 089</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. San Martin, Frómista Â· Tel +34 979 811 089</cmt>
+    <cmt>Pl. San Martin, Frómista · Tel +34 979 811 089</cmt>
   </wpt>
   <wpt lat="42.3163382" lon="-4.5428049">
     <name>Albergue de peregrinos Casa del Peregrino</name>
-    <desc>Pl. Del Peregrino, Villacázar de Sirga Â· Tel +34 979 888 041</desc>
+    <desc>Pl. Del Peregrino, Villacázar de Sirga · Tel +34 979 888 041</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Del Peregrino, Villacázar de Sirga Â· Tel +34 979 888 041</cmt>
+    <cmt>Pl. Del Peregrino, Villacázar de Sirga · Tel +34 979 888 041</cmt>
   </wpt>
   <wpt lat="42.3369041" lon="-4.5987863">
     <name>Albergue Monasterio de Santa Clara</name>
-    <desc>c/ de Santa Clara 1, Carrión de los Condes Â· Tel +34 979 880 837</desc>
+    <desc>c/ de Santa Clara 1, Carrión de los Condes · Tel +34 979 880 837</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Santa Clara 1, Carrión de los Condes Â· Tel +34 979 880 837</cmt>
+    <cmt>c/ de Santa Clara 1, Carrión de los Condes · Tel +34 979 880 837</cmt>
   </wpt>
   <wpt lat="42.3292045" lon="-4.8022505">
     <name>Albergue Los Canarios</name>
-    <desc>C. Mayor 2, Calzadilla de la Cueza Â· Tel +34 659 976 894</desc>
+    <desc>C. Mayor 2, Calzadilla de la Cueza · Tel +34 659 976 894</desc>
     <sym>Lodging</sym>
-    <cmt>C. Mayor 2, Calzadilla de la Cueza Â· Tel +34 659 976 894</cmt>
+    <cmt>C. Mayor 2, Calzadilla de la Cueza · Tel +34 659 976 894</cmt>
   </wpt>
   <wpt lat="42.3532378" lon="-4.8656915">
     <name>Albergue El Palomar</name>
-    <desc>c/ Ronda de Abajo, Ledigos Â· Tel +34 979 883 605</desc>
+    <desc>c/ Ronda de Abajo, Ledigos · Tel +34 979 883 605</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Ronda de Abajo, Ledigos Â· Tel +34 979 883 605</cmt>
+    <cmt>c/ Ronda de Abajo, Ledigos · Tel +34 979 883 605</cmt>
   </wpt>
   <wpt lat="42.3604993" lon="-4.9250327">
     <name>Albergue-hostal Moratinos</name>
-    <desc>C. Real 12, Moratinos Â· Tel +34 979 061 466</desc>
+    <desc>C. Real 12, Moratinos · Tel +34 979 061 466</desc>
     <sym>Lodging</sym>
-    <cmt>C. Real 12, Moratinos Â· Tel +34 979 061 466</cmt>
+    <cmt>C. Real 12, Moratinos · Tel +34 979 061 466</cmt>
   </wpt>
   <wpt lat="42.3719842" lon="-5.0245778">
     <name>Albergue Viatoris</name>
-    <desc>Travesía El Arco, 25, Sahagún Â· Tel +34 987 780 975</desc>
+    <desc>Travesía El Arco, 25, Sahagún · Tel +34 987 780 975</desc>
     <sym>Lodging</sym>
-    <cmt>Travesía El Arco, 25, Sahagún Â· Tel +34 987 780 975</cmt>
+    <cmt>Travesía El Arco, 25, Sahagún · Tel +34 987 780 975</cmt>
   </wpt>
   <wpt lat="42.3718787" lon="-5.0254762">
     <name>Albergue Domus Viatoris</name>
-    <desc>Ctra. Sahagún-Arrinondas s/n, Sahagún Â· Tel +34 987 782 141</desc>
+    <desc>Ctra. Sahagún-Arrinondas s/n, Sahagún · Tel +34 987 782 141</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. Sahagún-Arrinondas s/n, Sahagún Â· Tel +34 987 782 141</cmt>
+    <cmt>Ctra. Sahagún-Arrinondas s/n, Sahagún · Tel +34 987 782 141</cmt>
   </wpt>
   <wpt lat="42.3706278" lon="-5.0334585">
     <name>Albergue Madres Benedictinas</name>
-    <desc>Monastery de Santa Cruz c/Antonio Nicolas 40, Sahagún Â· Tel +34 650 696 023</desc>
+    <desc>Monastery de Santa Cruz c/Antonio Nicolas 40, Sahagún · Tel +34 650 696 023</desc>
     <sym>Lodging</sym>
-    <cmt>Monastery de Santa Cruz c/Antonio Nicolas 40, Sahagún Â· Tel +34 650 696 023</cmt>
+    <cmt>Monastery de Santa Cruz c/Antonio Nicolas 40, Sahagún · Tel +34 650 696 023</cmt>
   </wpt>
-  <wpt lat="42.2887872" lon="-4.1353196">
-    <name>Iglesia de Santo Domingo, Castrojeriz</name>
-    <desc>카스트로헤리스 산토 도밍고 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>카스트로헤리스 산토 도밍고 성당</cmt>
-  </wpt>
-  <wpt lat="42.2872315" lon="-4.1792945">
-    <name>Mirador del Alto de Mostelares</name>
-    <desc>모스텔라레스 언덕 전망대</desc>
-    <sym>Summit</sym>
-    <type>photo</type>
-    <cmt>모스텔라레스 언덕 전망대</cmt>
-  </wpt>
-  <wpt lat="42.2667542" lon="-4.4067933">
-    <name>Iglesia de San Martin de Fromista</name>
-    <desc>프로미스타 산 마르틴 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>프로미스타 산 마르틴 성당</cmt>
-  </wpt>
-  <wpt lat="42.3374784" lon="-4.6016471">
-    <name>Iglesia de Santa Maria del Camino, Carrion</name>
-    <desc>산타 마리아 델 카미노 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산타 마리아 델 카미노 성당</cmt>
-  </wpt>
-  <wpt lat="42.3406431" lon="-4.6110967">
-    <name>Monasterio de San Zoilo</name>
-    <desc>산 소일로 수도원</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 소일로 수도원</cmt>
-  </wpt>
-  <wpt lat="42.3708207" lon="-4.9999132">
-    <name>Ermita de la Virgen del Puente</name>
-    <desc>푸엔테 성모 예배당 · 순례길 중간지점</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>푸엔테 성모 예배당 · 순례길 중간지점</cmt>
-  </wpt>
-  <wpt lat="42.3709297" lon="-5.0335682">
-    <name>Arco de San Benito, Sahagun</name>
-    <desc>산 베니토 아치</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>산 베니토 아치</cmt>
-  </wpt>
-    <wpt lat="42.290019" lon="-4.145218"><name>Fuente de San Juan</name><desc>식수대 · 길 위 · 0.3 km</desc><sym>Water</sym></wpt>
+  <wpt lat="42.290019" lon="-4.145218"><name>Fuente de San Juan</name><desc>식수대 · 길 위 · 0.3 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.281378" lon="-4.226383"><name>Fuente El Piojo</name><desc>식수대 · 길 위 · 7.3 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.285477" lon="-4.254951"><name>식수대</name><desc>식수대 · 왼쪽 35 m · 10.4 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.287264" lon="-4.260141"><name>식수대</name><desc>식수대 · 길 위 · 10.9 km</desc><sym>Water</sym></wpt>
@@ -146,22 +205,7 @@
   <wpt lat="42.370690" lon="-5.023580"><name>식수대</name><desc>식수대 · 길 위 · 81.7 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.370666" lon="-5.027872"><name>Asturcon</name><desc>카페 · 길 위 · 82.1 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.370787" lon="-5.028961"><name>식수대</name><desc>식수대 · 길 위 · 82.2 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.287240" lon="-4.179070"><name>Alto de Mostelares</name><desc>모스텔라레스 고개 전망</desc><sym>Summit</sym></wpt>
-  <wpt lat="42.286884" lon="-4.185091"><name>El otro Mirador</name><desc>메세타 평원을 보는 서쪽 전망대</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.268330" lon="-4.405200"><name>Iglesia de San Pedro de Frómista</name><desc>프로미스타 산 페드로 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.267000" lon="-4.406000"><name>Canal de Castilla</name><desc>카스티야 수로 갑문</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.267700" lon="-4.406000"><name>Plaza de San Telmo</name><desc>산 텔모 광장</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.266030" lon="-4.406320"><name>Frómista</name><desc>프로미스타 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.267300" lon="-4.406900"><name>Iglesia de San Martín de Frómista</name><desc>프로미스타 산 마르틴 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.337240" lon="-4.601860"><name>Carrión de los Condes</name><desc>카리온 데 로스 콘데스 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.337460" lon="-4.601670"><name>Iglesia de Santa María del Camino</name><desc>산타 마리아 델 카미노 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.341000" lon="-4.606500"><name>Monasterio de San Zoilo</name><desc>산 소일로 수도원</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.329170" lon="-4.803800"><name>Calzadilla de la Cueza</name><desc>칼사디야 데 라 쿠에사 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.370800" lon="-4.999900"><name>Ermita de la Virgen del Puente</name><desc>사아군 입구 성모 경당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.370740" lon="-5.030170"><name>Sahagún</name><desc>사아군 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.372940" lon="-5.030090"><name>Arco de San Benito</name><desc>사아군 산 베니토 아치</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.371900" lon="-5.032000"><name>Oficina de Turismo de Sahagún</name><desc>옛 삼위일체 성당의 관광안내소</desc><sym>Museum</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day06</name>
     <trkseg>
       <trkpt lat="42.2893000" lon="-4.1419000">

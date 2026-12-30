@@ -3,147 +3,181 @@
   <metadata>
     <name>Camino day02</name>
   </metadata>
- <wpt lat="42.9011586" lon="-1.5419241">
-    <name>Albergue de peregrinos de Larrasoaña</name>
-    <desc>C. San Nicolás, Larrasoaña Â· Tel +34 626 718 417</desc>
+   <wpt lat="42.8785290" lon="-1.5661160">
+    <name>라 파라다 데 수리아인</name>
+    <desc>커피와 간단한 식사 · ○ 휴식·보급</desc>
+    <sym>Restaurant</sym>
+    <cmt>#13 · 커피와 간단한 식사 · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.8361320" lon="-1.6038240">
+    <name>트리니다드 데 아레의 아치형 다리</name>
+    <desc>아치형 석조 구조 사진 촬영 명소 · ★ 전망·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#14 · 아치형 석조 구조 사진 촬영 명소 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.8209940" lon="-1.6380620">
+    <name>막달레나 다리</name>
+    <desc>순례자 모습의 성 야고보상 · ★ 전망·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#15 · 순례자 모습의 성 야고보상 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.8211240" lon="-1.6425960">
+    <name>팜플로나 프랑스문/성벽</name>
+    <desc>구시가지 성벽에 남아 있는 역사적 성문 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#16 · 구시가지 성벽에 남아 있는 역사적 성문 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8175200" lon="-1.6454400">
+    <name>팜플로나 시내</name>
+    <desc>Pamplona</desc>
+    <sym>Flag</sym>
+    <cmt>#17 · Pamplona</cmt>
+  </wpt>
+  <wpt lat="42.8194050" lon="-1.6412260">
+    <name>팜플로나 대성당</name>
+    <desc>[추천 1 내부] 나바라 왕국의 역사적인 고딕 대성당 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#18 · [추천 1 내부] 나바라 왕국의 역사적인 고딕 대성당 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.8174750" lon="-1.6432480">
+    <name>카페 이루냐 (헤밍웨이)</name>
+    <desc>헤밍웨이의 단골 카페 · ○ 휴식·보급</desc>
+    <sym>Restaurant</sym>
+    <cmt>#19 · 헤밍웨이의 단골 카페 · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.8185530" lon="-1.6443870">
+    <name>팜플로나 시청</name>
+    <desc>투우축제거리 (산 페르민) 개막 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#20 · 투우축제거리 (산 페르민) 개막 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8179990" lon="-1.6449260">
+    <name>산 사투르니노 성당</name>
+    <desc>도시 방어를 위한 요새 역할 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#21 · 도시 방어를 위한 요새 역할 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.7358770" lon="-1.7425560">
+    <name>용서의 언덕</name>
+    <desc>순례자 조형물 · ★ 전망·사진</desc>
+    <sym>Summit</sym>
+    <cmt>#22 · 순례자 조형물 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.6722280" lon="-1.7615040">
+    <name>산타 마리아 데 에우나테 성당</name>
+    <desc>신비로운 중세건축물로 33개의 아치 회랑 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#23 · 신비로운 중세건축물로 33개의 아치 회랑 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6721700" lon="-1.8142600">
+    <name>푸엔테 라 레이나 마을</name>
+    <desc>Puente la Reina · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#24 · Puente la Reina · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.6731590" lon="-1.8107150">
+    <name>크루시피호 성당</name>
+    <desc>십자가상 성당 · 선택 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#25 · 십자가상 성당 · 선택 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.6711220" lon="-1.8187950">
+    <name>여왕의 다리</name>
+    <desc>로마시대 다리, 6개의 아치 · ★ 전망·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#26 · 로마시대 다리, 6개의 아치 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.6694200" lon="-2.0293000">
+    <name>에스테야 마을</name>
+    <desc>Estella · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#27 · Estella · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.6696950" lon="-2.0252110">
+    <name>산토 세풀크로(성무덤) 성당</name>
+    <desc>정문 상단 예수의 수난,죽음,부활의 조각 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#28 · 정문 상단 예수의 수난,죽음,부활의 조각 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6689000" lon="-2.0292460">
+    <name>산 페드로 데 라 루아 성당</name>
+    <desc>[추천 2 내부] 독특한 회랑의 로마네스크 성당 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#29 · [추천 2 내부] 독특한 회랑의 로마네스크 성당 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.6727000" lon="-2.0323000">
+    <name>★ 우리 숙소 · Casa Daniela Apartamentos · C. Calderería 13, Estella</name>
+    <desc>CASA DANIELA APARTAMENTOS · 숙소(Day 2) · ⚠ 좌표 확인 필요</desc>
     <sym>Lodging</sym>
-    <cmt>C. San Nicolás, Larrasoaña Â· Tel +34 626 718 417</cmt>
+    <cmt>#30 · CASA DANIELA APARTAMENTOS · 숙소(Day 2) · ⚠ 좌표 확인 필요</cmt>
+  </wpt>
+<wpt lat="42.9011586" lon="-1.5419241">
+    <name>Albergue de peregrinos de Larrasoaña</name>
+    <desc>C. San Nicolás, Larrasoaña · Tel +34 626 718 417</desc>
+    <sym>Lodging</sym>
+    <cmt>C. San Nicolás, Larrasoaña · Tel +34 626 718 417</cmt>
   </wpt>
  <wpt lat="42.8560368" lon="-1.5814938">
     <name>Albergue parroquial de Zabaldika</name>
-    <desc>C. San Esteban de arriba 8, Zabaldika Â· Tel +34 948 330 918</desc>
+    <desc>C. San Esteban de arriba 8, Zabaldika · Tel +34 948 330 918</desc>
     <sym>Lodging</sym>
-    <cmt>C. San Esteban de arriba 8, Zabaldika Â· Tel +34 948 330 918</cmt>
+    <cmt>C. San Esteban de arriba 8, Zabaldika · Tel +34 948 330 918</cmt>
   </wpt>
  <wpt lat="42.8320157" lon="-1.6060374">
     <name>Iraipe Albergue de Villava</name>
-    <desc>C. Pedro de Atarrabia 17 (Trasera), Villava Â· Tel +34 948 517 731</desc>
+    <desc>C. Pedro de Atarrabia 17 (Trasera), Villava · Tel +34 948 517 731</desc>
     <sym>Lodging</sym>
-    <cmt>C. Pedro de Atarrabia 17 (Trasera), Villava Â· Tel +34 948 517 731</cmt>
-  </wpt>
- <wpt lat="42.8198625" lon="-1.6408159">
-    <name>Catedral de Santa Maria la Real, Pamplona</name>
-    <desc>팜플로나 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>팜플로나 대성당</cmt>
-  </wpt>
- <wpt lat="42.8174311" lon="-1.6432970">
-    <name>Cafe Iruna</name>
-    <desc>카페 이루냐 (헤밍웨이)</desc>
-    <sym>Restaurant</sym>
-    <type>photo</type>
-    <cmt>카페 이루냐 (헤밍웨이)</cmt>
-  </wpt>
- <wpt lat="42.8184148" lon="-1.6441697">
-    <name>Ayuntamiento de Pamplona</name>
-    <cmt>팜플로나 시청 · 산 페르민 개막</cmt>
-    <desc>팜플로나 시청 · 산 페르민 개막</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-  </wpt>
- <wpt lat="42.8121347" lon="-1.6493171">
-    <name>Ciudadela de Pamplona</name>
-    <desc>팜플로나 요새</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>팜플로나 요새</cmt>
+    <cmt>C. Pedro de Atarrabia 17 (Trasera), Villava · Tel +34 948 517 731</cmt>
   </wpt>
  <wpt lat="42.7885429" lon="-1.6744112">
     <name>Albergue de la Orden de Malta</name>
-    <desc>Encomienda Sanjuanist, Cizur Menor Â· Tel +34 616 651 330</desc>
+    <desc>Encomienda Sanjuanist, Cizur Menor · Tel +34 616 651 330</desc>
     <sym>Lodging</sym>
-    <cmt>Encomienda Sanjuanist, Cizur Menor Â· Tel +34 616 651 330</cmt>
-  </wpt>
- <wpt lat="42.7358582" lon="-1.7426490">
-    <name>Monumento al Peregrino, Alto del Perdon</name>
-    <desc>용서의 언덕 순례자 조형물</desc>
-    <sym>Summit</sym>
-    <type>photo</type>
-    <cmt>용서의 언덕 순례자 조형물</cmt>
+    <cmt>Encomienda Sanjuanist, Cizur Menor · Tel +34 616 651 330</cmt>
   </wpt>
  <wpt lat="42.6734404" lon="-1.8103114">
     <name>Albergue de los Padres Reparadores</name>
-    <desc>c/ Crucifijo 1 (Seminario), Puente la Reina Â· Tel +34 663 615 795</desc>
+    <desc>c/ Crucifijo 1 (Seminario), Puente la Reina · Tel +34 663 615 795</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Crucifijo 1 (Seminario), Puente la Reina Â· Tel +34 663 615 795</cmt>
-  </wpt>
- <wpt lat="42.6731287" lon="-1.8107319">
-    <name>Iglesia del Crucifijo</name>
-    <desc>십자가상 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>십자가상 성당</cmt>
-  </wpt>
- <wpt lat="42.6711209" lon="-1.8187637">
-    <name>Puente Romanico de Puente la Reina</name>
-    <desc>중세 순례자 다리 (여왕의 다리)</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>중세 순례자 다리 (여왕의 다리)</cmt>
+    <cmt>c/ Crucifijo 1 (Seminario), Puente la Reina · Tel +34 663 615 795</cmt>
   </wpt>
  <wpt lat="42.6688492" lon="-1.8631406">
     <name>Albergue El Cantero</name>
-    <desc>c/Esperanza 2, Maneru Â· Tel +34 948 342 142</desc>
+    <desc>c/Esperanza 2, Maneru · Tel +34 948 342 142</desc>
     <sym>Lodging</sym>
-    <cmt>c/Esperanza 2, Maneru Â· Tel +34 948 342 142</cmt>
-  </wpt>
- <wpt lat="42.6722820" lon="-1.9458650">
-    <name>Jose Ramon</name>
-    <desc>c/ Mayor 40, Lorca Â· Tel +34 948 541 190</desc>
-    <sym>Scenic Area</sym>
-    <cmt>c/ Mayor 40, Lorca Â· Tel +34 948 541 190</cmt>
+    <cmt>c/Esperanza 2, Maneru · Tel +34 948 342 142</cmt>
   </wpt>
  <wpt lat="42.6596087" lon="-1.9924481">
     <name>Albergue Etxeurdina</name>
-    <desc>C. Río Iranzu 3, Villatuerta Â· Tel +34 621 267 282</desc>
+    <desc>C. Río Iranzu 3, Villatuerta · Tel +34 621 267 282</desc>
     <sym>Lodging</sym>
-    <cmt>C. Río Iranzu 3, Villatuerta Â· Tel +34 621 267 282</cmt>
-  </wpt>
- <wpt lat="42.6591220" lon="-1.9926885">
-    <name>La Casa Mágica</name>
-    <desc>c/ Rebote 5, Villatuerta Â· Tel +34 948 439 689</desc>
-    <sym>Scenic Area</sym>
-    <cmt>c/ Rebote 5, Villatuerta Â· Tel +34 948 439 689</cmt>
+    <cmt>C. Río Iranzu 3, Villatuerta · Tel +34 621 267 282</cmt>
   </wpt>
  <wpt lat="42.6586799" lon="-1.9933334">
     <name>Casa Rural 643 km</name>
-    <desc>Pl. Rebote 3, Villatuerta Â· Tel +34 615 003 690</desc>
+    <desc>Pl. Rebote 3, Villatuerta · Tel +34 615 003 690</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Rebote 3, Villatuerta Â· Tel +34 615 003 690</cmt>
+    <cmt>Pl. Rebote 3, Villatuerta · Tel +34 615 003 690</cmt>
   </wpt>
  <wpt lat="42.6687734" lon="-2.0235118">
     <name>Albergue La Hostería Curtidores</name>
-    <desc>C. Curtidores 43, Estella Â· Tel +34 948 550 070</desc>
+    <desc>C. Curtidores 43, Estella · Tel +34 948 550 070</desc>
     <sym>Lodging</sym>
-    <cmt>C. Curtidores 43, Estella Â· Tel +34 948 550 070</cmt>
+    <cmt>C. Curtidores 43, Estella · Tel +34 948 550 070</cmt>
   </wpt>
  <wpt lat="42.6708976" lon="-2.0253137">
     <name>Albergue Anfas</name>
-    <desc>C. Cordeleros 7, Estella Â· Tel +34 639 011 688</desc>
+    <desc>C. Cordeleros 7, Estella · Tel +34 639 011 688</desc>
     <sym>Lodging</sym>
-    <cmt>C. Cordeleros 7, Estella Â· Tel +34 639 011 688</cmt>
-  </wpt>
- <wpt lat="42.6697222" lon="-2.0252778">
-    <name>Iglesia del Santo Sepulcro, Estella</name>
-    <desc>산토 세풀크로 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산토 세풀크로 성당</cmt>
+    <cmt>C. Cordeleros 7, Estella · Tel +34 639 011 688</cmt>
   </wpt>
  <wpt lat="42.6719917" lon="-2.0281766">
     <name>Albergue San Miguel</name>
-    <desc>Mercado Viejo 18, Estella Â· Tel +34 654 480 239</desc>
+    <desc>Mercado Viejo 18, Estella · Tel +34 654 480 239</desc>
     <sym>Lodging</sym>
-    <cmt>Mercado Viejo 18, Estella Â· Tel +34 654 480 239</cmt>
+    <cmt>Mercado Viejo 18, Estella · Tel +34 654 480 239</cmt>
   </wpt>
- <wpt lat="42.6656559" lon="-2.0315724">
-    <name>Capuchinos Rocamador</name>
-    <desc>c/ Rocamador 6, Estella Â· Tel +34 948 550 549</desc>
-    <sym>Scenic Area</sym>
-    <cmt>c/ Rocamador 6, Estella Â· Tel +34 948 550 549</cmt>
-  </wpt>
-  <wpt lat="42.929102" lon="-1.502597"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
+ <wpt lat="42.929102" lon="-1.502597"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.911128" lon="-1.517194"><name>식수대</name><desc>식수대 · 길 위 · 2.7 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.907868" lon="-1.524897"><name>식수대</name><desc>식수대 · 길 위 · 3.5 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.859410" lon="-1.575347"><name>화장실</name><desc>화장실 · 길 위 · 11.6 km</desc><sym>Toilet</sym></wpt>
@@ -197,21 +231,8 @@
   <wpt lat="42.669539" lon="-2.023770"><name>화장실</name><desc>화장실 · 길 위 · 65.5 km</desc><sym>Toilet</sym></wpt>
   <wpt lat="42.669415" lon="-2.029190"><name>Parranda</name><desc>바 · 길 위 · 66.0 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.879580" lon="-1.564770"><name>La Parada de Zuriain</name><desc>수리아인의 카페·바 · 정확한 매장 위치 확인 필요</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.836300" lon="-1.604300"><name>Puente de la Trinidad de Arre</name><desc>트리니다드 데 아레의 아치형 다리</desc><sym>Bridge</sym></wpt>
-  <wpt lat="42.820012" lon="-1.640827"><name>Catedral de Santa María la Real</name><desc>팜플로나 대성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.821800" lon="-1.641700"><name>Portal de Francia</name><desc>팜플로나 구시가지의 프랑스문</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.818560" lon="-1.644390"><name>Ayuntamiento de Pamplona</name><desc>팜플로나 시청·산페르민 축제 장소</desc><sym>Scenic Area</sym></wpt>
   <wpt lat="42.817480" lon="-1.643250"><name>Café Iruña</name><desc>팜플로나의 카페 이루냐</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.817520" lon="-1.645440"><name>Pamplona</name><desc>팜플로나 시내</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.811880" lon="-1.649600"><name>Ciudadela de Pamplona</name><desc>팜플로나 요새</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.786456" lon="-1.677217"><name>Cizur Menor</name><desc>시수르 메노르 마을 · 정확한 매장 위치 확인 필요</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.735707" lon="-1.742548"><name>Alto del Perdón</name><desc>용서의 언덕 순례자 조형물 · 경로에서 약 1450m 떨어짐; 방문 시 경로 확인</desc><sym>Summit</sym></wpt>
-  <wpt lat="42.673412" lon="-1.809656"><name>Iglesia del Crucifijo</name><desc>십자가상 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.672170" lon="-1.814260"><name>Puente la Reina</name><desc>푸엔테 라 레이나 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.671346" lon="-1.818841"><name>Puente de la Reina</name><desc>푸엔테 라 레이나의 중세 석조 다리</desc><sym>Bridge</sym></wpt>
-  <wpt lat="42.669919" lon="-2.025331"><name>Iglesia del Santo Sepulcro</name><desc>에스테야 성묘 성당의 조각 정문</desc><sym>Church</sym></wpt>
-  <wpt lat="42.669420" lon="-2.029300"><name>Estella</name><desc>에스테야 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day02</name>
     <trkseg>
       <trkpt lat="42.9298200" lon="-1.5028600">

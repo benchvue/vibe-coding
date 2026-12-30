@@ -3,115 +3,151 @@
   <metadata>
     <name>Camino day09</name>
   </metadata>
-  <wpt lat="42.5786476" lon="-5.6388101">
-    <name>Albergue Municipal Don Antonino y Doña Cinia</name>
-    <desc>Av. Padre Eustoquio 16, La Virgen del Camino Â· Tel +34 615 217 335</desc>
+    <wpt lat="42.6020800" lon="-5.5822460">
+    <name>산 마르코스 수도원</name>
+    <desc>정면외관과 순례자 동상 촬영 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#99 · 정면외관과 순례자 동상 촬영 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.5800870" lon="-5.6412840">
+    <name>라 비르헨 델 카미노 성모 성당</name>
+    <desc>[추천 2 내부] 청동 사도 12인과 성모상 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#100 · [추천 2 내부] 청동 사도 12인과 성모상 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.5689000" lon="-5.6830000">
+    <name>발베르데 성당 종탑의 황새 둥지</name>
+    <desc>종탑의 황새 둥지 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#101 · 종탑의 황새 둥지 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4946400" lon="-5.8092700">
+    <name>산 마르틴 델 카미노 마을</name>
+    <desc>San Martín del Camino</desc>
+    <sym>Flag</sym>
+    <cmt>#102 · San Martín del Camino</cmt>
+  </wpt>
+  <wpt lat="42.4640360" lon="-5.8793510">
+    <name>오르비고 다리 (명예로운 통행)</name>
+    <desc>돈 수에로 기념비 · △ 정차·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#103 · 돈 수에로 기념비 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4636960" lon="-5.8811930">
+    <name>돈 수레도바</name>
+    <desc>오르비고 다리 Best spot · ○ 휴식·보급</desc>
+    <sym>Restaurant</sym>
+    <cmt>#104 · 오르비고 다리 Best spot · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.4539660" lon="-5.9999300">
+    <name>산토 토리비오 십자가</name>
+    <desc>Crucero de Santo Toribio · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#105 · Crucero de Santo Toribio · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4543900" lon="-6.0528800">
+    <name>아스토르가 시내</name>
+    <desc>Astorga · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#106 · Astorga · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.4541830" lon="-6.0529830">
+    <name>아스토르가 시청사 종탑</name>
+    <desc>마라가토 전통 복장을 한 인형 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#107 · 마라가토 전통 복장을 한 인형 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4578140" lon="-6.0558940">
+    <name>가우디 궁전</name>
+    <desc>가우디가 설계한 동화 속 궁전 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#108 · 가우디가 설계한 동화 속 궁전 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4580490" lon="-6.0568340">
+    <name>아스토르가 산타 마리아 대성당</name>
+    <desc>[추천 1 내부] 가스파르 베세라의 르네상스 대제단화 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#109 · [추천 1 내부] 가스파르 베세라의 르네상스 대제단화 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.4562500" lon="-6.1656800">
+    <name>라바날 델 카미노 마을</name>
+    <desc>Rabanal del Camino · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#110 · Rabanal del Camino · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.4568000" lon="-6.1668000">
+    <name>산 살바도르 델 몬테 이라고 베네딕도 수도원</name>
+    <desc>나는 산티아고 신부다의 인영균 신부 · △ 정차·사진 · ⚠ 좌표 확인 필요</desc>
+    <sym>Church</sym>
+    <cmt>#111 · 나는 산티아고 신부다의 인영균 신부 · △ 정차·사진 · ⚠ 좌표 확인 필요</cmt>
+  </wpt>
+  <wpt lat="42.4913960" lon="-6.3426680">
+    <name>★ 우리 숙소 · Albergue La Posada del Druida · C. Real, Foncebadón</name>
+    <desc>La Posada del Druida · 숙소(Day 9)</desc>
     <sym>Lodging</sym>
-    <cmt>Av. Padre Eustoquio 16, La Virgen del Camino Â· Tel +34 615 217 335</cmt>
+    <cmt>#112 · La Posada del Druida · 숙소(Day 9)</cmt>
+  </wpt>
+<wpt lat="42.5786476" lon="-5.6388101">
+    <name>Albergue Municipal Don Antonino y Doña Cinia</name>
+    <desc>Av. Padre Eustoquio 16, La Virgen del Camino · Tel +34 615 217 335</desc>
+    <sym>Lodging</sym>
+    <cmt>Av. Padre Eustoquio 16, La Virgen del Camino · Tel +34 615 217 335</cmt>
   </wpt>
   <wpt lat="42.5711076" lon="-5.6782143">
     <name>Albergue La Casa del Camino</name>
-    <desc>Camino El Jano 2, Valverde de la Virgen Â· Tel +34 649 645 820</desc>
+    <desc>Camino El Jano 2, Valverde de la Virgen · Tel +34 649 645 820</desc>
     <sym>Lodging</sym>
-    <cmt>Camino El Jano 2, Valverde de la Virgen Â· Tel +34 649 645 820</cmt>
+    <cmt>Camino El Jano 2, Valverde de la Virgen · Tel +34 649 645 820</cmt>
   </wpt>
   <wpt lat="42.5195462" lon="-5.7653365">
     <name>Albergue de peregrinos de Villadangosdel Páramo</name>
-    <desc>Ctra. De Léon, Villadangos del Páramo Â· Tel +34 987 394 624</desc>
+    <desc>Ctra. De Léon, Villadangos del Páramo · Tel +34 987 394 624</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. De Léon, Villadangos del Páramo Â· Tel +34 987 394 624</cmt>
-  </wpt>
-  <wpt lat="42.4952667" lon="-5.8087214">
-    <name>Municipal San Martín del Camino</name>
-    <desc>Ctra. De Astorga s/n, San Martin del Camino Â· Tel +34 676 020 388</desc>
-    <sym>Scenic Area</sym>
-    <cmt>Ctra. De Astorga s/n, San Martin del Camino Â· Tel +34 676 020 388</cmt>
+    <cmt>Ctra. De Léon, Villadangos del Páramo · Tel +34 987 394 624</cmt>
   </wpt>
   <wpt lat="42.4635320" lon="-5.8837234">
     <name>Albergue parroquial Karl Leisner</name>
-    <desc>c/ Álvarez Vega 32, Hospital de Orbigo Â· Tel +34 987 388 444</desc>
+    <desc>c/ Álvarez Vega 32, Hospital de Orbigo · Tel +34 987 388 444</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Álvarez Vega 32, Hospital de Orbigo Â· Tel +34 987 388 444</cmt>
+    <cmt>c/ Álvarez Vega 32, Hospital de Orbigo · Tel +34 987 388 444</cmt>
   </wpt>
   <wpt lat="42.4528797" lon="-6.0512613">
     <name>Albergue de peregrinos Siervas de María</name>
-    <desc>Pl. San Francisco 3, Astorga Â· Tel +34 987 616 034</desc>
+    <desc>Pl. San Francisco 3, Astorga · Tel +34 987 616 034</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. San Francisco 3, Astorga Â· Tel +34 987 616 034</cmt>
+    <cmt>Pl. San Francisco 3, Astorga · Tel +34 987 616 034</cmt>
   </wpt>
   <wpt lat="42.4558843" lon="-6.1586073">
     <name>Albergue La Bohème</name>
-    <desc>C. El Pozo 11, Santa Catalina de Somoza Â· Tel +34 722 233 486</desc>
+    <desc>C. El Pozo 11, Santa Catalina de Somoza · Tel +34 722 233 486</desc>
     <sym>Lodging</sym>
-    <cmt>C. El Pozo 11, Santa Catalina de Somoza Â· Tel +34 722 233 486</cmt>
+    <cmt>C. El Pozo 11, Santa Catalina de Somoza · Tel +34 722 233 486</cmt>
   </wpt>
   <wpt lat="42.4813290" lon="-6.2811231">
     <name>Albergue La Senda</name>
-    <desc>c/ Real s/n, Rabanal del Camino Â· Tel +34 620 542 247</desc>
+    <desc>c/ Real s/n, Rabanal del Camino · Tel +34 620 542 247</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Real s/n, Rabanal del Camino Â· Tel +34 620 542 247</cmt>
+    <cmt>c/ Real s/n, Rabanal del Camino · Tel +34 620 542 247</cmt>
   </wpt>
   <wpt lat="42.4807331" lon="-6.2840861">
     <name>Albergue municipal de Rabanal del Camino</name>
-    <desc>Pl. Jerónimo Morán, Rabanal del Camino Â· Tel +34 678 433 962</desc>
+    <desc>Pl. Jerónimo Morán, Rabanal del Camino · Tel +34 678 433 962</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Jerónimo Morán, Rabanal del Camino Â· Tel +34 678 433 962</cmt>
+    <cmt>Pl. Jerónimo Morán, Rabanal del Camino · Tel +34 678 433 962</cmt>
   </wpt>
   <wpt lat="42.4806410" lon="-6.2844890">
     <name>Albergue Nuestra Señora del Pilar</name>
-    <desc>Plaza de Jerónimo Morán, Rabanal del Camino Â· Tel +34 616 089 942</desc>
+    <desc>Plaza de Jerónimo Morán, Rabanal del Camino · Tel +34 616 089 942</desc>
     <sym>Lodging</sym>
-    <cmt>Plaza de Jerónimo Morán, Rabanal del Camino Â· Tel +34 616 089 942</cmt>
+    <cmt>Plaza de Jerónimo Morán, Rabanal del Camino · Tel +34 616 089 942</cmt>
   </wpt>
   <wpt lat="42.4819160" lon="-6.2846296">
     <name>Refugio Gaucelmo</name>
-    <desc>Pl. Julián Campo 4, Rabanal del Camino Â· Tel +34 987 631 751</desc>
+    <desc>Pl. Julián Campo 4, Rabanal del Camino · Tel +34 987 631 751</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Julián Campo 4, Rabanal del Camino Â· Tel +34 987 631 751</cmt>
+    <cmt>Pl. Julián Campo 4, Rabanal del Camino · Tel +34 987 631 751</cmt>
   </wpt>
-  <wpt lat="42.5994383" lon="-5.5671632">
-    <name>Catedral de Santa Maria de Leon</name>
-    <desc>레온 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>레온 대성당</cmt>
-  </wpt>
-  <wpt lat="42.6007680" lon="-5.5707940">
-    <name>Real Colegiata de San Isidoro de Leon</name>
-    <desc>산 이시도로 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 이시도로 성당</cmt>
-  </wpt>
-  <wpt lat="42.4636342" lon="-5.8769366">
-    <name>Puente de Orbigo</name>
-    <desc>오르비고 다리 (명예로운 통행)</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>오르비고 다리 (명예로운 통행)</cmt>
-  </wpt>
-  <wpt lat="42.4539591" lon="-5.9999185">
-    <name>Crucero de Santo Toribio</name>
-    <desc>산토 토리비오 십자가</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>산토 토리비오 십자가</cmt>
-  </wpt>
-  <wpt lat="42.4578316" lon="-6.0559407">
-    <name>Palacio de Gaudi, Astorga</name>
-    <desc>가우디 궁전</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>가우디 궁전</cmt>
-  </wpt>
-  <wpt lat="42.4576744" lon="-6.0573515">
-    <name>Catedral de Santa Maria de Astorga</name>
-    <desc>아스토르가 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>아스토르가 대성당</cmt>
-  </wpt>
-    <wpt lat="42.598651" lon="-5.568416"><name>Confiterías León</name><desc>카페 · Su-Th 08:30-21:00 · 길 위 · 0.2 km</desc><sym>Bar</sym></wpt>
+  <wpt lat="42.598651" lon="-5.568416"><name>Confiterías León</name><desc>카페 · Su-Th 08:30-21:00 · 길 위 · 0.2 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.598999" lon="-5.569482"><name>La Hermita</name><desc>바 · 길 위 · 0.5 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.599223" lon="-5.570204"><name>식수대</name><desc>식수대 · 길 위 · 0.5 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.601417" lon="-5.570664"><name>Montañés</name><desc>바 · 길 위 · 0.8 km</desc><sym>Bar</sym></wpt>
@@ -163,17 +199,7 @@
   <wpt lat="42.455507" lon="-6.161928"><name>식수대</name><desc>식수대 · 길 위 · 58.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.462442" lon="-6.206646"><name>식수대</name><desc>식수대 · 왼쪽 35 m · 61.9 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.462653" lon="-6.208421"><name>식수대</name><desc>식수대 · 길 위 · 62.0 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.580000" lon="-5.641500"><name>Basílica de la Virgen del Camino</name><desc>라 비르헨 델 카미노 성모 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.568900" lon="-5.683000"><name>Iglesia de Valverde de la Virgen</name><desc>발베르데 성당 종탑의 황새 둥지</desc><sym>Church</sym></wpt>
-  <wpt lat="42.494640" lon="-5.809270"><name>San Martín del Camino</name><desc>산 마르틴 델 카미노 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.463980" lon="-5.877860"><name>Puente de Órbigo</name><desc>오르비고강의 파소 온로소 다리</desc><sym>Bridge</sym></wpt>
-  <wpt lat="42.453970" lon="-5.999930"><name>Crucero de Santo Toribio</name><desc>산토 토리비오 십자가</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.454390" lon="-6.052880"><name>Astorga</name><desc>아스토르가 시내</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.454330" lon="-6.052990"><name>Ayuntamiento de Astorga</name><desc>아스토르가 시청사 종탑</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.457820" lon="-6.055940"><name>Palacio de Gaudí de Astorga</name><desc>가우디 주교궁</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.458100" lon="-6.056000"><name>Catedral de Santa María de Astorga</name><desc>아스토르가 대성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.456250" lon="-6.165680"><name>Rabanal del Camino</name><desc>라바날 델 카미노 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day09</name>
     <trkseg>
       <trkpt lat="42.5980500" lon="-5.5703500">

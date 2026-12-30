@@ -5,62 +5,83 @@
  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
  xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" 
  creator="BRouter-1.7.10" version="1.1">
- <wpt lat="43.1636575" lon="-1.2343243">
-    <name>Porte Saint-Jacques</name>
-    <desc>순례자의 문 (생 자크)</desc>
+   <wpt lat="43.1636260" lon="-1.2343260">
+    <name>순례자의 문 (생 자크)</name>
+    <desc>성 야고보의 다른 이름 · △ 정차·사진</desc>
     <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>순례자의 문 (생 자크)</cmt>
+    <cmt>#4 · 성 야고보의 다른 이름 · △ 정차·사진</cmt>
   </wpt>
- <wpt lat="43.1088098" lon="-1.2392207">
-    <name>Refuge Orisson</name>
-    <desc>오리손 산장 · 해발 792 m</desc>
+  <wpt lat="43.1087780" lon="-1.2392610">
+    <name>오리손 산장</name>
+    <desc>오리손 산장 · 해발 792 m · ○ 휴식·보급</desc>
     <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>오리손 산장 · 해발 792 m</cmt>
+    <cmt>#5 · 오리손 산장 · 해발 792 m · ○ 휴식·보급</cmt>
   </wpt>
- <wpt lat="43.0103220" lon="-1.3193480">
-    <name>Albergue de Roncesvalles</name>
-    <desc>Roncesvalles Â· Tel +34 9 48 76 00 00</desc>
-    <sym>Lodging</sym>
-    <cmt>Roncesvalles Â· Tel +34 9 48 76 00 00</cmt>
+  <wpt lat="43.0614030" lon="-1.2680520">
+    <name>푸드트럭</name>
+    <desc>상시 영업하는 곳은 아님 · △ 정차·사진</desc>
+    <sym>Shop</sym>
+    <cmt>#6 · 상시 영업하는 곳은 아님 · △ 정차·사진</cmt>
   </wpt>
- <wpt lat="43.0098976" lon="-1.3194849">
-    <name>Real Colegiata de Santa Maria de Roncesvalles</name>
-    <desc>산타 마리아 왕립 성당</desc>
+  <wpt lat="43.0097200" lon="-1.3197400">
+    <name>론세스바예스 마을</name>
+    <desc>Roncesvalles · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#7 · Roncesvalles · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="43.0095290" lon="-1.3198440">
+    <name>산타 마리아 왕립 성당</name>
+    <desc>[추천 1 내부] 나바라 왕실이 건립한 고딕 성당 · 내부관람</desc>
     <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산타 마리아 왕립 성당</cmt>
+    <cmt>#8 · [추천 1 내부] 나바라 왕실이 건립한 고딕 성당 · 내부관람</cmt>
   </wpt>
- <wpt lat="42.9297946" lon="-1.5036260">
-    <name>Río Rio Arga Ibaia</name>
-    <desc>c/ Puenta de la Rabia 7, Zubiri Â· Tel +34 948 304 243</desc>
+  <wpt lat="42.9907300" lon="-1.3349600">
+    <name>오스탈 부르게테 (헤밍웨이)</name>
+    <desc>태양은 다시 떠오른다의 배경 여관 · △ 정차·사진</desc>
     <sym>Scenic Area</sym>
-    <cmt>c/ Puenta de la Rabia 7, Zubiri Â· Tel +34 948 304 243</cmt>
+    <cmt>#9 · 태양은 다시 떠오른다의 배경 여관 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.9316520" lon="-1.5049770">
+    <name>수비리 마을</name>
+    <desc>Zubiri · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#10 · Zubiri · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.9298620" lon="-1.5033420">
+    <name>광견병 전설 라비아 다리</name>
+    <desc>광견병을 낫게 한다는 전설의 다리 · ★ 전망·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#11 · 광견병을 낫게 한다는 전설의 다리 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.9354450" lon="-1.5129850">
+    <name>★ 우리 숙소 · Cabañas Agotzenea · Usetxi (Zubiri)</name>
+    <desc>Cabañas Agotzenea · 숙소(Day 1)</desc>
+    <sym>Lodging</sym>
+    <cmt>#12 · Cabañas Agotzenea · 숙소(Day 1)</cmt>
+  </wpt>
+<wpt lat="43.0103220" lon="-1.3193480">
+    <name>Albergue de Roncesvalles</name>
+    <desc>Roncesvalles · Tel +34 9 48 76 00 00</desc>
+    <sym>Lodging</sym>
+    <cmt>Roncesvalles · Tel +34 9 48 76 00 00</cmt>
   </wpt>
  <wpt lat="42.9301351" lon="-1.5040518">
     <name>Albergue Zalldiko</name>
-    <desc>c/ Puenta de la Rabia 1, Zubiri Â· Tel +34 609 736 420</desc>
+    <desc>c/ Puenta de la Rabia 1, Zubiri · Tel +34 609 736 420</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Puenta de la Rabia 1, Zubiri Â· Tel +34 609 736 420</cmt>
+    <cmt>c/ Puenta de la Rabia 1, Zubiri · Tel +34 609 736 420</cmt>
   </wpt>
  <wpt lat="42.9316087" lon="-1.5045145">
     <name>Albergue municipal de peregrinos de Zubiri</name>
-    <desc>Av. De Zubiri, Zubiri Â· Tel +34 628 324 186</desc>
+    <desc>Av. De Zubiri, Zubiri · Tel +34 628 324 186</desc>
     <sym>Lodging</sym>
-    <cmt>Av. De Zubiri, Zubiri Â· Tel +34 628 324 186</cmt>
-  </wpt>
- <wpt lat="42.9306930" lon="-1.5044230">
-    <name>El Palo de Avellano</name>
-    <desc>Av. de Roncesvalles 16, Zubiri Â· Tel +34 666 499 175</desc>
-    <sym>Scenic Area</sym>
-    <cmt>Av. de Roncesvalles 16, Zubiri Â· Tel +34 666 499 175</cmt>
+    <cmt>Av. De Zubiri, Zubiri · Tel +34 628 324 186</cmt>
   </wpt>
  <wpt lat="42.9311520" lon="-1.5042022">
     <name>Albergue Segunda Etapa</name>
-    <desc>Av. de Roncesvalles 22, Zubiri Â· Tel +34 697 186 560</desc>
+    <desc>Av. de Roncesvalles 22, Zubiri · Tel +34 697 186 560</desc>
     <sym>Lodging</sym>
-    <cmt>Av. de Roncesvalles 22, Zubiri Â· Tel +34 697 186 560</cmt>
+    <cmt>Av. de Roncesvalles 22, Zubiri · Tel +34 697 186 560</cmt>
   </wpt>
    <wpt lat="43.161834" lon="-1.238972"><name>식수대</name><desc>식수대 · 왼쪽 15 m · 0.2 km</desc><sym>Water</sym></wpt>
   <wpt lat="43.162484" lon="-1.239268"><name>Café des Remparts</name><desc>카페 · 길 위 · 0.2 km</desc><sym>Bar</sym></wpt>
@@ -81,17 +102,11 @@
   <wpt lat="42.930164" lon="-1.502427"><name>식수대</name><desc>식수대 · 길 위 · 59.6 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.930177" lon="-1.504382"><name>Cafe del Camino</name><desc>카페 · 길 위 · 59.8 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.930293" lon="-1.504381"><name>Fuente del agua del batueco</name><desc>식수대 · 길 위 · 59.8 km</desc><sym>Water</sym></wpt>
-  <wpt lat="43.163657" lon="-1.234324"><name>Porte Saint-Jacques</name><desc>순례자의 문·성 야고보 문</desc><sym>Scenic Area</sym></wpt>
   <wpt lat="43.110962" lon="-1.238540"><name>Refuge Orisson</name><desc>오리손 산장</desc><sym>Lodging</sym></wpt>
   <wpt lat="43.061403" lon="-1.268052"><name>Food Truck</name><desc>피레네 산길의 푸드트럭</desc><sym>Bar</sym></wpt>
-  <wpt lat="43.009720" lon="-1.319740"><name>Roncesvalles</name><desc>론세스바예스 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="43.009898" lon="-1.319485"><name>Real Colegiata de Santa María de Roncesvalles</name><desc>론세스바예스 산타 마리아 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.993811" lon="-1.329630"><name>Food Mart</name><desc>부르게테의 식료품점</desc><sym>Shop</sym></wpt>
   <wpt lat="42.990730" lon="-1.334960"><name>Hostal Burguete</name><desc>부르게테의 역사적인 숙소</desc><sym>Lodging</sym></wpt>
   <wpt lat="42.941730" lon="-1.470640"><name>Foodtruck de Fermín Paularena, Alto de Erro</name><desc>에로 고개 푸드트럭 · 정확한 매장 위치 확인 필요</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.931652" lon="-1.504977"><name>Zubiri</name><desc>수비리 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.929860" lon="-1.503340"><name>Puente de la Rabia</name><desc>광견병 전설이 전해지는 라비아 다리</desc><sym>Bridge</sym></wpt>
-<trk>
+  <trk>
   <name>brouter_trekking_0</name>
   <trkseg>
    <trkpt lon="-1.238128" lat="43.163163"><ele>163.5</ele></trkpt>

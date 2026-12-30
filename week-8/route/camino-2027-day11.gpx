@@ -3,11 +3,71 @@
   <metadata>
     <name>camino-day11-bike-tmp</name>
   </metadata>
-  <wpt lat="42.6707200" lon="-6.9808380">
-    <name>Albergue Las Herrerias</name>
-    <desc>C. Iglesia 1, Las Herrerías Â· Tel +34 654 353 940</desc>
+    <wpt lat="42.7077000" lon="-7.0430000">
+    <name>갈리시아 경계석</name>
+    <desc>아름다운 산악 풍경을 배경으로 사진 촬영 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#127 · 아름다운 산악 풍경을 배경으로 사진 촬영 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.7080300" lon="-7.0450400">
+    <name>오 세브레이로 마을</name>
+    <desc>O Cebreiro · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#128 · O Cebreiro · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.7079370" lon="-7.0432880">
+    <name>왕립 산타 마리아 성당</name>
+    <desc>[추천 1 내부] 성배 기적의 성작·성반 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#129 · [추천 1 내부] 성배 기적의 성작·성반 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.7079150" lon="-7.0441190">
+    <name>파요사스 (Pallozas) 전통 원형가옥</name>
+    <desc>전통 초가지붕 가옥 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#130 · 전통 초가지붕 가옥 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6986470" lon="-7.0837310">
+    <name>산 로케 언덕 순례자 동상</name>
+    <desc>바람을 이겨내는 순례자의 전통적인 모습 · ★ 전망·사진</desc>
+    <sym>Summit</sym>
+    <cmt>#131 · 바람을 이겨내는 순례자의 전통적인 모습 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.7385400" lon="-7.2739500">
+    <name>트리아카스텔라 마을</name>
+    <desc>Triacastela · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#132 · Triacastela · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.7321250" lon="-7.3254950">
+    <name>사모스 수도원</name>
+    <desc>[추천 2 내부] 수도원 안뜰의 대회장 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#133 · [추천 2 내부] 수도원 안뜰의 대회장 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.7331850" lon="-7.3248650">
+    <name>사모스 사이프러스 경당</name>
+    <desc>27m의 거대한 사이프러스 나무 · △ 정차·사진 · ⚠ 좌표 확인 필요</desc>
+    <sym>Church</sym>
+    <cmt>#134 · 27m의 거대한 사이프러스 나무 · △ 정차·사진 · ⚠ 좌표 확인 필요</cmt>
+  </wpt>
+  <wpt lat="42.7749000" lon="-7.4088500">
+    <name>사리아 마을</name>
+    <desc>Sarria · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#135 · Sarria · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.7752830" lon="-7.4089940">
+    <name>★ 우리 숙소 · Baixo a Lúa Rooming · Rúa do Peregrino 37, Sarria</name>
+    <desc>Baixo a Lua Rooming · 숙소(Day 11)</desc>
     <sym>Lodging</sym>
-    <cmt>C. Iglesia 1, Las Herrerías Â· Tel +34 654 353 940</cmt>
+    <cmt>#136 · Baixo a Lua Rooming · 숙소(Day 11)</cmt>
+  </wpt>
+<wpt lat="42.6707200" lon="-6.9808380">
+    <name>Albergue Las Herrerias</name>
+    <desc>C. Iglesia 1, Las Herrerías · Tel +34 654 353 940</desc>
+    <sym>Lodging</sym>
+    <cmt>C. Iglesia 1, Las Herrerías · Tel +34 654 353 940</cmt>
   </wpt>
   <wpt lat="42.7077691" lon="-7.0460810">
     <name>Xunta Albergue de peregrinos de O Cebreiro</name>
@@ -17,111 +77,83 @@
   </wpt>
   <wpt lat="42.7048635" lon="-7.0985583">
     <name>Xunta Albergue de peregrinos de Hospital da Condesa</name>
-    <desc>Hospital da Condesa, Hospital da Condesa Â· Tel +34 982 161 336</desc>
+    <desc>Hospital da Condesa, Hospital da Condesa · Tel +34 982 161 336</desc>
     <sym>Lodging</sym>
-    <cmt>Hospital da Condesa, Hospital da Condesa Â· Tel +34 982 161 336</cmt>
+    <cmt>Hospital da Condesa, Hospital da Condesa · Tel +34 982 161 336</cmt>
   </wpt>
   <wpt lat="42.7441000" lon="-7.2045600">
     <name>Albergue Fillobal</name>
-    <desc>Fillobal, Fillobal Â· Tel +34 666 826 414</desc>
+    <desc>Fillobal, Fillobal · Tel +34 666 826 414</desc>
     <sym>Lodging</sym>
-    <cmt>Fillobal, Fillobal Â· Tel +34 666 826 414</cmt>
+    <cmt>Fillobal, Fillobal · Tel +34 666 826 414</cmt>
   </wpt>
   <wpt lat="42.7552880" lon="-7.2354060">
     <name>Xunta Albergue de peregrinos de Triavastela</name>
-    <desc>Rúa do Peregrino s/n, Triacastela Â· Tel +34 982 548 087</desc>
+    <desc>Rúa do Peregrino s/n, Triacastela · Tel +34 982 548 087</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa do Peregrino s/n, Triacastela Â· Tel +34 982 548 087</cmt>
+    <cmt>Rúa do Peregrino s/n, Triacastela · Tel +34 982 548 087</cmt>
   </wpt>
   <wpt lat="42.7736580" lon="-7.3553600">
     <name>Xunta albergue Calvor</name>
-    <desc>Calvor, Calvor Â· Tel +34 660 396 812</desc>
+    <desc>Calvor, Calvor · Tel +34 660 396 812</desc>
     <sym>Lodging</sym>
-    <cmt>Calvor, Calvor Â· Tel +34 660 396 812</cmt>
+    <cmt>Calvor, Calvor · Tel +34 660 396 812</cmt>
   </wpt>
   <wpt lat="42.7757200" lon="-7.4042110">
     <name>Albergue Pension A Pedra</name>
-    <desc>c/ Vigo de Sarria 19, Sarria Â· Tel +34 652 517 199</desc>
+    <desc>c/ Vigo de Sarria 19, Sarria · Tel +34 652 517 199</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Vigo de Sarria 19, Sarria Â· Tel +34 652 517 199</cmt>
+    <cmt>c/ Vigo de Sarria 19, Sarria · Tel +34 652 517 199</cmt>
   </wpt>
   <wpt lat="42.7758051" lon="-7.4052930">
     <name>Albergue Oasis</name>
-    <desc>Camino a Trriacastela 12, Sarria Â· Tel +34 982 535 516</desc>
+    <desc>Camino a Trriacastela 12, Sarria · Tel +34 982 535 516</desc>
     <sym>Lodging</sym>
-    <cmt>Camino a Trriacastela 12, Sarria Â· Tel +34 982 535 516</cmt>
+    <cmt>Camino a Trriacastela 12, Sarria · Tel +34 982 535 516</cmt>
   </wpt>
   <wpt lat="42.7764433" lon="-7.4072011">
     <name>Albergue Alma do Camiño</name>
-    <desc>Rúa Calvo Sotelo 199, Sarria Â· Tel +34 629 822 036</desc>
+    <desc>Rúa Calvo Sotelo 199, Sarria · Tel +34 629 822 036</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa Calvo Sotelo 199, Sarria Â· Tel +34 629 822 036</cmt>
+    <cmt>Rúa Calvo Sotelo 199, Sarria · Tel +34 629 822 036</cmt>
   </wpt>
   <wpt lat="42.7753473" lon="-7.4075624">
     <name>Albergue Barullo</name>
-    <desc>Pl. Galicia 40, Sarria Â· Tel +34 698 108 755</desc>
+    <desc>Pl. Galicia 40, Sarria · Tel +34 698 108 755</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Galicia 40, Sarria Â· Tel +34 698 108 755</cmt>
+    <cmt>Pl. Galicia 40, Sarria · Tel +34 698 108 755</cmt>
   </wpt>
   <wpt lat="42.7768391" lon="-7.4132053">
     <name>Albergue Casa Peltre</name>
-    <desc>C. Escalinata Maior 10, Sarria Â· Tel +34 606 226 067</desc>
+    <desc>C. Escalinata Maior 10, Sarria · Tel +34 606 226 067</desc>
     <sym>Lodging</sym>
-    <cmt>C. Escalinata Maior 10, Sarria Â· Tel +34 606 226 067</cmt>
+    <cmt>C. Escalinata Maior 10, Sarria · Tel +34 606 226 067</cmt>
   </wpt>
   <wpt lat="42.7758262" lon="-7.4112087">
     <name>Albergue pension Puente Ribeira</name>
-    <desc>Rúa do Peregrino 23, Sarria Â· Tel +34 982 876 789</desc>
+    <desc>Rúa do Peregrino 23, Sarria · Tel +34 982 876 789</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa do Peregrino 23, Sarria Â· Tel +34 982 876 789</cmt>
+    <cmt>Rúa do Peregrino 23, Sarria · Tel +34 982 876 789</cmt>
   </wpt>
   <wpt lat="42.7748356" lon="-7.4090467">
     <name>Albergue Credencial</name>
-    <desc>Rúa do Peregrino 50, Sarria Â· Tel +34 982 876 455</desc>
+    <desc>Rúa do Peregrino 50, Sarria · Tel +34 982 876 455</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa do Peregrino 50, Sarria Â· Tel +34 982 876 455</cmt>
+    <cmt>Rúa do Peregrino 50, Sarria · Tel +34 982 876 455</cmt>
   </wpt>
   <wpt lat="42.7774982" lon="-7.4135768">
     <name>Xunta Albergue municipal de peregrinos de Sarria</name>
-    <desc>Rúa Maior 79, Sarria Â· Tel +34 660 396 813</desc>
+    <desc>Rúa Maior 79, Sarria · Tel +34 660 396 813</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa Maior 79, Sarria Â· Tel +34 660 396 813</cmt>
+    <cmt>Rúa Maior 79, Sarria · Tel +34 660 396 813</cmt>
   </wpt>
   <wpt lat="42.7770354" lon="-7.4140328">
     <name>Albergue Mayor</name>
-    <desc>Rúa Maior esq. Pedreiras 1, Sarria Â· Tel +34 680 110 003</desc>
+    <desc>Rúa Maior esq. Pedreiras 1, Sarria · Tel +34 680 110 003</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa Maior esq. Pedreiras 1, Sarria Â· Tel +34 680 110 003</cmt>
+    <cmt>Rúa Maior esq. Pedreiras 1, Sarria · Tel +34 680 110 003</cmt>
   </wpt>
-  <wpt lat="42.7079294" lon="-7.0434051">
-    <name>Iglesia de Santa Maria la Real, O Cebreiro</name>
-    <desc>오 세브레이로 왕립 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>오 세브레이로 왕립 성당</cmt>
-  </wpt>
-  <wpt lat="42.7078239" lon="-7.0433632">
-    <name>Busto de Elias Valina Sampedro</name>
-    <desc>엘리아스 발리냐 신부 흉상 (노란 화살표)</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>엘리아스 발리냐 신부 흉상 (노란 화살표)</cmt>
-  </wpt>
-  <wpt lat="42.6985162" lon="-7.0842458">
-    <name>Monumento ao Peregrino, Alto de San Roque</name>
-    <desc>산 로케 언덕 순례자 동상</desc>
-    <sym>Summit</sym>
-    <type>photo</type>
-    <cmt>산 로케 언덕 순례자 동상</cmt>
-  </wpt>
-  <wpt lat="42.7320022" lon="-7.3261720">
-    <name>Monasterio de Samos</name>
-    <desc>사모스 수도원</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>사모스 수도원</cmt>
-  </wpt>
-    <wpt lat="42.664607" lon="-6.945456"><name>Fuente de La Carcel</name><desc>식수대 · 왼쪽 40 m · 0.0 km</desc><sym>Water</sym></wpt>
+  <wpt lat="42.664607" lon="-6.945456"><name>Fuente de La Carcel</name><desc>식수대 · 왼쪽 40 m · 0.0 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.665345" lon="-6.946559"><name>Bar Refugio del Cazador</name><desc>카페 · 길 위 · 0.1 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.665319" lon="-6.947675"><name>Bar Galicia</name><desc>바 · 길 위 · 0.2 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.671930" lon="-6.964446"><name>Café Bar Omega</name><desc>카페 · 오른쪽 15 m · 2.0 km</desc><sym>Bar</sym></wpt>
@@ -139,18 +171,8 @@
   <wpt lat="42.775730" lon="-7.404498"><name>식수대</name><desc>식수대 · 길 위 · 61.8 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.775936" lon="-7.406458"><name>Adarve</name><desc>카페 · 길 위 · 62.0 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.774823" lon="-7.408092"><name>식수대</name><desc>식수대 · 길 위 · 62.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.707700" lon="-7.043000"><name>Galicia boundary marker</name><desc>갈리시아 경계석</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.708030" lon="-7.045040"><name>O Cebreiro</name><desc>오 세브레이로 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.707800" lon="-7.044700"><name>Igrexa de Santa María a Real do Cebreiro</name><desc>오 세브레이로 왕립 산타 마리아 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.707800" lon="-7.044600"><name>Busto de Elías Valiña</name><desc>노란 화살표를 보급한 엘리아스 발리냐 신부 흉상</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.707900" lon="-7.045500"><name>Pallozas de O Cebreiro</name><desc>오 세브레이로의 전통 초가지붕 가옥</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.698889" lon="-7.084056"><name>Alto de San Roque</name><desc>산 로케 고개의 순례자 청동상</desc><sym>Summit</sym></wpt>
   <wpt lat="42.712300" lon="-7.126100"><name>Alto do Poio</name><desc>포이오 고개 카페·바</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.738540" lon="-7.273950"><name>Triacastela</name><desc>트리아카스텔라 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.731500" lon="-7.336500"><name>Mirador de Samos</name><desc>사모스 수도원 전망 지점 · 경로에서 약 3545m 떨어짐; 방문 시 경로 확인</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.731400" lon="-7.325700"><name>Mosteiro de San Xulián de Samos</name><desc>사모스 수도원 · 경로에서 약 2713m 떨어짐; 방문 시 경로 확인</desc><sym>Church</sym></wpt>
-  <wpt lat="42.774900" lon="-7.408850"><name>Sarria</name><desc>사리아 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>camino-day11-bike-tmp</name>
     <trkseg>
       <trkpt lat="42.6649300" lon="-6.9451100">

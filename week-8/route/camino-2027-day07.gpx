@@ -3,107 +3,109 @@
   <metadata>
     <name>Camino day07</name>
   </metadata>
-  <wpt lat="42.3863870" lon="-5.1465427">
-    <name>Albergue parroquial Casa Rectoral</name>
-    <desc>c/ Santa Rita 11, Bercianos del Real Camino Â· Tel +34 692 858 498</desc>
+    <wpt lat="42.3687690" lon="-5.0363240">
+    <name>세아강 칸토 다리</name>
+    <desc>역사적인 순례길 다리 · △ 정차·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#88 · 역사적인 순례길 다리 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3874210" lon="-5.1254800">
+    <name>페랄레스 은총의 성모 성당</name>
+    <desc>소박한 벽돌 건축과 종탑 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#89 · 소박한 벽돌 건축과 종탑 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4387500" lon="-5.2538500">
+    <name>엘 부르고 라네로 마을</name>
+    <desc>El Burgo Ranero · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#90 · El Burgo Ranero · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.4989400" lon="-5.4174600">
+    <name>만시야 데 라스 물라스 마을</name>
+    <desc>Mansilla de las Mulas · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#91 · Mansilla de las Mulas · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.5980500" lon="-5.5703500">
+    <name>레온 시내</name>
+    <desc>León · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#92 · León · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.5950140" lon="-5.5689510">
+    <name>누에스트라 세뇨라 델 메르카도 성당</name>
+    <desc>[추천 2 내부] 로마네스크 양식의제단뒤 반원형 아치 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#93 · [추천 2 내부] 로마네스크 양식의제단뒤 반원형 아치 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.5986000" lon="-5.5654000">
+    <name>★ 우리 숙소 · Inn Boutique León · C. Panaderos 24, León</name>
+    <desc>Inn Boutique León · 숙소(Day 7,8) · ⚠ 좌표 확인 필요</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Santa Rita 11, Bercianos del Real Camino Â· Tel +34 692 858 498</cmt>
+    <cmt>#94 · Inn Boutique León · 숙소(Day 7,8) · ⚠ 좌표 확인 필요</cmt>
+  </wpt>
+<wpt lat="42.3863870" lon="-5.1465427">
+    <name>Albergue parroquial Casa Rectoral</name>
+    <desc>c/ Santa Rita 11, Bercianos del Real Camino · Tel +34 692 858 498</desc>
+    <sym>Lodging</sym>
+    <cmt>c/ Santa Rita 11, Bercianos del Real Camino · Tel +34 692 858 498</cmt>
   </wpt>
   <wpt lat="42.4233871" lon="-5.2186162">
     <name>Albergue de peregrinos Domenico Laffi</name>
-    <desc>Pl. Mayor, El Burgo Ranero Â· Tel +34 987 330 023</desc>
+    <desc>Pl. Mayor, El Burgo Ranero · Tel +34 987 330 023</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Mayor, El Burgo Ranero Â· Tel +34 987 330 023</cmt>
+    <cmt>Pl. Mayor, El Burgo Ranero · Tel +34 987 330 023</cmt>
   </wpt>
   <wpt lat="42.4747840" lon="-5.3536583">
     <name>Albergue municipal de Reliegos</name>
-    <desc>C. La Escuela 24, Reliegos Â· Tel +34 622 189 781</desc>
+    <desc>C. La Escuela 24, Reliegos · Tel +34 622 189 781</desc>
     <sym>Lodging</sym>
-    <cmt>C. La Escuela 24, Reliegos Â· Tel +34 622 189 781</cmt>
+    <cmt>C. La Escuela 24, Reliegos · Tel +34 622 189 781</cmt>
   </wpt>
   <wpt lat="42.4992834" lon="-5.4124325">
     <name>Albergue municipal de Mansilla de las Mulas</name>
-    <desc>Avenida Picos de Europa, s/n, Mansilla de las Mulas Â· Tel +34 604 090 221</desc>
+    <desc>Avenida Picos de Europa, s/n, Mansilla de las Mulas · Tel +34 604 090 221</desc>
     <sym>Lodging</sym>
-    <cmt>Avenida Picos de Europa, s/n, Mansilla de las Mulas Â· Tel +34 604 090 221</cmt>
+    <cmt>Avenida Picos de Europa, s/n, Mansilla de las Mulas · Tel +34 604 090 221</cmt>
   </wpt>
   <wpt lat="42.5442600" lon="-5.4553570">
     <name>Hostal El Delfin Verde</name>
-    <desc>Calle Carretera General, 601, nº15, Puente Villarente Â· Tel +34 987 312 065</desc>
+    <desc>Calle Carretera General, 601, nº15, Puente Villarente · Tel +34 987 312 065</desc>
     <sym>Lodging</sym>
-    <cmt>Calle Carretera General, 601, nº15, Puente Villarente Â· Tel +34 987 312 065</cmt>
+    <cmt>Calle Carretera General, 601, nº15, Puente Villarente · Tel +34 987 312 065</cmt>
   </wpt>
   <wpt lat="42.5785040" lon="-5.5502927">
     <name>Albergue Santo Tomás de Canterbury</name>
-    <desc>Av de La Lastra 53 bajo, León Â· Tel +34 987 392 626</desc>
+    <desc>Av de La Lastra 53 bajo, León · Tel +34 987 392 626</desc>
     <sym>Lodging</sym>
-    <cmt>Av de La Lastra 53 bajo, León Â· Tel +34 987 392 626</cmt>
-  </wpt>
-  <wpt lat="42.5867916" lon="-5.5585856">
-    <name>Check in León</name>
-    <desc>Av Alcalde Miguel Castaños 88, León Â· Tel +34 987 498 793</desc>
-    <sym>Scenic Area</sym>
-    <cmt>Av Alcalde Miguel Castaños 88, León Â· Tel +34 987 498 793</cmt>
+    <cmt>Av de La Lastra 53 bajo, León · Tel +34 987 392 626</cmt>
   </wpt>
   <wpt lat="42.5935599" lon="-5.5699743">
     <name>Albergue-Residencia San Francisco de Asís</name>
-    <desc>Av. Alcalde Miguel Castaños 4, León Â· Tel +34 987 215 060</desc>
+    <desc>Av. Alcalde Miguel Castaños 4, León · Tel +34 987 215 060</desc>
     <sym>Lodging</sym>
-    <cmt>Av. Alcalde Miguel Castaños 4, León Â· Tel +34 987 215 060</cmt>
+    <cmt>Av. Alcalde Miguel Castaños 4, León · Tel +34 987 215 060</cmt>
   </wpt>
   <wpt lat="42.5952626" lon="-5.5680432">
     <name>Hospedería Monástica Pax</name>
-    <desc>Pl. Santa María del Camino 11, León Â· Tel +34 987 344 493</desc>
+    <desc>Pl. Santa María del Camino 11, León · Tel +34 987 344 493</desc>
     <sym>Lodging</sym>
-    <cmt>Pl. Santa María del Camino 11, León Â· Tel +34 987 344 493</cmt>
-  </wpt>
-  <wpt lat="42.5950380" lon="-5.5682589">
-    <name>Monasterio de Benedictinas (Carbajalas)</name>
-    <desc>Plaza Santa María del Camino 3, León Â· Tel +34 680 649 289</desc>
-    <sym>Church</sym>
-    <cmt>Plaza Santa María del Camino 3, León Â· Tel +34 680 649 289</cmt>
+    <cmt>Pl. Santa María del Camino 11, León · Tel +34 987 344 493</cmt>
   </wpt>
   <wpt lat="42.5964604" lon="-5.5661472">
     <name>Albergue Muralla Leonesa</name>
-    <desc>c/ Tarifa 5, León Â· Tel +34 987 177 873</desc>
+    <desc>c/ Tarifa 5, León · Tel +34 987 177 873</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Tarifa 5, León Â· Tel +34 987 177 873</cmt>
+    <cmt>c/ Tarifa 5, León · Tel +34 987 177 873</cmt>
   </wpt>
   <wpt lat="42.5972221" lon="-5.5675397">
     <name>Hospedería Rincón de León</name>
-    <desc>C. Plegarias 14, León Â· Tel +34 987 033 282</desc>
+    <desc>C. Plegarias 14, León · Tel +34 987 033 282</desc>
     <sym>Lodging</sym>
-    <cmt>C. Plegarias 14, León Â· Tel +34 987 033 282</cmt>
+    <cmt>C. Plegarias 14, León · Tel +34 987 033 282</cmt>
   </wpt>
-  <wpt lat="42.3708207" lon="-4.9999132">
-    <name>Ermita de la Virgen del Puente</name>
-    <desc>푸엔테 성모 예배당 · 순례길 중간지점</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>푸엔테 성모 예배당 · 순례길 중간지점</cmt>
-  </wpt>
-  <wpt lat="42.3709297" lon="-5.0335682">
-    <name>Arco de San Benito, Sahagun</name>
-    <desc>산 베니토 아치</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>산 베니토 아치</cmt>
-  </wpt>
-  <wpt lat="42.5994383" lon="-5.5671632">
-    <name>Catedral de Santa Maria de Leon</name>
-    <desc>레온 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>레온 대성당</cmt>
-  </wpt>
-  <wpt lat="42.6007680" lon="-5.5707940">
-    <name>Real Colegiata de San Isidoro de Leon</name>
-    <desc>산 이시도로 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 이시도로 성당</cmt>
-  </wpt>
-    <wpt lat="42.370770" lon="-5.030788"><name>Cafe La Panera</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
+  <wpt lat="42.370770" lon="-5.030788"><name>Cafe La Panera</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.388212" lon="-5.139877"><name>식수대</name><desc>식수대 · 길 위 · 9.8 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.421641" lon="-5.218336"><name>La Costa del Adobe</name><desc>카페 · 길 위 · 17.3 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.422070" lon="-5.219195"><name>El Camino</name><desc>카페 · 길 위 · 17.4 km</desc><sym>Bar</sym></wpt>
@@ -130,16 +132,7 @@
   <wpt lat="42.593755" lon="-5.568039"><name>식수대</name><desc>식수대 · 길 위 · 54.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.595053" lon="-5.569223"><name>La Sacristía</name><desc>바 · 길 위 · 54.3 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.597708" lon="-5.570409"><name>El Capricho</name><desc>바 · 왼쪽 20 m · 54.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.368770" lon="-5.036280"><name>Puente Canto</name><desc>사아군 외곽 세아강 칸토 다리</desc><sym>Bridge</sym></wpt>
-  <wpt lat="42.387000" lon="-5.145000"><name>Ermita de Nuestra Señora de Perales</name><desc>페랄레스 성모 경당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.438750" lon="-5.253850"><name>El Burgo Ranero</name><desc>엘 부르고 라네로 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.474910" lon="-5.356000"><name>Reliegos</name><desc>렐리에고스의 옛 와인 저장고 · 정확한 매장 위치 확인 필요</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.498940" lon="-5.417460"><name>Mansilla de las Mulas</name><desc>만시야 데 라스 물라스 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.499100" lon="-5.417400"><name>Estatua del Peregrino</name><desc>앉아서 쉬는 순례자 석상</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.598050" lon="-5.570350"><name>León</name><desc>레온 시내</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.599420" lon="-5.567180"><name>Catedral de León</name><desc>레온 대성당 · 경로에서 약 301m 떨어짐; 방문 시 경로 확인</desc><sym>Church</sym></wpt>
-  <wpt lat="42.598000" lon="-5.570500"><name>Casa Botines</name><desc>가우디의 카사 보티네스</desc><sym>Museum</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day07</name>
     <trkseg>
       <trkpt lat="42.3707400" lon="-5.0301700">

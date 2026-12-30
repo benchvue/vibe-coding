@@ -3,87 +3,133 @@
   <metadata>
     <name>Camino day04</name>
   </metadata>
-  <wpt lat="42.4182308" lon="-2.7257088">
-    <name>Albergue El Peregrino</name>
-    <desc>c/ San Fernando 90, Nájera Â· Tel +34 613 251 499</desc>
+    <wpt lat="42.4172800" lon="-2.7318800">
+    <name>나헤라 마을</name>
+    <desc>Nájera · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#46 · Nájera · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.4163320" lon="-2.7338910">
+    <name>Restaurante El Trinquete</name>
+    <desc>나헤리야강 강변 사진 · △ 정차·사진</desc>
+    <sym>Restaurant</sym>
+    <cmt>#47 · 나헤리야강 강변 사진 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4164400" lon="-2.7357390">
+    <name>나헤라 산타 마리아 라 레알 수도원</name>
+    <desc>[추천 2 내부] 왕실 묘역과 고딕 회랑이 아름다운 수도원 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#48 · [추천 2 내부] 왕실 묘역과 고딕 회랑이 아름다운 수도원 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.4407900" lon="-2.9521200">
+    <name>산토 도밍고 데 라 칼사다 마을</name>
+    <desc>Santo Domingo de la Calzada · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#49 · Santo Domingo de la Calzada · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.4410630" lon="-2.9537250">
+    <name>산토 도밍고 데 라 칼사다 대성당</name>
+    <desc>[추천 1 내부] 닭의 기적 전설이 살아있는 대성당 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#50 · [추천 1 내부] 닭의 기적 전설이 살아있는 대성당 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.4205000" lon="-3.1925000">
+    <name>벨로라도 마을</name>
+    <desc>Belorado · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#51 · Belorado · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.4182530" lon="-3.1875590">
+    <name>벨렌의 성모 경당</name>
+    <desc>경당내 성모상 · 선택 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#52 · 경당내 성모상 · 선택 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.4207380" lon="-3.1882830">
+    <name>산타 마리아 성당/산 카프라시오 동굴</name>
+    <desc>성당 옆 바위 언덕에 여러개의 동굴 입구 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#53 · 성당 옆 바위 언덕에 여러개의 동굴 입구 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.4209070" lon="-3.1890090">
+    <name>★ 우리 숙소 · Hotel La Huella del Camino · C. Mayor 49, Belorado</name>
+    <desc>Hotel La Huella Del Camino · 숙소(Day 4)</desc>
     <sym>Lodging</sym>
-    <cmt>c/ San Fernando 90, Nájera Â· Tel +34 613 251 499</cmt>
+    <cmt>#54 · Hotel La Huella Del Camino · 숙소(Day 4)</cmt>
+  </wpt>
+  <wpt lat="42.4194720" lon="-3.1990700">
+    <name>산타 클라라 수도원</name>
+    <desc>수도원 정문과 건물 외관 · 선택 (식사전후)</desc>
+    <sym>Church</sym>
+    <cmt>#55 · 수도원 정문과 건물 외관 · 선택 (식사전후)</cmt>
+  </wpt>
+<wpt lat="42.4182308" lon="-2.7257088">
+    <name>Albergue El Peregrino</name>
+    <desc>c/ San Fernando 90, Nájera · Tel +34 613 251 499</desc>
+    <sym>Lodging</sym>
+    <cmt>c/ San Fernando 90, Nájera · Tel +34 613 251 499</cmt>
   </wpt>
   <wpt lat="42.4150514" lon="-2.7342776">
     <name>Albergue de peregrinos de Nájera</name>
-    <desc>Plaza de Santiago, Nájera Â· Tel +34 941 095 730</desc>
+    <desc>Plaza de Santiago, Nájera · Tel +34 941 095 730</desc>
     <sym>Lodging</sym>
-    <cmt>Plaza de Santiago, Nájera Â· Tel +34 941 095 730</cmt>
+    <cmt>Plaza de Santiago, Nájera · Tel +34 941 095 730</cmt>
   </wpt>
   <wpt lat="42.4127437" lon="-2.8942996">
     <name>Albergue Virgen de Guadalupe</name>
-    <desc>c/ Barrio Alto 1, Cirueña Â· Tel +34 638 924 069</desc>
+    <desc>c/ Barrio Alto 1, Cirueña · Tel +34 638 924 069</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Barrio Alto 1, Cirueña Â· Tel +34 638 924 069</cmt>
+    <cmt>c/ Barrio Alto 1, Cirueña · Tel +34 638 924 069</cmt>
   </wpt>
   <wpt lat="42.4408839" lon="-2.9524972">
     <name>Albergue de la Cofradía del Santo</name>
-    <desc>C. Mayor 38-42, Santo Domingo de la Calzada Â· Tel +34 941 343 390</desc>
+    <desc>C. Mayor 38-42, Santo Domingo de la Calzada · Tel +34 941 343 390</desc>
     <sym>Lodging</sym>
-    <cmt>C. Mayor 38-42, Santo Domingo de la Calzada Â· Tel +34 941 343 390</cmt>
+    <cmt>C. Mayor 38-42, Santo Domingo de la Calzada · Tel +34 941 343 390</cmt>
   </wpt>
   <wpt lat="42.4503960" lon="-3.0269700">
     <name>Albergue parroquial San Juan Bautista</name>
-    <desc>Plaza de la Iglesia 8, Grañón Â· Tel +34 633 915 800</desc>
+    <desc>Plaza de la Iglesia 8, Grañón · Tel +34 633 915 800</desc>
     <sym>Lodging</sym>
-    <cmt>Plaza de la Iglesia 8, Grañón Â· Tel +34 633 915 800</cmt>
+    <cmt>Plaza de la Iglesia 8, Grañón · Tel +34 633 915 800</cmt>
   </wpt>
   <wpt lat="42.4369400" lon="-3.0828100">
     <name>Albergue Bideluze</name>
-    <desc>c/ Mayor 8, Castildelgado Â· Tel +34 616 647 115</desc>
+    <desc>c/ Mayor 8, Castildelgado · Tel +34 616 647 115</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Mayor 8, Castildelgado Â· Tel +34 616 647 115</cmt>
+    <cmt>c/ Mayor 8, Castildelgado · Tel +34 616 647 115</cmt>
   </wpt>
   <wpt lat="42.4312070" lon="-3.1340440">
     <name>Albergue San Luis de Francia</name>
-    <desc>Ctra. De Quintanilla s/n, Villamayor del Rio Â· Tel +34 947 580 566</desc>
+    <desc>Ctra. De Quintanilla s/n, Villamayor del Rio · Tel +34 947 580 566</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. De Quintanilla s/n, Villamayor del Rio Â· Tel +34 947 580 566</cmt>
+    <cmt>Ctra. De Quintanilla s/n, Villamayor del Rio · Tel +34 947 580 566</cmt>
   </wpt>
   <wpt lat="42.4181233" lon="-3.1831141">
     <name>Albergue A Santiago</name>
-    <desc>Camino Los Paules s/n, Belorado Â· Tel +34 677 811 847</desc>
+    <desc>Camino Los Paules s/n, Belorado · Tel +34 677 811 847</desc>
     <sym>Lodging</sym>
-    <cmt>Camino Los Paules s/n, Belorado Â· Tel +34 677 811 847</cmt>
+    <cmt>Camino Los Paules s/n, Belorado · Tel +34 677 811 847</cmt>
   </wpt>
   <wpt lat="42.4205977" lon="-3.1883984">
     <name>Albergue Parochial</name>
-    <desc>C. El Corro 1, Belorado Â· Tel +34 947 580 085</desc>
+    <desc>C. El Corro 1, Belorado · Tel +34 947 580 085</desc>
     <sym>Lodging</sym>
-    <cmt>C. El Corro 1, Belorado Â· Tel +34 947 580 085</cmt>
+    <cmt>C. El Corro 1, Belorado · Tel +34 947 580 085</cmt>
   </wpt>
   <wpt lat="42.4206554" lon="-3.1891678">
     <name>Albergue El Caminante</name>
-    <desc>c/ Mayor 36, Belorado Â· Tel +34 656 873 927</desc>
+    <desc>c/ Mayor 36, Belorado · Tel +34 656 873 927</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Mayor 36, Belorado Â· Tel +34 656 873 927</cmt>
+    <cmt>c/ Mayor 36, Belorado · Tel +34 656 873 927</cmt>
   </wpt>
   <wpt lat="42.4211791" lon="-3.1906954">
     <name>Albergue Cuatro Cantones</name>
-    <desc>c/ Hipólito López Bernal 10, Belorado Â· Tel +34 947 580 591</desc>
+    <desc>c/ Hipólito López Bernal 10, Belorado · Tel +34 947 580 591</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Hipólito López Bernal 10, Belorado Â· Tel +34 947 580 591</cmt>
+    <cmt>c/ Hipólito López Bernal 10, Belorado · Tel +34 947 580 591</cmt>
   </wpt>
-  <wpt lat="42.4167011" lon="-2.7355089">
-    <name>Monasterio de Santa Maria la Real, Najera</name>
-    <desc>나헤라 산타 마리아 라 레알 수도원</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>나헤라 산타 마리아 라 레알 수도원</cmt>
-  </wpt>
-  <wpt lat="42.4409353" lon="-2.9536187">
-    <name>Catedral de Santo Domingo de la Calzada</name>
-    <desc>산토 도밍고 데 라 칼사다 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산토 도밍고 데 라 칼사다 대성당</cmt>
-  </wpt>
-    <wpt lat="42.430625" lon="-2.562886"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
+  <wpt lat="42.430625" lon="-2.562886"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.430584" lon="-2.565611"><name>식수대</name><desc>식수대 · 길 위 · 0.4 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.427686" lon="-2.573555"><name>식수대</name><desc>식수대 · 길 위 · 1.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.414640" lon="-2.594365"><name>식수대</name><desc>식수대 · 길 위 · 3.5 km</desc><sym>Water</sym></wpt>
@@ -112,18 +158,7 @@
   <wpt lat="42.427886" lon="-3.135858"><name>식수대</name><desc>식수대 · 길 위 · 53.4 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.416252" lon="-3.179672"><name>식수대</name><desc>식수대 · 길 위 · 57.4 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.421313" lon="-3.189845"><name>Eterna</name><desc>바 · 길 위 · 58.5 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.403828" lon="-2.626238"><name>Ventosa</name><desc>벤토사 마을 진입 구간 · 경로에서 약 882m 떨어짐; 방문 시 경로 확인</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.416755" lon="-2.729862"><name>Río Najerilla</name><desc>나헤리야강 강변</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.417280" lon="-2.731880"><name>Nájera</name><desc>나헤라 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.416731" lon="-2.735507"><name>Monasterio de Santa María la Real</name><desc>나헤라 산타 마리아 라 레알 수도원</desc><sym>Church</sym></wpt>
-  <wpt lat="42.411889" lon="-2.896060"><name>Cirueña</name><desc>시루에나 주변 밀밭</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.440790" lon="-2.952120"><name>Santo Domingo de la Calzada</name><desc>산토 도밍고 데 라 칼사다 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.440935" lon="-2.953619"><name>Catedral de Santo Domingo de la Calzada</name><desc>산토 도밍고 대성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.449230" lon="-3.030264"><name>Grañón</name><desc>그라뇽 마을 주변 전망</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.420722" lon="-3.188278"><name>Iglesia de Santa María de Belorado</name><desc>벨로라도 산타 마리아 성당·동굴 인근</desc><sym>Church</sym></wpt>
-  <wpt lat="42.420420" lon="-3.189470"><name>Ermita de Nuestra Señora de Belén</name><desc>벨렌의 성모 경당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.420500" lon="-3.192500"><name>Belorado</name><desc>벨로라도 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day04</name>
     <trkseg>
       <trkpt lat="42.4296500" lon="-2.5623200">

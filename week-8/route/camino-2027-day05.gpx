@@ -3,150 +3,187 @@
   <metadata>
     <name>Camino day05</name>
   </metadata>
-  <wpt lat="42.4062800" lon="-3.2619900">
-    <name>Albergue de peregrinos San Roque</name>
-    <desc>C. Mayor 1, Villambistia Â· Tel +34 670 742 677</desc>
-    <sym>Lodging</sym>
-    <cmt>C. Mayor 1, Villambistia Â· Tel +34 670 742 677</cmt>
+    <wpt lat="42.3736030" lon="-3.3422880">
+    <name>라 페드라하 기념비</name>
+    <desc>스페인 내전 사망자를 위한 기념비 · △ 정차·사진</desc>
+    <sym>Museum</sym>
+    <cmt>#56 · 스페인 내전 사망자를 위한 기념비 · △ 정차·사진</cmt>
   </wpt>
-  <wpt lat="42.4056100" lon="-3.2795200">
-    <name>La Taberna de Espinosa</name>
-    <desc>c/ Barruelo 17, Espinosa del Camino Â· Tel +34 660 916 937</desc>
-    <sym>Restaurant</sym>
-    <cmt>c/ Barruelo 17, Espinosa del Camino Â· Tel +34 660 916 937</cmt>
+  <wpt lat="42.3756700" lon="-3.4366500">
+    <name>산 후안 데 오르테가 마을</name>
+    <desc>San Juan de Ortega · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#57 · San Juan de Ortega · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.3758550" lon="-3.4365960">
+    <name>산 후안 데 오르테가 성당</name>
+    <desc>[추천 2 내부] 순례자의 수호성인의 중세 성당- 빛의기적 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#58 · [추천 2 내부] 순례자의 수호성인의 중세 성당- 빛의기적 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.3799510" lon="-3.5323960">
+    <name>아타푸에르카 언덕 십자가</name>
+    <desc>순례길의 상징적 이정표 · ★ 전망·사진</desc>
+    <sym>Summit</sym>
+    <cmt>#59 · 순례길의 상징적 이정표 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.3409900" lon="-3.7047600">
+    <name>부르고스 시내</name>
+    <desc>Burgos</desc>
+    <sym>Flag</sym>
+    <cmt>#60 · Burgos</cmt>
+  </wpt>
+  <wpt lat="42.3410830" lon="-3.7017990">
+    <name>부르고스 마요르 광장</name>
+    <desc>화려한 건축물이 둘러싼 중심 광장 · ○ 휴식·보급</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#61 · 화려한 건축물이 둘러싼 중심 광장 · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.3397950" lon="-3.7039390">
+    <name>산타 마리아 아치문</name>
+    <desc>중세 성문이며 도시의 상징적인 건축물 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#62 · 중세 성문이며 도시의 상징적인 건축물 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.3407340" lon="-3.7045630">
+    <name>부르고스 산타 마리아 카테드랄</name>
+    <desc>[추천 1 내부] 스페인 최고의 고딕 건축물 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#63 · [추천 1 내부] 스페인 최고의 고딕 건축물 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.3384300" lon="-3.9258500">
+    <name>오르니요스 델 카미노 마을</name>
+    <desc>Hornillos del Camino · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#64 · Hornillos del Camino · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.2925660" lon="-4.0990510">
+    <name>산 안톤 수도원 아치 유적</name>
+    <desc>순례길이 통과하는 아치 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#65 · 순례길이 통과하는 아치 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.2893000" lon="-4.1419000">
+    <name>카스트로헤리스 마을</name>
+    <desc>Castrojeriz · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#66 · Castrojeriz · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.2927080" lon="-4.1278500">
+    <name>만사노 성모 성당</name>
+    <desc>장미창과 성모상 · 선택 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#67 · 장미창과 성모상 · 선택 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.2914900" lon="-4.1300990">
+    <name>★ 우리 숙소 · Albergue Orión · Av. de la Colegiata 28, Castrojeriz</name>
+    <desc>Albergue Orion · 숙소(Day 5)</desc>
+    <sym>Lodging</sym>
+    <cmt>#68 · Albergue Orion · 숙소(Day 5)</cmt>
+  </wpt>
+  <wpt lat="42.2915610" lon="-4.1361740">
+    <name>카스트로헤리스 성터</name>
+    <desc>카스티야 평원을 내려다보는 고성 유적 · 선택 (식사전후)</desc>
+    <sym>Museum</sym>
+    <cmt>#69 · 카스티야 평원을 내려다보는 고성 유적 · 선택 (식사전후)</cmt>
+  </wpt>
+<wpt lat="42.4062800" lon="-3.2619900">
+    <name>Albergue de peregrinos San Roque</name>
+    <desc>C. Mayor 1, Villambistia · Tel +34 670 742 677</desc>
+    <sym>Lodging</sym>
+    <cmt>C. Mayor 1, Villambistia · Tel +34 670 742 677</cmt>
   </wpt>
   <wpt lat="42.3760815" lon="-3.4371601">
     <name>Albergue parroquial de San Juan de Ortega</name>
-    <desc>C. De la Iglesia 9, San Juan de Ortega Â· Tel +34 947 569 913</desc>
+    <desc>C. De la Iglesia 9, San Juan de Ortega · Tel +34 947 569 913</desc>
     <sym>Lodging</sym>
-    <cmt>C. De la Iglesia 9, San Juan de Ortega Â· Tel +34 947 569 913</cmt>
+    <cmt>C. De la Iglesia 9, San Juan de Ortega · Tel +34 947 569 913</cmt>
   </wpt>
   <wpt lat="42.3694345" lon="-3.4792272">
     <name>Albergue Municipal de Agés</name>
-    <desc>C. Del Medio 21, Agés Â· Tel +34 624 635 008</desc>
+    <desc>C. Del Medio 21, Agés · Tel +34 624 635 008</desc>
     <sym>Lodging</sym>
-    <cmt>C. Del Medio 21, Agés Â· Tel +34 624 635 008</cmt>
+    <cmt>C. Del Medio 21, Agés · Tel +34 624 635 008</cmt>
   </wpt>
   <wpt lat="42.3597386" lon="-3.5591094">
     <name>Albergue Municipal La Parada</name>
-    <desc>C. Real 28, Cardeñuela de Ríopico Â· Tel +34 661 438 093</desc>
+    <desc>C. Real 28, Cardeñuela de Ríopico · Tel +34 661 438 093</desc>
     <sym>Lodging</sym>
-    <cmt>C. Real 28, Cardeñuela de Ríopico Â· Tel +34 661 438 093</cmt>
+    <cmt>C. Real 28, Cardeñuela de Ríopico · Tel +34 661 438 093</cmt>
   </wpt>
   <wpt lat="42.3423505" lon="-3.7039110">
     <name>Albergue de Peregrinos Casa del Cubo y de los Lerma</name>
-    <desc>C. Fernán González 28, Burgos Â· Tel +34 947 460 922</desc>
+    <desc>C. Fernán González 28, Burgos · Tel +34 947 460 922</desc>
     <sym>Lodging</sym>
-    <cmt>C. Fernán González 28, Burgos Â· Tel +34 947 460 922</cmt>
+    <cmt>C. Fernán González 28, Burgos · Tel +34 947 460 922</cmt>
   </wpt>
   <wpt lat="42.3481451" lon="-3.8160028">
     <name>Albergue municipal de peregrinos de Tardajos</name>
-    <desc>C. Asunción, Tardajos Â· Tel +34 623 983 293</desc>
+    <desc>C. Asunción, Tardajos · Tel +34 623 983 293</desc>
     <sym>Lodging</sym>
-    <cmt>C. Asunción, Tardajos Â· Tel +34 623 983 293</cmt>
+    <cmt>C. Asunción, Tardajos · Tel +34 623 983 293</cmt>
   </wpt>
   <wpt lat="42.3388625" lon="-3.9261012">
     <name>Albergue municipal de Hormnillos del Camino</name>
-    <desc>C. San Román 3, Hornillos del Camino Â· Tel +34 689 784 681</desc>
+    <desc>C. San Román 3, Hornillos del Camino · Tel +34 689 784 681</desc>
     <sym>Lodging</sym>
-    <cmt>C. San Román 3, Hornillos del Camino Â· Tel +34 689 784 681</cmt>
+    <cmt>C. San Román 3, Hornillos del Camino · Tel +34 689 784 681</cmt>
   </wpt>
   <wpt lat="42.3238260" lon="-3.9904980">
     <name>Albergue de peregrinos de San Bol</name>
-    <desc>Arroyo de San Bol, San Bol Â· Tel +34 606 893 407</desc>
+    <desc>Arroyo de San Bol, San Bol · Tel +34 606 893 407</desc>
     <sym>Lodging</sym>
-    <cmt>Arroyo de San Bol, San Bol Â· Tel +34 606 893 407</cmt>
+    <cmt>Arroyo de San Bol, San Bol · Tel +34 606 893 407</cmt>
   </wpt>
   <wpt lat="42.3127278" lon="-4.0448175">
     <name>Albergue municipal Antiguo Hospital de San Juan</name>
-    <desc>C. Real 26, Hontanas Â· Tel +34 653 532 647</desc>
+    <desc>C. Real 26, Hontanas · Tel +34 653 532 647</desc>
     <sym>Lodging</sym>
-    <cmt>C. Real 26, Hontanas Â· Tel +34 653 532 647</cmt>
-  </wpt>
-  <wpt lat="42.2925380" lon="-4.0990130">
-    <name>Monasterio de San Anton</name>
-    <desc>Convento San Anton, Castrojeriz</desc>
-    <sym>Church</sym>
-    <cmt>Convento San Anton, Castrojeriz</cmt>
+    <cmt>C. Real 26, Hontanas · Tel +34 653 532 647</cmt>
   </wpt>
   <wpt lat="42.2923843" lon="-4.1272289">
     <name>Albergue La Rinconda</name>
-    <desc>Av. Virgen del Manzano 4, Castrojeriz Â· Tel +34 698 942 323</desc>
+    <desc>Av. Virgen del Manzano 4, Castrojeriz · Tel +34 698 942 323</desc>
     <sym>Lodging</sym>
-    <cmt>Av. Virgen del Manzano 4, Castrojeriz Â· Tel +34 698 942 323</cmt>
+    <cmt>Av. Virgen del Manzano 4, Castrojeriz · Tel +34 698 942 323</cmt>
   </wpt>
   <wpt lat="42.2915686" lon="-4.1301369">
     <name>Albergue Orión</name>
-    <desc>Av. De la Colegiata 28, Castrojeriz Â· Tel +34 649 481 609</desc>
+    <desc>Av. De la Colegiata 28, Castrojeriz · Tel +34 649 481 609</desc>
     <sym>Lodging</sym>
-    <cmt>Av. De la Colegiata 28, Castrojeriz Â· Tel +34 649 481 609</cmt>
+    <cmt>Av. De la Colegiata 28, Castrojeriz · Tel +34 649 481 609</cmt>
   </wpt>
   <wpt lat="42.2891505" lon="-4.1341579">
     <name>Albergue-Hotel A Cien Leguas</name>
-    <desc>C. Real de Oriente 78, Castrojeriz Â· Tel +34 947 562 305</desc>
+    <desc>C. Real de Oriente 78, Castrojeriz · Tel +34 947 562 305</desc>
     <sym>Lodging</sym>
-    <cmt>C. Real de Oriente 78, Castrojeriz Â· Tel +34 947 562 305</cmt>
+    <cmt>C. Real de Oriente 78, Castrojeriz · Tel +34 947 562 305</cmt>
   </wpt>
   <wpt lat="42.2894016" lon="-4.1338954">
     <name>Albergue Ultreia</name>
-    <desc>c/ Real de Oriente 77, Castrojeriz Â· Tel +34 947 378 640</desc>
+    <desc>c/ Real de Oriente 77, Castrojeriz · Tel +34 947 378 640</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Real de Oriente 77, Castrojeriz Â· Tel +34 947 378 640</cmt>
+    <cmt>c/ Real de Oriente 77, Castrojeriz · Tel +34 947 378 640</cmt>
   </wpt>
   <wpt lat="42.2886386" lon="-4.1353236">
     <name>Albergue Casa Nostra</name>
-    <desc>c/ Real de Oriente 52, Castrojeriz Â· Tel +34 947 377 493</desc>
+    <desc>c/ Real de Oriente 52, Castrojeriz · Tel +34 947 377 493</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Real de Oriente 52, Castrojeriz Â· Tel +34 947 377 493</cmt>
+    <cmt>c/ Real de Oriente 52, Castrojeriz · Tel +34 947 377 493</cmt>
   </wpt>
   <wpt lat="42.2885867" lon="-4.1401754">
     <name>Albergue San Esteban</name>
-    <desc>Plaza Mayor 16, Castrojeriz Â· Tel +34 679 147 056</desc>
+    <desc>Plaza Mayor 16, Castrojeriz · Tel +34 679 147 056</desc>
     <sym>Lodging</sym>
-    <cmt>Plaza Mayor 16, Castrojeriz Â· Tel +34 679 147 056</cmt>
+    <cmt>Plaza Mayor 16, Castrojeriz · Tel +34 679 147 056</cmt>
   </wpt>
   <wpt lat="42.2883523" lon="-4.1418126">
     <name>Albergue Rosalía</name>
-    <desc>C. Cordón 2, Castrojeriz Â· Tel +34 637 765 779</desc>
+    <desc>C. Cordón 2, Castrojeriz · Tel +34 637 765 779</desc>
     <sym>Lodging</sym>
-    <cmt>C. Cordón 2, Castrojeriz Â· Tel +34 637 765 779</cmt>
+    <cmt>C. Cordón 2, Castrojeriz · Tel +34 637 765 779</cmt>
   </wpt>
-  <wpt lat="42.3755396" lon="-3.4357954">
-    <name>Iglesia de San Juan de Ortega</name>
-    <desc>산 후안 데 오르테가 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 후안 데 오르테가 성당</cmt>
-  </wpt>
-  <wpt lat="42.3408048" lon="-3.7018194">
-    <name>Plaza Mayor de Burgos</name>
-    <desc>부르고스 마요르 광장</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>부르고스 마요르 광장</cmt>
-  </wpt>
-  <wpt lat="42.3408640" lon="-3.7044495">
-    <name>Catedral de Santa Maria de Burgos</name>
-    <desc>부르고스 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>부르고스 대성당</cmt>
-  </wpt>
-  <wpt lat="42.2925496" lon="-4.0989817">
-    <name>Convento de San Anton</name>
-    <desc>산 안톤 수도원 유적</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 안톤 수도원 유적</cmt>
-  </wpt>
-  <wpt lat="42.2887872" lon="-4.1353196">
-    <name>Iglesia de Santo Domingo, Castrojeriz</name>
-    <desc>카스트로헤리스 산토 도밍고 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>카스트로헤리스 산토 도밍고 성당</cmt>
-  </wpt>
-    <wpt lat="42.417967" lon="-3.200123"><name>식수대</name><desc>식수대 · 길 위 · 0.7 km</desc><sym>Water</sym></wpt>
+  <wpt lat="42.417967" lon="-3.200123"><name>식수대</name><desc>식수대 · 길 위 · 0.7 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.417834" lon="-3.202011"><name>식수대</name><desc>식수대 · 길 위 · 0.9 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.412925" lon="-3.241583"><name>식수대</name><desc>식수대 · 길 위 · 4.4 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.413078" lon="-3.244559"><name>식수대</name><desc>식수대 · 오른쪽 35 m · 4.6 km</desc><sym>Water</sym></wpt>
@@ -202,19 +239,7 @@
   <wpt lat="42.289918" lon="-4.133234"><name>식수대</name><desc>식수대 · 길 위 · 89.2 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.288256" lon="-4.136320"><name>식수대</name><desc>식수대 · 왼쪽 15 m · 89.5 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.288835" lon="-4.140637"><name>Fuente de la Plaza</name><desc>식수대 · 오른쪽 15 m · 89.9 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.373117" lon="-3.341944"><name>Monumento La Pedraja</name><desc>라 페드라하 기념비</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.375670" lon="-3.436650"><name>San Juan de Ortega</name><desc>산 후안 데 오르테가 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.375556" lon="-3.436667"><name>Iglesia de San Juan de Ortega</name><desc>산 후안 데 오르테가 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.380125" lon="-3.532413"><name>Cruz de Atapuerca</name><desc>아타푸에르카 언덕 십자가</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.341282" lon="-3.701215"><name>Plaza Mayor de Burgos</name><desc>부르고스 마요르 광장</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.340990" lon="-3.704760"><name>Burgos</name><desc>부르고스 시내</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.340806" lon="-3.704472"><name>Catedral de Santa María de Burgos</name><desc>부르고스 대성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.338430" lon="-3.925850"><name>Hornillos del Camino</name><desc>오르니요스 델 카미노 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.341000" lon="-3.939000"><name>Mirador de Hornillos del Camino</name><desc>오르니요스 전망 지점 · 경로에서 약 472m 떨어짐; 방문 시 경로 확인</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.292570" lon="-4.099140"><name>Monasterio de San Antón</name><desc>산 안톤 수도원 아치</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.291350" lon="-4.136140"><name>Castillo de Castrojeriz</name><desc>카스트로헤리스 성터</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.289300" lon="-4.141900"><name>Castrojeriz</name><desc>카스트로헤리스 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day05</name>
     <trkseg>
       <trkpt lat="42.4205000" lon="-3.1925000">

@@ -3,7 +3,91 @@
   <metadata>
     <name>camino-day10-bike-tmp</name>
   </metadata>
-  <wpt lat="42.4918423" lon="-6.3434400">
+    <wpt lat="42.4888640" lon="-6.3614750">
+    <name>철십자가</name>
+    <desc>철십자가 · 해발 1505 m · ★ 전망·사진</desc>
+    <sym>Summit</sym>
+    <cmt>#113 · 철십자가 · 해발 1505 m · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.5375822" lon="-6.5185447">
+    <name>몰리나세카 입구의 아치 다리</name>
+    <desc>카미노 최고의 아치교 중 하나 · ★ 전망·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#114 · 카미노 최고의 아치교 중 하나 · ★ 전망·사진</cmt>
+  </wpt>
+  <wpt lat="42.5375900" lon="-6.5189800">
+    <name>몰리나세카 마을</name>
+    <desc>Molinaseca · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#115 · Molinaseca · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.5471600" lon="-6.5939100">
+    <name>폰페라다 시내</name>
+    <desc>Ponferrada · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#116 · Ponferrada · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.5440280" lon="-6.5934950">
+    <name>템플 기사단 성채</name>
+    <desc>기사단이 순례자를 보호하기 위해 건설한 성 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#117 · 기사단이 순례자를 보호하기 위해 건설한 성 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.5897000" lon="-6.6914600">
+    <name>카카벨로스 마을</name>
+    <desc>Cacabelos · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#118 · Cacabelos · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.6064200" lon="-6.8108600">
+    <name>비야프랑카 델 비에르소 마을</name>
+    <desc>Villafranca del Bierzo · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#119 · Villafranca del Bierzo · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.6040690" lon="-6.8076940">
+    <name>비야프랑카 산티아고 성당/용서의 문</name>
+    <desc>[추천 1 내부] 서쪽 측면 (성년에만 열림) · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#120 · [추천 1 내부] 서쪽 측면 (성년에만 열림) · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.6040630" lon="-6.8103920">
+    <name>비야프랑카 후작의 성곽 궁전</name>
+    <desc>16세기 귀족 가문의 역사 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#121 · 16세기 귀족 가문의 역사 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6075900" lon="-6.8085350">
+    <name>TvN 스페인 하숙</name>
+    <desc>TvN 스페인 하숙 장소 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#122 · TvN 스페인 하숙 장소 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6077280" lon="-6.8080430">
+    <name>산 니콜라스 성당</name>
+    <desc>스페인하숙에 소개된 성당 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#123 · 스페인하숙에 소개된 성당 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6094840" lon="-6.8094520">
+    <name>비야프랑카 산타 마리아 참사회 성당</name>
+    <desc>클뤼니 수도회와 중세 순례자 숙소 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#124 · 클뤼니 수도회와 중세 순례자 숙소 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.6649300" lon="-6.9451100">
+    <name>베가 데 발카르세 마을</name>
+    <desc>Vega de Valcarce · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#125 · Vega de Valcarce · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.6715810" lon="-6.9848330">
+    <name>★ 우리 숙소 · Casa Polín · Camino de Santiago 6, Las Herrerías</name>
+    <desc>Casa Polín · 숙소(Day 10)</desc>
+    <sym>Lodging</sym>
+    <cmt>#126 · Casa Polín · 숙소(Day 10)</cmt>
+  </wpt>
+<wpt lat="42.4918423" lon="-6.3434400">
     <name>Albergue parroquial Domus Dei</name>
     <desc>c/ Real, Foncebadón</desc>
     <sym>Lodging</sym>
@@ -15,119 +99,85 @@
     <sym>Lodging</sym>
     <cmt>Manjarin, Manjarín</cmt>
   </wpt>
-  <wpt lat="42.4990021" lon="-6.4573320">
-    <name>Albergue Mesón El Acebo</name>
-    <desc>c/ Real 16, El Acebo Â· Tel +34 987 695 074</desc>
-    <sym>Restaurant</sym>
-    <cmt>c/ Real 16, El Acebo Â· Tel +34 987 695 074</cmt>
-  </wpt>
   <wpt lat="42.5209082" lon="-6.4789492">
     <name>Albergue municipal de Riego de Ambrós</name>
-    <desc>C. Real s/n, Riego de Ambrós Â· Tel +34 640 376 118</desc>
+    <desc>C. Real s/n, Riego de Ambrós · Tel +34 640 376 118</desc>
     <sym>Lodging</sym>
-    <cmt>C. Real s/n, Riego de Ambrós Â· Tel +34 640 376 118</cmt>
+    <cmt>C. Real s/n, Riego de Ambrós · Tel +34 640 376 118</cmt>
   </wpt>
   <wpt lat="42.5373570" lon="-6.5197944">
     <name>Albergue Compostela</name>
-    <desc>C. La Iglesia 39, Molinaseca Â· Tel +34 987 453 057</desc>
+    <desc>C. La Iglesia 39, Molinaseca · Tel +34 987 453 057</desc>
     <sym>Lodging</sym>
-    <cmt>C. La Iglesia 39, Molinaseca Â· Tel +34 987 453 057</cmt>
+    <cmt>C. La Iglesia 39, Molinaseca · Tel +34 987 453 057</cmt>
   </wpt>
   <wpt lat="42.5433526" lon="-6.5865202">
     <name>Albergue parroquial San Nicholas de Flüe</name>
-    <desc>C. Obispo Camilo Lorenzo 2, Ponferrada Â· Tel +34 987 413 381</desc>
+    <desc>C. Obispo Camilo Lorenzo 2, Ponferrada · Tel +34 987 413 381</desc>
     <sym>Lodging</sym>
-    <cmt>C. Obispo Camilo Lorenzo 2, Ponferrada Â· Tel +34 987 413 381</cmt>
+    <cmt>C. Obispo Camilo Lorenzo 2, Ponferrada · Tel +34 987 413 381</cmt>
   </wpt>
   <wpt lat="42.5760806" lon="-6.6603641">
     <name>Albergue Naraya</name>
-    <desc>Av. de Galicia 506, Camponaraya Â· Tel +34 987 459 159</desc>
+    <desc>Av. de Galicia 506, Camponaraya · Tel +34 987 459 159</desc>
     <sym>Lodging</sym>
-    <cmt>Av. de Galicia 506, Camponaraya Â· Tel +34 987 459 159</cmt>
+    <cmt>Av. de Galicia 506, Camponaraya · Tel +34 987 459 159</cmt>
   </wpt>
   <wpt lat="42.6002101" lon="-6.7312211">
     <name>Albergue municipal de Cacabelos</name>
-    <desc>Plaza del Santuario 9, Cacabelos Â· Tel +34 674 323 771</desc>
+    <desc>Plaza del Santuario 9, Cacabelos · Tel +34 674 323 771</desc>
     <sym>Lodging</sym>
-    <cmt>Plaza del Santuario 9, Cacabelos Â· Tel +34 674 323 771</cmt>
+    <cmt>Plaza del Santuario 9, Cacabelos · Tel +34 674 323 771</cmt>
   </wpt>
   <wpt lat="42.6045666" lon="-6.8065485">
     <name>Albergue municipal de Villafranca del Bierzo</name>
-    <desc>C. Santiago s/n, Villafranca del Bierzo Â· Tel +34 987 542 356</desc>
+    <desc>C. Santiago s/n, Villafranca del Bierzo · Tel +34 987 542 356</desc>
     <sym>Lodging</sym>
-    <cmt>C. Santiago s/n, Villafranca del Bierzo Â· Tel +34 987 542 356</cmt>
+    <cmt>C. Santiago s/n, Villafranca del Bierzo · Tel +34 987 542 356</cmt>
   </wpt>
   <wpt lat="42.6494734" lon="-6.8804000">
     <name>Albergue Parroquial Trabadelo</name>
-    <desc>Calle La Iglesia s/n, Trabadelo Â· Tel +34 624 674 904</desc>
+    <desc>Calle La Iglesia s/n, Trabadelo · Tel +34 624 674 904</desc>
     <sym>Lodging</sym>
-    <cmt>Calle La Iglesia s/n, Trabadelo Â· Tel +34 624 674 904</cmt>
+    <cmt>Calle La Iglesia s/n, Trabadelo · Tel +34 624 674 904</cmt>
   </wpt>
   <wpt lat="42.6600515" lon="-6.9180079">
     <name>Albergue El Peregrino</name>
-    <desc>Ctra. Antigua N-VI, La Portela de Valcarce Â· Tel +34 987 543 197</desc>
+    <desc>Ctra. Antigua N-VI, La Portela de Valcarce · Tel +34 987 543 197</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. Antigua N-VI, La Portela de Valcarce Â· Tel +34 987 543 197</cmt>
+    <cmt>Ctra. Antigua N-VI, La Portela de Valcarce · Tel +34 987 543 197</cmt>
   </wpt>
   <wpt lat="42.6609565" lon="-6.9238115">
     <name>Albergue Vagabond Vieriras</name>
-    <desc>Ctra. N-VI 1, La Portela de Valcarce Â· Tel +34 669 329 821</desc>
+    <desc>Ctra. N-VI 1, La Portela de Valcarce · Tel +34 669 329 821</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. N-VI 1, La Portela de Valcarce Â· Tel +34 669 329 821</cmt>
+    <cmt>Ctra. N-VI 1, La Portela de Valcarce · Tel +34 669 329 821</cmt>
   </wpt>
   <wpt lat="42.6641554" lon="-6.9268983">
     <name>Albergue Casa del Pescador</name>
-    <desc>Ctra. Antigua N-VI, Ambasmestas Â· Tel +34 603 515 868</desc>
+    <desc>Ctra. Antigua N-VI, Ambasmestas · Tel +34 603 515 868</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. Antigua N-VI, Ambasmestas Â· Tel +34 603 515 868</cmt>
+    <cmt>Ctra. Antigua N-VI, Ambasmestas · Tel +34 603 515 868</cmt>
   </wpt>
   <wpt lat="42.6664530" lon="-6.9360051">
     <name>Albergue El Roble</name>
-    <desc>Ctra. Antigua N-VI 103, Vega de Valcarce Â· Tel +34 681 667 789</desc>
+    <desc>Ctra. Antigua N-VI 103, Vega de Valcarce · Tel +34 681 667 789</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. Antigua N-VI 103, Vega de Valcarce Â· Tel +34 681 667 789</cmt>
+    <cmt>Ctra. Antigua N-VI 103, Vega de Valcarce · Tel +34 681 667 789</cmt>
   </wpt>
   <wpt lat="42.6655121" lon="-6.9445446">
     <name>Albergue municipal de Vega de Valcarce</name>
-    <desc>C. Pandelo 18 B, Vega de Valcarce Â· Tel +34 601 501 687</desc>
+    <desc>C. Pandelo 18 B, Vega de Valcarce · Tel +34 601 501 687</desc>
     <sym>Lodging</sym>
-    <cmt>C. Pandelo 18 B, Vega de Valcarce Â· Tel +34 601 501 687</cmt>
+    <cmt>C. Pandelo 18 B, Vega de Valcarce · Tel +34 601 501 687</cmt>
   </wpt>
   <wpt lat="42.6651712" lon="-6.9476216">
     <name>Albergue El Paso</name>
-    <desc>Ctra. Antigua N-VI Nº6, Vega de Valcarce Â· Tel +34 628 104 309</desc>
+    <desc>Ctra. Antigua N-VI Nº6, Vega de Valcarce · Tel +34 628 104 309</desc>
     <sym>Lodging</sym>
-    <cmt>Ctra. Antigua N-VI Nº6, Vega de Valcarce Â· Tel +34 628 104 309</cmt>
+    <cmt>Ctra. Antigua N-VI Nº6, Vega de Valcarce · Tel +34 628 104 309</cmt>
   </wpt>
-  <wpt lat="42.4888143" lon="-6.3614880">
-    <name>Cruz de Ferro</name>
-    <desc>철십자가 · 해발 1505 m</desc>
-    <sym>Summit</sym>
-    <type>photo</type>
-    <cmt>철십자가 · 해발 1505 m</cmt>
-  </wpt>
-  <wpt lat="42.5433682" lon="-6.5938082">
-    <name>Castillo de los Templarios</name>
-    <desc>템플 기사단 성채</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>템플 기사단 성채</cmt>
-  </wpt>
-  <wpt lat="42.6040333" lon="-6.8078937">
-    <name>Puerta del Perdon, Villafranca del Bierzo</name>
-    <desc>자비의 문 (산티아고 성당 북문)</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>자비의 문 (산티아고 성당 북문)</cmt>
-  </wpt>
-  <wpt lat="42.6078123" lon="-6.8084201">
-    <name>Iglesia de San Nicolas el Real</name>
-    <desc>산 니콜라스 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 니콜라스 성당</cmt>
-  </wpt>
-    <wpt lat="42.488405" lon="-6.314154"><name>식수대</name><desc>식수대 · 오른쪽 25 m · 3.0 km</desc><sym>Water</sym></wpt>
+  <wpt lat="42.488405" lon="-6.314154"><name>식수대</name><desc>식수대 · 오른쪽 25 m · 3.0 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.489548" lon="-6.385200"><name>바</name><desc>바 · 오른쪽 25 m · 10.1 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.498087" lon="-6.455510"><name>Fuente de la Trucha</name><desc>식수대 · 길 위 · 17.7 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.497931" lon="-6.455968"><name>카페</name><desc>카페 · 길 위 · 17.8 km</desc><sym>Bar</sym></wpt>
@@ -168,19 +218,7 @@
   <wpt lat="42.665610" lon="-6.929010"><name>식수대</name><desc>식수대 · 길 위 · 72.8 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.664474" lon="-6.943783"><name>Rocas</name><desc>카페 · 길 위 · 74.1 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.664607" lon="-6.945456"><name>Fuente de La Carcel</name><desc>식수대 · 왼쪽 45 m · 74.3 km</desc><sym>Water</sym></wpt>
-  <wpt lat="42.481500" lon="-6.283000"><name>Monasterio Benedictino de San Salvador del Monte Irago</name><desc>라바날 베네딕토회 수도원</desc><sym>Church</sym></wpt>
-  <wpt lat="42.489700" lon="-6.334800"><name>Cruz de Ferro</name><desc>철십자가</desc><sym>Summit</sym></wpt>
-  <wpt lat="42.538600" lon="-6.519000"><name>Puente Románico de Molinaseca</name><desc>몰리나세카 입구 아치 다리</desc><sym>Bridge</sym></wpt>
-  <wpt lat="42.537590" lon="-6.518980"><name>Molinaseca</name><desc>몰리나세카 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.547160" lon="-6.593910"><name>Ponferrada</name><desc>폰페라다 시내</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.546900" lon="-6.598000"><name>Castillo de los Templarios</name><desc>폰페라다 템플 기사단 성채 · 경로에서 약 336m 떨어짐; 방문 시 경로 확인</desc><sym>Museum</sym></wpt>
-  <wpt lat="42.589700" lon="-6.691460"><name>Cacabelos</name><desc>카카벨로스 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.606000" lon="-6.811800"><name>Iglesia de Santiago</name><desc>비야프랑카 산티아고 성당·용서의 문</desc><sym>Church</sym></wpt>
-  <wpt lat="42.606420" lon="-6.810860"><name>Villafranca del Bierzo</name><desc>비야프랑카 델 비에르소 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.607600" lon="-6.808300"><name>Iglesia de San Nicolás El Real</name><desc>비야프랑카 산 니콜라스 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.607800" lon="-6.810700"><name>San Nicolás El Real</name><desc>비야프랑카 산 니콜라스 건물</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.664930" lon="-6.945110"><name>Vega de Valcarce</name><desc>베가 데 발카르세 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>camino-day10-bike-tmp</name>
     <trkseg>
       <trkpt lat="42.4816800" lon="-6.2841900">

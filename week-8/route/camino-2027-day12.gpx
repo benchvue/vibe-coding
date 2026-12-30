@@ -3,23 +3,113 @@
   <metadata>
     <name>camino-day12-bike-tmp</name>
   </metadata>
-  <wpt lat="42.7664070" lon="-7.4508460">
-    <name>Xunta Albergue de peregrinos de Barbadelo</name>
-    <desc>Barbadelo, O Mosteiro Â· Tel +34 982 530 412</desc>
+    <wpt lat="42.7767510" lon="-7.4175010">
+    <name>산 살바도르 성당</name>
+    <desc>뾰족한 아치와 석조 장식의 서쪽 정문 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#137 · 뾰족한 아치와 석조 장식의 서쪽 정문 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.7789470" lon="-7.4208900">
+    <name>막달레나 수도원</name>
+    <desc>고딕·르네상스 수도원(수도원회랑) · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#138 · 고딕·르네상스 수도원(수도원회랑) · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.7652000" lon="-7.4503610">
+    <name>바르바델로 산티아고 성당</name>
+    <desc>[추천 2 내부] 1000년,정면 출입구의 로마네스크 석조 장식 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#139 · [추천 2 내부] 1000년,정면 출입구의 로마네스크 석조 장식 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.7851650" lon="-7.5422000">
+    <name>산티아고까지 100 km 표지석</name>
+    <desc>100 km 표지석 사진찍기 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#140 · 100 km 표지석 사진찍기 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.7963450" lon="-7.6023670">
+    <name>빌라차 마을</name>
+    <desc>Vilachá · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#141 · Vilachá · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.8046940" lon="-7.6166390">
+    <name>포르토마린의 두 다리</name>
+    <desc>포르토마린 신·구 다리 · △ 정차·사진</desc>
+    <sym>Bridge</sym>
+    <cmt>#142 · 포르토마린 신·구 다리 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8051400" lon="-7.6168200">
+    <name>포르토마린 마을</name>
+    <desc>Portomarín · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#143 · Portomarín · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.8077850" lon="-7.6155200">
+    <name>산 소안 성당 (산 니콜라스 성당)</name>
+    <desc>[추천 1 내부] 원형 그대로 복원 성당,요새처럼 생긴 성당 외관 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#144 · [추천 1 내부] 원형 그대로 복원 성당,요새처럼 생긴 성당 외관 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.8730100" lon="-7.8684000">
+    <name>팔라스 데 레이 마을</name>
+    <desc>Palas de Rei · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#145 · Palas de Rei · ○ 휴식·보급</cmt>
+  </wpt>
+  <wpt lat="42.8724720" lon="-7.8678750">
+    <name>산 티르소 성당</name>
+    <desc>주 출입문은 원래의 12세기 성당에서 보존됨 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#146 · 주 출입문은 원래의 12세기 성당에서 보존됨 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.9135800" lon="-8.0127900">
+    <name>멜리데 마을</name>
+    <desc>Melide · △ 정차·사진</desc>
+    <sym>Flag</sym>
+    <cmt>#147 · Melide · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.9134170" lon="-8.0124790">
+    <name>뽈뽀 맛집 에세키엘</name>
+    <desc>스페인 최고의 뽈뽀 맛집 · 식사</desc>
+    <sym>Restaurant</sym>
+    <cmt>#148 · 스페인 최고의 뽈뽀 맛집 · 식사</cmt>
+  </wpt>
+  <wpt lat="42.9137770" lon="-8.0128610">
+    <name>산 로케 예배당</name>
+    <desc>중세 석조 십자가/로마네스크 약식의 정문 · 선택 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#149 · 중세 석조 십자가/로마네스크 약식의 정문 · 선택 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.9276800" lon="-8.1592800">
+    <name>아르수아 마을</name>
+    <desc>Arzúa · 도착지 마을</desc>
+    <sym>Flag</sym>
+    <cmt>#150 · Arzúa · 도착지 마을</cmt>
+  </wpt>
+  <wpt lat="42.9297680" lon="-8.1485170">
+    <name>★ 우리 숙소 · Hotel La Puerta de Arzúa · Arzúa</name>
+    <desc>La Puerta de Arzúa · 숙소(Day 12)</desc>
     <sym>Lodging</sym>
-    <cmt>Barbadelo, O Mosteiro Â· Tel +34 982 530 412</cmt>
+    <cmt>#151 · La Puerta de Arzúa · 숙소(Day 12)</cmt>
+  </wpt>
+<wpt lat="42.7664070" lon="-7.4508460">
+    <name>Xunta Albergue de peregrinos de Barbadelo</name>
+    <desc>Barbadelo, O Mosteiro · Tel +34 982 530 412</desc>
+    <sym>Lodging</sym>
+    <cmt>Barbadelo, O Mosteiro · Tel +34 982 530 412</cmt>
   </wpt>
   <wpt lat="42.7831880" lon="-7.5328508">
     <name>Xunta Albergue de peregrinos de Ferreiros</name>
-    <desc>Ferreiros s/n, Ferreiros Â· Tel +34 982 157 496</desc>
+    <desc>Ferreiros s/n, Ferreiros · Tel +34 982 157 496</desc>
     <sym>Lodging</sym>
-    <cmt>Ferreiros s/n, Ferreiros Â· Tel +34 982 157 496</cmt>
+    <cmt>Ferreiros s/n, Ferreiros · Tel +34 982 157 496</cmt>
   </wpt>
   <wpt lat="42.8084428" lon="-7.6149400">
     <name>Xunta Albergue de peregrinos de Portomarín</name>
-    <desc>C. Fraga Iribarne s/n, Portomarín Â· Tel +34 660 396 816</desc>
+    <desc>C. Fraga Iribarne s/n, Portomarín · Tel +34 660 396 816</desc>
     <sym>Lodging</sym>
-    <cmt>C. Fraga Iribarne s/n, Portomarín Â· Tel +34 660 396 816</cmt>
+    <cmt>C. Fraga Iribarne s/n, Portomarín · Tel +34 660 396 816</cmt>
   </wpt>
   <wpt lat="42.8264528" lon="-7.6964600">
     <name>Xunta Albergue de peregrinos de Gonzar</name>
@@ -35,21 +125,15 @@
   </wpt>
   <wpt lat="42.8653933" lon="-7.7870961">
     <name>Xunta Albergue de peregrinos de Airexe-Ligonde</name>
-    <desc>Airexe 7, Airexe Â· Tel +34 982 153 483</desc>
+    <desc>Airexe 7, Airexe · Tel +34 982 153 483</desc>
     <sym>Lodging</sym>
-    <cmt>Airexe 7, Airexe Â· Tel +34 982 153 483</cmt>
-  </wpt>
-  <wpt lat="42.8722684" lon="-7.8674582">
-    <name>Albergue Mesón de Benito</name>
-    <desc>Rúa da Paz, Palas de Rei Â· Tel +34 636 834 065</desc>
-    <sym>Restaurant</sym>
-    <cmt>Rúa da Paz, Palas de Rei Â· Tel +34 636 834 065</cmt>
+    <cmt>Airexe 7, Airexe · Tel +34 982 153 483</cmt>
   </wpt>
   <wpt lat="42.8731630" lon="-7.8690828">
     <name>Xunta Albergue de peregrinos de Palas de Rei</name>
-    <desc>Av. De Compostela 19, Palas de Rei Â· Tel +34 660 396 820</desc>
+    <desc>Av. De Compostela 19, Palas de Rei · Tel +34 660 396 820</desc>
     <sym>Lodging</sym>
-    <cmt>Av. De Compostela 19, Palas de Rei Â· Tel +34 660 396 820</cmt>
+    <cmt>Av. De Compostela 19, Palas de Rei · Tel +34 660 396 820</cmt>
   </wpt>
   <wpt lat="42.9144589" lon="-8.0181673">
     <name>Xunta Albergue de peregrinos Melide</name>
@@ -59,172 +143,131 @@
   </wpt>
   <wpt lat="42.9158105" lon="-8.0719143">
     <name>Albergue El Alemán</name>
-    <desc>Boente de Riba, Boente Â· Tel +34 677 251 300</desc>
+    <desc>Boente de Riba, Boente · Tel +34 677 251 300</desc>
     <sym>Lodging</sym>
-    <cmt>Boente de Riba, Boente Â· Tel +34 677 251 300</cmt>
+    <cmt>Boente de Riba, Boente · Tel +34 677 251 300</cmt>
   </wpt>
   <wpt lat="42.9247810" lon="-8.0975710">
     <name>Albergue Santiago</name>
-    <desc>Castañeda, Fraga Alta Â· Tel +34 981 501 711</desc>
+    <desc>Castañeda, Fraga Alta · Tel +34 981 501 711</desc>
     <sym>Lodging</sym>
-    <cmt>Castañeda, Fraga Alta Â· Tel +34 981 501 711</cmt>
+    <cmt>Castañeda, Fraga Alta · Tel +34 981 501 711</cmt>
   </wpt>
   <wpt lat="42.9304181" lon="-8.1313977">
     <name>Albergue pension Los Caminantes</name>
-    <desc>Ribadiso s/n, Ribadiso da Baixo Â· Tel +34 647 020 600</desc>
+    <desc>Ribadiso s/n, Ribadiso da Baixo · Tel +34 647 020 600</desc>
     <sym>Lodging</sym>
-    <cmt>Ribadiso s/n, Ribadiso da Baixo Â· Tel +34 647 020 600</cmt>
+    <cmt>Ribadiso s/n, Ribadiso da Baixo · Tel +34 647 020 600</cmt>
   </wpt>
   <wpt lat="42.9305211" lon="-8.1360915">
     <name>Albergue Milpes</name>
-    <desc>Ribadiso 7, Ribadiso da Baixo Â· Tel +34 981 500 425</desc>
+    <desc>Ribadiso 7, Ribadiso da Baixo · Tel +34 981 500 425</desc>
     <sym>Lodging</sym>
-    <cmt>Ribadiso 7, Ribadiso da Baixo Â· Tel +34 981 500 425</cmt>
+    <cmt>Ribadiso 7, Ribadiso da Baixo · Tel +34 981 500 425</cmt>
   </wpt>
   <wpt lat="42.9304554" lon="-8.1363758">
     <name>Albergue Miraiso</name>
-    <desc>Ribadiso 8, Ribadiso da Baixo Â· Tel +34 634 117 568</desc>
+    <desc>Ribadiso 8, Ribadiso da Baixo · Tel +34 634 117 568</desc>
     <sym>Lodging</sym>
-    <cmt>Ribadiso 8, Ribadiso da Baixo Â· Tel +34 634 117 568</cmt>
+    <cmt>Ribadiso 8, Ribadiso da Baixo · Tel +34 634 117 568</cmt>
   </wpt>
   <wpt lat="42.9300165" lon="-8.1529810">
     <name>Albergue Los Tres Abetos</name>
-    <desc>Rúa Lugo 147, Arzúa Â· Tel +34 649 771 142</desc>
+    <desc>Rúa Lugo 147, Arzúa · Tel +34 649 771 142</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa Lugo 147, Arzúa Â· Tel +34 649 771 142</cmt>
+    <cmt>Rúa Lugo 147, Arzúa · Tel +34 649 771 142</cmt>
   </wpt>
   <wpt lat="42.9298200" lon="-8.1540700">
     <name>Albergue de Selmo</name>
-    <desc>c/ de Lugo 133, Arzúa Â· Tel +34 981 939 018</desc>
+    <desc>c/ de Lugo 133, Arzúa · Tel +34 981 939 018</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Lugo 133, Arzúa Â· Tel +34 981 939 018</cmt>
+    <cmt>c/ de Lugo 133, Arzúa · Tel +34 981 939 018</cmt>
   </wpt>
   <wpt lat="42.9307706" lon="-8.1545114">
     <name>Xunta Albergue de Ribadiso de Baixo</name>
-    <desc>Ribadiso s/n, Ribadiso da Baixo Â· Tel +34 660 396 823</desc>
+    <desc>Ribadiso s/n, Ribadiso da Baixo · Tel +34 660 396 823</desc>
     <sym>Lodging</sym>
-    <cmt>Ribadiso s/n, Ribadiso da Baixo Â· Tel +34 660 396 823</cmt>
+    <cmt>Ribadiso s/n, Ribadiso da Baixo · Tel +34 660 396 823</cmt>
   </wpt>
   <wpt lat="42.9291858" lon="-8.1555675">
     <name>Albergue Santiago Apostol</name>
-    <desc>c/ de Lugo 107, Arzúa Â· Tel +34 981 508 132</desc>
+    <desc>c/ de Lugo 107, Arzúa · Tel +34 981 508 132</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Lugo 107, Arzúa Â· Tel +34 981 508 132</cmt>
+    <cmt>c/ de Lugo 107, Arzúa · Tel +34 981 508 132</cmt>
   </wpt>
   <wpt lat="42.9290355" lon="-8.1552957">
     <name>Albergue Don Quijote</name>
-    <desc>c/ de Lugo 130 -1º, Arzúa Â· Tel +34 981 500 139</desc>
+    <desc>c/ de Lugo 130 -1º, Arzúa · Tel +34 981 500 139</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Lugo 130 -1º, Arzúa Â· Tel +34 981 500 139</cmt>
+    <cmt>c/ de Lugo 130 -1º, Arzúa · Tel +34 981 500 139</cmt>
   </wpt>
   <wpt lat="42.9288748" lon="-8.1557499">
     <name>Albergue Ultreia</name>
-    <desc>c/ de Lugo 126, Arzúa Â· Tel +34 981 500 471</desc>
+    <desc>c/ de Lugo 126, Arzúa · Tel +34 981 500 471</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Lugo 126, Arzúa Â· Tel +34 981 500 471</cmt>
+    <cmt>c/ de Lugo 126, Arzúa · Tel +34 981 500 471</cmt>
   </wpt>
   <wpt lat="42.9286699" lon="-8.1561600">
     <name>Albergue de Camino</name>
-    <desc>c/ de Lugo 118, Arzúa Â· Tel +34 981 500 415</desc>
+    <desc>c/ de Lugo 118, Arzúa · Tel +34 981 500 415</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Lugo 118, Arzúa Â· Tel +34 981 500 415</cmt>
+    <cmt>c/ de Lugo 118, Arzúa · Tel +34 981 500 415</cmt>
   </wpt>
   <wpt lat="42.9261693" lon="-8.1635777">
     <name>Albergue San Francisco</name>
-    <desc>C. Carmen 7, Arzúa Â· Tel +34 881 979 304</desc>
+    <desc>C. Carmen 7, Arzúa · Tel +34 881 979 304</desc>
     <sym>Lodging</sym>
-    <cmt>C. Carmen 7, Arzúa Â· Tel +34 881 979 304</cmt>
+    <cmt>C. Carmen 7, Arzúa · Tel +34 881 979 304</cmt>
   </wpt>
   <wpt lat="42.9270632" lon="-8.1605726">
     <name>Albergue-Pensión Cima do Lugar</name>
-    <desc>C. Cima do Lugar 22, Arzúa Â· Tel +34 661 633 669</desc>
+    <desc>C. Cima do Lugar 22, Arzúa · Tel +34 661 633 669</desc>
     <sym>Lodging</sym>
-    <cmt>C. Cima do Lugar 22, Arzúa Â· Tel +34 661 633 669</cmt>
+    <cmt>C. Cima do Lugar 22, Arzúa · Tel +34 661 633 669</cmt>
   </wpt>
   <wpt lat="42.9263119" lon="-8.1625438">
     <name>Xunta Albergue de peregrinos de Arzúa</name>
-    <desc>C. Cima do Lugar 6, Arzúa Â· Tel +34 660 396 824</desc>
+    <desc>C. Cima do Lugar 6, Arzúa · Tel +34 660 396 824</desc>
     <sym>Lodging</sym>
-    <cmt>C. Cima do Lugar 6, Arzúa Â· Tel +34 660 396 824</cmt>
+    <cmt>C. Cima do Lugar 6, Arzúa · Tel +34 660 396 824</cmt>
   </wpt>
   <wpt lat="42.9264602" lon="-8.1623600">
     <name>Albergue Casa del Peregrino</name>
-    <desc>C. Cima do Lugar 7, Arzúa Â· Tel +34 690 813 566</desc>
+    <desc>C. Cima do Lugar 7, Arzúa · Tel +34 690 813 566</desc>
     <sym>Lodging</sym>
-    <cmt>C. Cima do Lugar 7, Arzúa Â· Tel +34 690 813 566</cmt>
+    <cmt>C. Cima do Lugar 7, Arzúa · Tel +34 690 813 566</cmt>
   </wpt>
   <wpt lat="42.9273281" lon="-8.1641477">
     <name>Pension del Peregrino</name>
-    <desc>C. Ramón Franco 7, Arzúa Â· Tel +34 981 500 908</desc>
+    <desc>C. Ramón Franco 7, Arzúa · Tel +34 981 500 908</desc>
     <sym>Lodging</sym>
-    <cmt>C. Ramón Franco 7, Arzúa Â· Tel +34 981 500 908</cmt>
+    <cmt>C. Ramón Franco 7, Arzúa · Tel +34 981 500 908</cmt>
   </wpt>
   <wpt lat="42.9271008" lon="-8.1650850">
     <name>Albergue Los Caminantes</name>
-    <desc>c/ de Santiago 14, Arzúa Â· Tel +34 647 020 600</desc>
+    <desc>c/ de Santiago 14, Arzúa · Tel +34 647 020 600</desc>
     <sym>Lodging</sym>
-    <cmt>c/ de Santiago 14, Arzúa Â· Tel +34 647 020 600</cmt>
+    <cmt>c/ de Santiago 14, Arzúa · Tel +34 647 020 600</cmt>
   </wpt>
   <wpt lat="42.9271695" lon="-8.1591721">
     <name>Albergue pension Arzúa</name>
-    <desc>c/ Rosalía de Castro 2, Arzúa Â· Tel +34 981 508 233</desc>
+    <desc>c/ Rosalía de Castro 2, Arzúa · Tel +34 981 508 233</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Rosalía de Castro 2, Arzúa Â· Tel +34 981 508 233</cmt>
+    <cmt>c/ Rosalía de Castro 2, Arzúa · Tel +34 981 508 233</cmt>
   </wpt>
   <wpt lat="42.9254535" lon="-8.1640376">
     <name>Albergue Via Lactea</name>
-    <desc>c/ Xosé Neira Vilas 26, Arzúa Â· Tel +34 981 500 581</desc>
+    <desc>c/ Xosé Neira Vilas 26, Arzúa · Tel +34 981 500 581</desc>
     <sym>Lodging</sym>
-    <cmt>c/ Xosé Neira Vilas 26, Arzúa Â· Tel +34 981 500 581</cmt>
+    <cmt>c/ Xosé Neira Vilas 26, Arzúa · Tel +34 981 500 581</cmt>
   </wpt>
   <wpt lat="42.9273226" lon="-8.1640143">
     <name>Albergue del Peregrino</name>
-    <desc>Rúa Norte 7, Arzúa Â· Tel +34 981 500 145</desc>
+    <desc>Rúa Norte 7, Arzúa · Tel +34 981 500 145</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa Norte 7, Arzúa Â· Tel +34 981 500 145</cmt>
+    <cmt>Rúa Norte 7, Arzúa · Tel +34 981 500 145</cmt>
   </wpt>
-  <wpt lat="42.9266874" lon="-8.1641264">
-    <name>Albergie O Santo</name>
-    <desc>Rúa Xosé Neira Vilas 4, Arzúa Â· Tel +34 981 500 957</desc>
-    <sym>Scenic Area</sym>
-    <cmt>Rúa Xosé Neira Vilas 4, Arzúa Â· Tel +34 981 500 957</cmt>
-  </wpt>
-  <wpt lat="42.8036821" lon="-7.6159555">
-    <name>Puente Nova e Ponte Vella, Portomarin</name>
-    <desc>포르토마린 신·구 다리</desc>
-    <sym>Scenic Area</sym>
-    <type>photo</type>
-    <cmt>포르토마린 신·구 다리</cmt>
-  </wpt>
-  <wpt lat="42.8077452" lon="-7.6157069">
-    <name>Igrexa de San Xoan (San Nicolao), Portomarin</name>
-    <desc>산 니콜라스 요새성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 니콜라스 요새성당</cmt>
-  </wpt>
-  <wpt lat="42.8724335" lon="-7.8679648">
-    <name>Iglesia de San Tirso, Palas de Rei</name>
-    <desc>산 티르소 성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 티르소 성당</cmt>
-  </wpt>
-  <wpt lat="42.9134192" lon="-8.0125172">
-    <name>Pulperia Ezequiel</name>
-    <desc>뽈뽀 맛집 에세키엘</desc>
-    <sym>Restaurant</sym>
-    <type>photo</type>
-    <cmt>뽈뽀 맛집 에세키엘</cmt>
-  </wpt>
-  <wpt lat="42.9137709" lon="-8.0129163">
-    <name>Capela de San Roque, Melide</name>
-    <desc>산 로케 예배당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산 로케 예배당</cmt>
-  </wpt>
-    <wpt lat="42.777237" lon="-7.413752"><name>Escalinata</name><desc>카페 · 길 위 · 0.5 km</desc><sym>Bar</sym></wpt>
+  <wpt lat="42.777237" lon="-7.413752"><name>Escalinata</name><desc>카페 · 길 위 · 0.5 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.777196" lon="-7.413817"><name>식수대</name><desc>식수대 · 길 위 · 0.5 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.776858" lon="-7.417680"><name>Fonte de San Salvador</name><desc>식수대 · 길 위 · 0.9 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.777687" lon="-7.419710"><name>식수대</name><desc>식수대 · 왼쪽 25 m · 1.1 km</desc><sym>Water</sym></wpt>
@@ -272,17 +315,7 @@
   <wpt lat="42.915852" lon="-8.078295"><name>Fuente Saleta</name><desc>카페 · 왼쪽 40 m · 68.5 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.923765" lon="-8.094293"><name>Café-Bar No Camiño</name><desc>카페 · Mo-Su 09:00-17:00 · 오른쪽 20 m · 70.4 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.927552" lon="-8.159271"><name>Manolo</name><desc>카페 · 길 위 · 76.3 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.785165" lon="-7.542200"><name>A Pena / 100 km marker</name><desc>산티아고까지 100 km 표지석</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.796345" lon="-7.602367"><name>Vilachá</name><desc>빌라차 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.805140" lon="-7.616820"><name>Portomarín</name><desc>포르토마린 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.807790" lon="-7.615550"><name>Igrexa de San Xoán de Portomarín</name><desc>포르토마린 산 소안 성당 · 경로에서 약 312m 떨어짐; 방문 시 경로 확인</desc><sym>Church</sym></wpt>
-  <wpt lat="42.873010" lon="-7.868400"><name>Palas de Rei</name><desc>팔라스 데 레이 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.874000" lon="-7.868000"><name>Igrexa de San Tirso</name><desc>팔라스 데 레이 산 티르소 성당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.913420" lon="-8.012500"><name>Pulpería Ezequiel</name><desc>멜리데 문어 요리 전문점</desc><sym>Restaurant</sym></wpt>
-  <wpt lat="42.913580" lon="-8.012790"><name>Melide</name><desc>멜리데 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.913600" lon="-8.012800"><name>Capela de San Roque</name><desc>멜리데 산 로케 경당</desc><sym>Church</sym></wpt>
-  <wpt lat="42.927680" lon="-8.159280"><name>Arzúa</name><desc>아르수아 마을</desc><sym>Flag</sym></wpt>
-<trk>
+  <trk>
     <name>camino-day12-bike-tmp</name>
     <trkseg>
       <trkpt lat="42.7749000" lon="-7.4088500">

@@ -3,17 +3,77 @@
   <metadata>
     <name>Camino day13</name>
   </metadata>
-  <wpt lat="42.9284820" lon="-8.2144991">
-    <name>Albergue Taberna Vella</name>
-    <desc>Lugar de Taberna Vella s/n, As Quintas Â· Tel +34 687 543 810</desc>
-    <sym>Restaurant</sym>
-    <cmt>Lugar de Taberna Vella s/n, As Quintas Â· Tel +34 687 543 810</cmt>
+    <wpt lat="42.9072100" lon="-8.3640200">
+    <name>오 페드로우소 마을</name>
+    <desc>O Pedrouzo · ○ 휴식·보급</desc>
+    <sym>Flag</sym>
+    <cmt>#152 · O Pedrouzo · ○ 휴식·보급</cmt>
   </wpt>
-  <wpt lat="42.9160969" lon="-8.2431664">
-    <name>Albergue A Ponte de Ferreiros</name>
-    <desc>A Ponte de ferreiros 1, A Calle de Ferreiros Â· Tel +34 665 641 877</desc>
+  <wpt lat="42.8892880" lon="-8.4938210">
+    <name>몬테 도 고소 순례자 동상</name>
+    <desc>두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징 · △ 정차·사진</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#153 · 두명의 순례자가 목적지 도달한 기쁨과 성취감을 상징 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8817290" lon="-8.5417970">
+    <name>산티아고 아니마스 경당</name>
+    <desc>연옥의 영혼을 표현한 제단 장식 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#154 · 연옥의 영혼을 표현한 제단 장식 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8804000" lon="-8.5446280">
+    <name>산티아고 대성당</name>
+    <desc>오브라도이로 광장과 대성당 정면 · △ 정차·사진</desc>
+    <sym>Church</sym>
+    <cmt>#155 · 오브라도이로 광장과 대성당 정면 · △ 정차·사진</cmt>
+  </wpt>
+  <wpt lat="42.8813510" lon="-8.5447710">
+    <name>자전거 반납</name>
+    <desc>Bike return · Hospedería San Martín Pinario</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#156 · Bike return · Hospedería San Martín Pinario</cmt>
+  </wpt>
+  <wpt lat="42.8763840" lon="-8.5447550">
+    <name>★ 우리 숙소 · Hotel Universal · Praza de Galicia 2, Santiago de Compostela</name>
+    <desc>Hotel Universal · 숙소(Day 13)</desc>
     <sym>Lodging</sym>
-    <cmt>A Ponte de ferreiros 1, A Calle de Ferreiros Â· Tel +34 665 641 877</cmt>
+    <cmt>#157 · Hotel Universal · 숙소(Day 13)</cmt>
+  </wpt>
+  <wpt lat="42.8820720" lon="-8.5468940">
+    <name>순례자 사무소</name>
+    <desc>Pilgrim's Office (Compostela)</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#158 · Pilgrim's Office (Compostela)</cmt>
+  </wpt>
+  <wpt lat="42.8803980" lon="-8.5431000">
+    <name>산 파이오 데 안테알타레스 수도원</name>
+    <desc>[추천 2 내부] 야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소 · 내부관람</desc>
+    <sym>Church</sym>
+    <cmt>#159 · [추천 2 내부] 야고보의 유해를 보호하고 초기 순례자들을 돌보았던 장소 · 내부관람</cmt>
+  </wpt>
+  <wpt lat="42.8817290" lon="-8.5417970">
+    <name>산티아고 영혼의 예배당</name>
+    <desc>예수의 수난을 묘사한 내부 부조 작품.</desc>
+    <sym>Church</sym>
+    <cmt>#160 · 예수의 수난을 묘사한 내부 부조 작품.</cmt>
+  </wpt>
+  <wpt lat="42.8821350" lon="-8.5442760">
+    <name>산 마르틴 피나리오 수도원</name>
+    <desc>갈리시아 바로크 건축을 대표하는 역사적인 건축물</desc>
+    <sym>Church</sym>
+    <cmt>#161 · 갈리시아 바로크 건축을 대표하는 역사적인 건축물</cmt>
+  </wpt>
+  <wpt lat="42.8803630" lon="-8.5461960">
+    <name>라호이 궁전</name>
+    <desc>산티아고 시청과 갈리시아 자치정부의 역사적인 궁전</desc>
+    <sym>Scenic Area</sym>
+    <cmt>#162 · 산티아고 시청과 갈리시아 자치정부의 역사적인 궁전</cmt>
+  </wpt>
+<wpt lat="42.9160969" lon="-8.2431664">
+    <name>Albergue A Ponte de Ferreiros</name>
+    <desc>A Ponte de ferreiros 1, A Calle de Ferreiros · Tel +34 665 641 877</desc>
+    <sym>Lodging</sym>
+    <cmt>A Ponte de ferreiros 1, A Calle de Ferreiros · Tel +34 665 641 877</cmt>
   </wpt>
   <wpt lat="42.9183120" lon="-8.3358020">
     <name>Xunta Albergue de peregrinos de Santa Irene</name>
@@ -23,31 +83,17 @@
   </wpt>
   <wpt lat="42.9002318" lon="-8.4477384">
     <name>Albergue A Fábrica</name>
-    <desc>Lavacolla 55, Lavacolla Â· Tel +34 681 075 647</desc>
+    <desc>Lavacolla 55, Lavacolla · Tel +34 681 075 647</desc>
     <sym>Lodging</sym>
-    <cmt>Lavacolla 55, Lavacolla Â· Tel +34 681 075 647</cmt>
+    <cmt>Lavacolla 55, Lavacolla · Tel +34 681 075 647</cmt>
   </wpt>
   <wpt lat="42.8881164" lon="-8.4962436">
     <name>Xunta Albergue de peregrinos del Monte do Gozo</name>
-    <desc>Rúa do Gozo 18, Monte do Gozo Â· Tel +34 981 558 942</desc>
+    <desc>Rúa do Gozo 18, Monte do Gozo · Tel +34 981 558 942</desc>
     <sym>Lodging</sym>
-    <cmt>Rúa do Gozo 18, Monte do Gozo Â· Tel +34 981 558 942</cmt>
+    <cmt>Rúa do Gozo 18, Monte do Gozo · Tel +34 981 558 942</cmt>
   </wpt>
-  <wpt lat="42.8855639" lon="-8.5005446">
-    <name>Monte do Gozo</name>
-    <desc>환희의 언덕</desc>
-    <sym>Summit</sym>
-    <type>photo</type>
-    <cmt>환희의 언덕</cmt>
-  </wpt>
-  <wpt lat="42.8806880" lon="-8.5443954">
-    <name>Catedral de Santiago de Compostela</name>
-    <desc>산티아고 대성당</desc>
-    <sym>Church</sym>
-    <type>photo</type>
-    <cmt>산티아고 대성당</cmt>
-  </wpt>
-    <wpt lat="42.927552" lon="-8.159271"><name>Manolo</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
+  <wpt lat="42.927552" lon="-8.159271"><name>Manolo</name><desc>카페 · 길 위 · 0.0 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.927135" lon="-8.160592"><name>식수대</name><desc>식수대 · 길 위 · 0.1 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.926172" lon="-8.163741"><name>O Filloas</name><desc>바 · 길 위 · 0.4 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.926920" lon="-8.168542"><name>식수대</name><desc>식수대 · 길 위 · 0.8 km</desc><sym>Water</sym></wpt>
@@ -85,10 +131,7 @@
   <wpt lat="42.881161" lon="-8.537973"><name>식수대</name><desc>식수대 · 길 위 · 38.2 km</desc><sym>Water</sym></wpt>
   <wpt lat="42.881675" lon="-8.539013"><name>Eiquí</name><desc>카페 · Mo-Th 15:30-18:30 · 길 위 · 38.3 km</desc><sym>Bar</sym></wpt>
   <wpt lat="42.881113" lon="-8.542822"><name>A Gramola</name><desc>카페 · 길 위 · 38.6 km</desc><sym>Bar</sym></wpt>
-  <wpt lat="42.907210" lon="-8.364020"><name>O Pedrouzo</name><desc>오 페드로우소 마을</desc><sym>Flag</sym></wpt>
-  <wpt lat="42.889400" lon="-8.493900"><name>Monte do Gozo pilgrim statue</name><desc>몬테 도 고소 순례자 동상</desc><sym>Scenic Area</sym></wpt>
-  <wpt lat="42.880640" lon="-8.544500"><name>Catedral de Santiago de Compostela</name><desc>산티아고 대성당</desc><sym>Church</sym></wpt>
-<trk>
+  <trk>
     <name>Camino day13</name>
     <trkseg>
       <trkpt lat="42.9276800" lon="-8.1592800">
