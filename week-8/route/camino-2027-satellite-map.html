@@ -11,7 +11,8 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
   body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;background:#0d1117;color:#2B2B29}
-  #map{position:absolute;top:0;left:0;right:0;height:76%;background:#1b2330}
+  #mapBox{position:absolute;top:0;left:0;right:0;height:76%;background:#1b2330;overflow:hidden}
+  #map{position:absolute;top:0;left:0;width:100%;height:100%;background:#1b2330}
   #prof{position:absolute;left:0;right:0;bottom:0;height:24%;background:#fff;border-top:1px solid rgba(0,0,0,.12)}
   #prof svg{display:block;width:100%;height:100%}
   .pf-ax{font-family:'IBM Plex Sans KR',sans-serif;font-size:9.5px;fill:#9A9280}
@@ -46,7 +47,7 @@
   @media(max-width:650px){
     .panel{left:7px;right:7px;top:7px;width:auto;padding:10px} .title{font-size:15px}
     .days{gap:4px} .day{padding:8px 0;font-size:12px}
-    #map{height:70%} #prof{height:30%}
+    #mapBox{height:70%} #prof{height:30%}
   }
   .lvb{position:relative;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:3px 9px 3px 8px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,calc(-100% - 14px))}
   .lvb.bin{background:#1E5FB4}.lvb.jin{background:#C92A2A}.lvb.stale{opacity:.6}
@@ -79,10 +80,24 @@
   #wpRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
   #wpRow button{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#1B2430}
   #wpRow button.on{background:#1E7A46;color:#fff;border-color:#1E7A46}
+  /* 12/31: 진행 방향 위로 (지도 회전) + 나침반 */
+  #compass{position:absolute;top:10px;right:10px;z-index:900;width:56px;height:56px;cursor:pointer}
+  .cring{position:relative;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);border:2px solid #1B2430;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:rotate(var(--rot,0deg));transition:transform .15s linear}
+  .cring .cn,.cring .cs{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:#1B2430}
+  .cring .cn{top:3px;color:#C92A2A}.cring .cs{bottom:3px;color:#1B2430;opacity:.6}
+  .cring i{position:absolute;left:50%;top:50%;width:0;height:0;margin:-14px 0 0 -6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:16px solid #C92A2A}
+  .cring i:after{content:"";position:absolute;left:-6px;top:16px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:12px solid #1B2430}
+  #compass.hdg .cring{border-color:#FFB400;box-shadow:0 0 0 3px rgba(255,180,0,.35),0 2px 8px rgba(0,0,0,.4)}
+  #compass small{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 0 3px #000;white-space:nowrap}
+  #mapBox.hdg .leaflet-control-zoom{display:none}
+  #mapBox.hdg .wpi{transform:translate(-50%,-50%) rotate(var(--unrot,0deg))}
+  #mapBox.hdg .lvb{transform:translate(-50%,calc(-100% - 14px)) rotate(var(--unrot,0deg))}
+  #mapBox.hdg .kmlab,#mapBox.hdg .endlab{display:inline-block;transform:rotate(var(--unrot,0deg))}
+  #mapBox.hdg .leaflet-popup{transform:rotate(var(--unrot,0deg))!important}
 </style>
 </head>
 <body>
-<div id="map"></div>
+<div id="mapBox"><div id="map"></div><div id="compass" title="누르면 진행 방향 위로 / 북쪽 위로"><div class="cring"><span class="cn">N</span><span class="cs">S</span><i></i></div></div></div>
 <div id="prof"></div>
 <div class="panel" id="panel">
   <button class="fold" id="fold" aria-expanded="true">
@@ -234,7 +249,7 @@ window.addEventListener("resize",function(){ if(cur==="all")drawProfileAll();els
 
 /* ═══ BIN · JIN 실시간 위치 (12/30) — 주행 페이지가 올리는 누적 km 를 위성 지도·고도 그림에 표시
    · 부모 페이지(camino-live.js) 가 postMessage 로 넘겨주면 그걸 쓰고, 없으면 Apps Script 를 직접 15초마다 읽습니다 */
-var PROF=null; window.LIVE={}; var liveLayer=L.layerGroup().addTo(map), liveMk={};
+var PROF=PROF||null; window.LIVE={};   /* 12/31: 처음 그린 프로필의 PROF 를 지우지 않음 (새 창에서 세로선이 안 보이던 버그) */ var liveLayer=L.layerGroup().addTo(map), liveMk={};
 var WHO={bin:{n:"BIN",c:"#1E5FB4"},jin:{n:"JIN",c:"#C92A2A"}};
 var EXEC="https://script.google.com/macros/s/AKfycbz_hOt0SGogE6jSKgqlFxPaLEGUJb-_3_f11m9rpOJNAQzk0Bu6GqFfSa2fVxjkF_Aoyw/exec", KEY="camino2027-bin-jin-x7k2m9", STALE=45*60*1000;
 var DAYOFF={}; (function(){ var o=0; ORDER.forEach(function(d){ DAYOFF[d]=o; o+=TR[d].km; }); })();
@@ -302,7 +317,9 @@ function simUI(){
     +'<select data-z="1" title="확대"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[15,16,17,18].map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
     +'<button data-c="1" class="'+(SIM.follow?"on":"")+'">'+(SIM.follow?"📍 자동 이동":"자동 이동 꺼짐")+'</button>'
     +'<button data-l="1" class="'+(SIM.mode==="local"?"on":"")+'" title="같은 PC 의 다른 창에서 주행하기 모의주행을 켜면 자동으로 연결됩니다">🔗 이 PC 주행하기'+(SIM.mode==="local"?" 연결됨":"")+'</button>'
+    +'<button data-r="1" class="'+((typeof ROT!=="undefined"&&ROT.on)?"on":"")+'" title="지도를 진행 방향이 위로 오게 돌립니다 (나침반을 눌러도 됨)">🧭 진행 방향 위로</button>'
     +'<small>폰은 BIN/JIN 따라가기(서버 경유 · 15초) · 같은 PC 의 다른 창은 🔗 로 바로 동기화</small><div id="simInfo"></div>';
+  row.querySelector("button[data-r]").addEventListener("click",function(){ rotSet(!ROT.on); });
   row.querySelector("button[data-l]").addEventListener("click",function(){ if(SIM.mode==="local") simStop(); else { simStop(); SIM.mode="local"; SIM.localWho=null; simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent="같은 PC 의 다른 창에서 주행하기 → 모의주행을 켜면 연결됩니다 (같은 브라우저여야 함)"; } });
   row.querySelectorAll("button[data-f]").forEach(function(b){ b.addEventListener("click",function(){ simFollow(b.dataset.f); }); });
   row.querySelector("button[data-p]").addEventListener("click",function(){ SIM.mode==="play"?simStop():simPlay(); });
@@ -340,14 +357,20 @@ function simDraw(){
   var cls="tri"+(SIM.mode==="follow"?" "+SIM.who:(SIM.mode==="local"?" "+(SIM.localWho||"bin"):""));
   if(!SIM.tri){ SIM.tri=L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<div class="'+cls+'" id="simTri"></div>',iconSize:[22,30],iconAnchor:[11,18]}),zIndexOffset:2000,interactive:false}).addTo(map); }
   else SIM.tri.setLatLng([P.lat,P.lon]);
-  var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+hdg.toFixed(0)+"deg)";
+  rotTick(hdg);
+  var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+(hdg+ROT.deg).toFixed(0)+"deg)";
   if(SIM.follow){
     /* 조작판이 지도 왼쪽을 가리므로, 보이는 영역(조작판 오른쪽)의 가운데에 삼각형이 오도록 */
     var sz=map.getSize(), pn=document.getElementById("panel"), mr=map.getContainer().getBoundingClientRect(), px0=0;
     if(pn && sz.x>700){ var pr=pn.getBoundingClientRect(); if(pr.right>mr.left && pr.bottom>mr.top+sz.y*0.5) px0=Math.min(sz.x*0.7, pr.right-mr.left); }
-    var cx=px0+(sz.x-px0)/2, cy=sz.y/2, z=SIM.zoom||map.getZoom();
-    var want=L.point(cx,cy), pt=map.latLngToContainerPoint([P.lat,P.lon]);
+    var bw=ROT.box.clientWidth, bh=ROT.box.clientHeight, z=SIM.zoom||map.getZoom(), want;
+    if(ROT.on){ /* 상자 안 원하는 자리(조작판 오른쪽, 아래쪽 60%) → 회전된 지도 좌표로 */
+      var vx=(px0+(bw-px0)/2)-bw/2, vy=bh*0.62-bh/2, r=-ROT.deg*Math.PI/180;
+      want=L.point(sz.x/2+vx*Math.cos(r)-vy*Math.sin(r), sz.y/2+vx*Math.sin(r)+vy*Math.cos(r));
+    } else want=L.point(px0+(sz.x-px0)/2, sz.y/2);
+    var pt=map.latLngToContainerPoint([P.lat,P.lon]);
     if(Math.abs(map.getZoom()-z)>=0.5){ map.setView([P.lat,P.lon],z,{animate:false}); pt=map.latLngToContainerPoint([P.lat,P.lon]); map.panBy(pt.subtract(want),{animate:false}); }
+    else if(ROT.on){ var dd=pt.distanceTo(want); if(dd>4) map.panBy(pt.subtract(want).multiplyBy(Math.min(1,0.25+dd/400)),{animate:false}); }
     else if(pt.x<px0+(sz.x-px0)*0.25||pt.x>px0+(sz.x-px0)*0.75||pt.y<sz.y*0.25||pt.y>sz.y*0.75) map.panBy(pt.subtract(want),{animate:true,duration:0.4});
   }
   if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
@@ -416,6 +439,33 @@ function wpUI(){
 map.on("zoomend",function(){ wpDraw(); });
 var _drawDay=drawDay; drawDay=function(n){ _drawDay(n); wpDraw(); };
 wpUI(); wpDraw();
+
+
+/* ═══ 12/31 진행 방향 위로 — Leaflet 은 회전을 모르므로 #map 을 상자(#mapBox)보다 큰 정사각형으로 만들어 CSS 로 돌립니다.
+   라벨·배지·풍선은 반대로 돌려 글자가 바로 서게. 따라가기/재생 중에만 의미가 있습니다. */
+var ROT={on:false, deg:0, target:0, box:document.getElementById("mapBox"), el:document.getElementById("map")};
+function rotLayout(){
+  var b=ROT.box.getBoundingClientRect(), w=b.width, h=b.height;
+  if(ROT.on){ var S=Math.ceil(Math.sqrt(w*w+h*h)); ROT.el.style.width=S+"px"; ROT.el.style.height=S+"px"; ROT.el.style.left=((w-S)/2)+"px"; ROT.el.style.top=((h-S)/2)+"px"; }
+  else { ROT.el.style.width="100%"; ROT.el.style.height="100%"; ROT.el.style.left="0"; ROT.el.style.top="0"; ROT.el.style.transform=""; }
+  map.invalidateSize({animate:false});
+}
+function rotApply(){
+  ROT.el.style.transform=ROT.on?"rotate("+ROT.deg.toFixed(1)+"deg)":"";
+  ROT.box.style.setProperty("--unrot",(-ROT.deg).toFixed(1)+"deg");
+  document.getElementById("compass").style.setProperty("--rot",ROT.deg.toFixed(1)+"deg");
+}
+function rotSet(on){
+  ROT.on=!!on; ROT.box.classList.toggle("hdg",ROT.on); document.getElementById("compass").classList.toggle("hdg",ROT.on);
+  if(!ROT.on){ ROT.deg=0; ROT.target=0; }
+  rotLayout(); rotApply(); simUI(); if(SIM.tri) simDraw();
+}
+function rotTick(hdg){                     /* 진행 방향(도) → 지도 회전각 = -hdg, 부드럽게 */
+  if(!ROT.on) return;
+  ROT.target=-hdg; var d=((ROT.target-ROT.deg+540)%360)-180; ROT.deg+=d*0.12; rotApply();
+}
+document.getElementById("compass").addEventListener("click",function(){ rotSet(!ROT.on); });
+window.addEventListener("resize",function(){ rotLayout(); });
 
 simUI();
 
