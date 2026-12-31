@@ -291,7 +291,9 @@ function simUI(){
     +'<select data-s="1" title="재생 배속">'+[1,2,5,10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===SIM.speed?' selected':'')+'>×'+v+'</option>'; }).join("")+'</select>'
     +'<select data-z="1" title="확대"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[15,16,17,18].map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
     +'<button data-c="1" class="'+(SIM.follow?"on":"")+'">'+(SIM.follow?"📍 자동 이동":"자동 이동 꺼짐")+'</button>'
-    +'<small>폰에서 "주행하기 → 모의주행" 을 켜면 같은 위치를 여기서 삼각형으로 봅니다</small><div id="simInfo"></div>';
+    +'<button data-l="1" class="'+(SIM.mode==="local"?"on":"")+'" title="같은 PC 의 다른 창에서 주행하기 모의주행을 켜면 자동으로 연결됩니다">🔗 이 PC 주행하기'+(SIM.mode==="local"?" 연결됨":"")+'</button>'
+    +'<small>폰은 BIN/JIN 따라가기(서버 경유 · 15초) · 같은 PC 의 다른 창은 🔗 로 바로 동기화</small><div id="simInfo"></div>';
+  row.querySelector("button[data-l]").addEventListener("click",function(){ if(SIM.mode==="local") simStop(); else { simStop(); SIM.mode="local"; SIM.localWho=null; simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent="같은 PC 의 다른 창에서 주행하기 → 모의주행을 켜면 연결됩니다 (같은 브라우저여야 함)"; } });
   row.querySelectorAll("button[data-f]").forEach(function(b){ b.addEventListener("click",function(){ simFollow(b.dataset.f); }); });
   row.querySelector("button[data-p]").addEventListener("click",function(){ SIM.mode==="play"?simStop():simPlay(); });
   row.querySelector("select[data-s]").addEventListener("change",function(e){ SIM.speed=+e.target.value; if(SIM.mode==="play"){ SIM.km0=SIM.km; SIM.t0=performance.now(); } });
@@ -325,7 +327,7 @@ function simLoop(){
 }
 function simDraw(){
   var P=posOf(SIM.km), Q=posOf(Math.min(SIM.km+0.02, 9999)), hdg=Math.atan2((Q.lon-P.lon)*Math.cos(P.lat*Math.PI/180),Q.lat-P.lat)*180/Math.PI;
-  var cls="tri"+(SIM.mode==="follow"?" "+SIM.who:"");
+  var cls="tri"+(SIM.mode==="follow"?" "+SIM.who:(SIM.mode==="local"?" "+(SIM.localWho||"bin"):""));
   if(!SIM.tri){ SIM.tri=L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<div class="'+cls+'" id="simTri"></div>',iconSize:[22,30],iconAnchor:[11,18]}),zIndexOffset:2000,interactive:false}).addTo(map); }
   else SIM.tri.setLatLng([P.lat,P.lon]);
   var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+hdg.toFixed(0)+"deg)";
@@ -341,10 +343,21 @@ function simDraw(){
   if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
   var i=document.getElementById("simInfo");
   if(i){ var spd=SIM.mode==="play"?SIM.base*SIM.speed:SIM.rate; var ago=SIM.mode==="follow"?Math.round((Date.now()-SIM.lastAt)/1000):null;
-    i.textContent=(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed)+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m · "+Math.round(spd)+" km/h"+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
+    i.textContent=(SIM.mode==="local"?"🔗 이 PC 주행하기 ("+String(SIM.localWho||"bin").toUpperCase()+(SIM.localPlaying?" · 재생 중":" · 멈춤")+")":(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed))+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m"+(SIM.mode==="local"?"":" · "+Math.round(spd)+" km/h")+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
   /* 고도 그림에도 삼각형 위치 */
   if(PROF){ var svg=document.querySelector("#prof svg"); if(svg){ var o=svg.querySelector("g.simx"); if(o) o.remove(); var x=PROF.mode==="all"?PROF.X(SIM.km):(String(P.day)===String(PROF.day)?PROF.X(P.dayKm):null); if(x!==null){ var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","simx"); g.innerHTML='<line x1="'+x+'" y1="'+PROF.T0+'" x2="'+x+'" y2="'+(PROF.T0+PROF.h)+'" stroke="#FFB400" stroke-width="2"/><circle cx="'+x+'" cy="'+PROF.Y(P.ele)+'" r="5" fill="#FFB400" stroke="#fff" stroke-width="2"/>'; svg.appendChild(g); } } }
 }
+/* 같은 브라우저의 주행하기 창(camino-route-compare.html)이 BroadcastChannel 로 보내는 모의주행 위치 — 지연 0.1초 */
+try{
+  var BCS=new BroadcastChannel("camino-sim");
+  BCS.onmessage=function(e){
+    var m=e.data; if(!m||typeof m.km!=="number"||!m.day) return;
+    if(SIM.mode!=="local"){ if(SIM.mode!==null) return; SIM.mode="local"; simUI(); }   /* 아무것도 안 하고 있으면 자동 연결 */
+    SIM.localWho=m.who||"bin"; SIM.localAt=Date.now(); SIM.localPlaying=m.playing;
+    var off=DAYOFF[m.day]; if(off===undefined) return;
+    SIM.km=off+m.km; simDraw();
+  };
+}catch(e){}
 simUI();
 
 pollLive(); setInterval(function(){ pollLive(); },15000); setInterval(function(){ if(SIM.mode==="follow") pollLive(); },5000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });

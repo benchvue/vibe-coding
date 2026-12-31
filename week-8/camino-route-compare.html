@@ -1052,6 +1052,7 @@ function drawDay0(){
    주행 모드(폰 GPS)나 DAY 0 재생 중 15초마다, OwnTracks 와 같은 모양으로 앱스 스크립트에 POST → Drive live.json → 보기 페이지의 BIN·JIN 표지가 움직임.
    DAY 0 재생은 "시험"이라 재생 중인 자리를 보냅니다 (스크립트 mode:test 면 노선 밖이면 0 km 로 보임). */
 var PUSH={on:true, every:15000, at:0, last:null, ok:0, fail:0};
+var BCS=(typeof BroadcastChannel!=="undefined")?new BroadcastChannel("camino-sim"):null;   /* 12/31: 같은 브라우저의 위성 지도 창과 모의주행 동기화 */
 try{ PUSH.on = localStorage.getItem("navPush")!=="0"; }catch(e){}
 function pushLive(s, now){
   if(!PUSH.on || !LIVEDRV.exec || !s || typeof s.lat!=="number") return;
@@ -1640,6 +1641,8 @@ function navTick(now){
   NAVP.top =Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+tall);
   NAV.cur={lat:s.lat,lon:s.lon};
   if(!NAV.on && NAV.src==="day0" && D0.playing) pushLive(s, Date.now());
+  /* 12/31: 같은 PC 의 위성 지도 창(route/camino-2027-satellite-map.html)에 지금 위치를 바로 넘김 — 서버 없이 BroadcastChannel, 초당 10번 */
+  if(NAV.src==="day0" && D0.day && BCS && now-(NAV._bcAt||0)>100){ NAV._bcAt=now; try{ BCS.postMessage({who:NAV.who||"bin", day:D0.day, km:(typeof s.km==="number"?s.km:D0.km), lat:s.lat, lon:s.lon, hdg:NAV.hdg, playing:!!D0.playing, at:Date.now()}); }catch(e){} }
   if(NAV.on && (!NAVP.ringAt || hav(NAVP.ringAt,s)>4)){ NAVP.ring=ringAround(s.lat,s.lon,WPX_R); NAVP.ringAt={lat:s.lat,lon:s.lon}; }
   /* 예측 중이면 마지막 수신 자리(점선 원)와 덧칠 노선 */
   if(NAV.on && s.last && s.pred && s.pred.ahead>0.005){
