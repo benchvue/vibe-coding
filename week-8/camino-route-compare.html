@@ -419,6 +419,12 @@
     .panel.right{height:48%;top:0;bottom:auto;border-left:none;border-bottom:1px solid var(--line)}
     .toggle.l{left:10px;top:auto;bottom:10px} .toggle.r{right:10px}
   }
+  /* 12/31: 🛰 위성 보기 오버레이 — 주행은 뒤에서 계속 */
+  #satov{position:fixed;inset:0;z-index:95;background:#000;display:none}
+  #satov.on{display:block}
+  #satov iframe{width:100%;height:100%;border:0;display:block}
+  #satov .satx{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#1B2430;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer}
+  .hud-src #hsat{background:#0b3d7a;color:#fff;border-color:#0b3d7a}
 </style>
 </head>
 <body>
@@ -504,6 +510,7 @@
     <button id="hzout" aria-label="축소">－</button>
   </div>
   <div class="hud-restchip hide" id="hrchip"></div>
+  <div id="satov"><iframe id="satif" title="위성 사진 경로"></iframe><button class="satx" id="satx" type="button">◀ 주행 화면으로</button></div>
   <div id="hblack" class="hide" role="button" aria-label="화면 켜기">
     <div class="bk-turn" id="bkTurn"></div>
     <div class="bk-poi" id="bkPoi"></div>
@@ -519,6 +526,7 @@
       <button data-src="gps" id="hsrcG">📍 폰 GPS</button>
       <button id="hplanb" type="button" title="DAY 1 Plan B — 발카를로스 도로(N-135)로 출발">🅱 Plan B</button>
       <button id="hblk" type="button">🌙 화면 끄기</button>
+      <button id="hsat" type="button" title="위성 사진 위에서 지금 위치를 진행 방향으로 봅니다 — 주행·음성은 그대로 계속">🛰 위성 보기</button>
     </div>
     <div class="hud-stat" id="hstat"></div>
     <div class="hud-play" id="hplay">
@@ -1641,8 +1649,14 @@ function navTick(now){
   NAVP.top =Cesium.Cartesian3.fromDegrees(s.lon,s.lat,gnd+tall);
   NAV.cur={lat:s.lat,lon:s.lon};
   if(!NAV.on && NAV.src==="day0" && D0.playing) pushLive(s, Date.now());
-  /* 12/31: 같은 PC 의 위성 지도 창(route/camino-2027-satellite-map.html)에 지금 위치를 바로 넘김 — 서버 없이 BroadcastChannel, 초당 10번 */
-  if(NAV.src==="day0" && D0.day && BCS && now-(NAV._bcAt||0)>100){ NAV._bcAt=now; try{ BCS.postMessage({who:NAV.who||"bin", day:D0.day, km:(typeof s.km==="number"?s.km:D0.km), lat:s.lat, lon:s.lon, hdg:NAV.hdg, playing:!!D0.playing, at:Date.now()}); }catch(e){} }
+  /* 12/31: 같은 브라우저의 위성 지도(창 또는 🛰 오버레이)에 지금 위치를 바로 넘김 — 서버 없이 BroadcastChannel, 초당 10번
+     · 노선 재생(day0+day): 그날 km · 폰 GPS: 노선 색인 기준 전체 누적 km(global) 또는 그날 노선 위 km(day) */
+  if(BCS && now-(NAV._bcAt||0)>100){
+    var bm=null;
+    if(NAV.src==="day0" && D0.day) bm={day:D0.day, km:(typeof s.km==="number"?s.km:D0.km), playing:!!D0.playing};
+    else if(NAV.src==="gps" && GPS.fix && typeof GPS.fix.km==="number"){ if(GPS.fix.track==="d0" && D0.day) bm={day:D0.day, km:GPS.fix.km, playing:null}; else if(GPS.fix.track==="idx") bm={global:true, km:GPS.fix.km, playing:null}; }
+    if(bm){ NAV._bcAt=now; bm.who=NAV.who||"bin"; bm.lat=s.lat; bm.lon=s.lon; bm.hdg=NAV.hdg; bm.at=Date.now(); try{ BCS.postMessage(bm); }catch(e){} }
+  }
   if(NAV.on && (!NAVP.ringAt || hav(NAVP.ringAt,s)>4)){ NAVP.ring=ringAround(s.lat,s.lon,WPX_R); NAVP.ringAt={lat:s.lat,lon:s.lon}; }
   /* 예측 중이면 마지막 수신 자리(점선 원)와 덧칠 노선 */
   if(NAV.on && s.last && s.pred && s.pred.ahead>0.005){
@@ -3500,6 +3514,16 @@ else start();
 
 })();
 
+
+/* ═══ 12/31 🛰 위성 보기 — 위성 지도를 같은 페이지 위에 겹쳐 띄움. 주행·GPS·음성은 뒤에서 그대로, 위치는 BroadcastChannel 로 즉시 연결 */
+(function(){
+  var ov=document.getElementById("satov"), ifr=document.getElementById("satif"), b=document.getElementById("hsat"), x=document.getElementById("satx");
+  if(!ov||!b) return;
+  function open(){ if(!ifr.src) ifr.src="route/camino-2027-satellite-map.html?mini=1&v=20261231"; ov.classList.add("on"); }
+  function close(){ ov.classList.remove("on"); }
+  b.addEventListener("click",open); x.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && ov.classList.contains("on")) close(); });
+})();
 </script>
 </body>
 </html>

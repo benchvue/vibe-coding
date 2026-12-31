@@ -376,7 +376,7 @@ function simDraw(){
   if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
   var i=document.getElementById("simInfo");
   if(i){ var spd=SIM.mode==="play"?SIM.base*SIM.speed:SIM.rate; var ago=SIM.mode==="follow"?Math.round((Date.now()-SIM.lastAt)/1000):null;
-    i.textContent=(SIM.mode==="local"?"🔗 이 PC 주행하기 ("+String(SIM.localWho||"bin").toUpperCase()+(SIM.localPlaying?" · 재생 중":" · 멈춤")+")":(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed))+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m"+(SIM.mode==="local"?"":" · "+Math.round(spd)+" km/h")+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
+    i.textContent=(SIM.mode==="local"?"🔗 이 PC 주행하기 ("+String(SIM.localWho||"bin").toUpperCase()+(SIM.localPlaying===true?" · 재생 중":(SIM.localPlaying===false?" · 멈춤":" · GPS"))+")":(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed))+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m"+(SIM.mode==="local"?"":" · "+Math.round(spd)+" km/h")+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
   /* 고도 그림에도 삼각형 위치 */
   if(PROF){ var svg=document.querySelector("#prof svg"); if(svg){ var o=svg.querySelector("g.simx"); if(o) o.remove(); var x=PROF.mode==="all"?PROF.X(SIM.km):(String(P.day)===String(PROF.day)?PROF.X(P.dayKm):null); if(x!==null){ var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","simx"); g.innerHTML='<line x1="'+x+'" y1="'+PROF.T0+'" x2="'+x+'" y2="'+(PROF.T0+PROF.h)+'" stroke="#FFB400" stroke-width="2"/><circle cx="'+x+'" cy="'+PROF.Y(P.ele)+'" r="5" fill="#FFB400" stroke="#fff" stroke-width="2"/>'; svg.appendChild(g); } } }
 }
@@ -384,11 +384,13 @@ function simDraw(){
 try{
   var BCS=new BroadcastChannel("camino-sim");
   BCS.onmessage=function(e){
-    var m=e.data; if(!m||typeof m.km!=="number"||!m.day) return;
+    var m=e.data; if(!m||typeof m.km!=="number") return;
     if(SIM.mode!=="local"){ if(SIM.mode!==null) return; SIM.mode="local"; simUI(); }   /* 아무것도 안 하고 있으면 자동 연결 */
     SIM.localWho=m.who||"bin"; SIM.localAt=Date.now(); SIM.localPlaying=m.playing;
-    var off=DAYOFF[m.day]; if(off===undefined) return;
-    SIM.km=off+m.km; simDraw();
+    if(m.day){ var off=DAYOFF[m.day]; if(off===undefined) return; SIM.km=off+m.km; }
+    else if(m.global) SIM.km=m.km;          /* 폰 GPS 로 실제 주행 중: 전체 누적 km */
+    else return;
+    simDraw();
   };
 }catch(e){}
 
@@ -467,6 +469,16 @@ function rotTick(hdg){                     /* 진행 방향(도) → 지도 회�
 document.getElementById("compass").addEventListener("click",function(){ rotSet(!ROT.on); });
 window.addEventListener("resize",function(){ rotLayout(); });
 
+/* 12/31 ?mini=1 — 주행하기 안의 "🛰 위성 보기" 오버레이용: 조작판 접고, 진행 방향 위로, 줌 17, 같은 창의 주행하기에 바로 연결 */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get("mini")==="1"){
+    panel.classList.add("closed"); fold.setAttribute("aria-expanded","false");
+    SIM.zoom=17; SIM.follow=true; rotSet(true);
+    if(q.get("follow")){ SIM.mode=null; simFollow(q.get("follow")); }
+    else { SIM.mode="local"; simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent="주행하기와 연결 대기 중…"; }
+  }
+})();
 simUI();
 
 pollLive(); setInterval(function(){ pollLive(); },15000); setInterval(function(){ if(SIM.mode==="follow") pollLive(); },5000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
