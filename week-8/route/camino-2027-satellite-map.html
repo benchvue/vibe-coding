@@ -358,20 +358,20 @@ function simDraw(){
   if(!SIM.tri){ SIM.tri=L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<div class="'+cls+'" id="simTri"></div>',iconSize:[22,30],iconAnchor:[11,18]}),zIndexOffset:2000,interactive:false}).addTo(map); }
   else SIM.tri.setLatLng([P.lat,P.lon]);
   rotTick(hdg);
-  var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+(hdg+ROT.deg).toFixed(0)+"deg)";
+  var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+hdg.toFixed(0)+"deg)";   /* 지도 자체가 돌아가므로 삼각형은 지도 기준 방향 그대로 */
   if(SIM.follow){
     /* 조작판이 지도 왼쪽을 가리므로, 보이는 영역(조작판 오른쪽)의 가운데에 삼각형이 오도록 */
-    var sz=map.getSize(), pn=document.getElementById("panel"), mr=map.getContainer().getBoundingClientRect(), px0=0;
-    if(pn && sz.x>700){ var pr=pn.getBoundingClientRect(); if(pr.right>mr.left && pr.bottom>mr.top+sz.y*0.5) px0=Math.min(sz.x*0.7, pr.right-mr.left); }
-    var bw=ROT.box.clientWidth, bh=ROT.box.clientHeight, z=SIM.zoom||map.getZoom(), want;
+    var sz=map.getSize(), pn=document.getElementById("panel"), mr=ROT.box.getBoundingClientRect(), bw=mr.width, bh=mr.height, px0=0;
+    if(pn && bw>700){ var pr=pn.getBoundingClientRect(); if(pr.right>mr.left && pr.bottom>mr.top+bh*0.5) px0=Math.min(bw*0.7, pr.right-mr.left); }
+    var z=SIM.zoom||map.getZoom(), want;
     if(ROT.on){ /* 상자 안 원하는 자리(조작판 오른쪽, 아래쪽 60%) → 회전된 지도 좌표로 */
       var vx=(px0+(bw-px0)/2)-bw/2, vy=bh*0.62-bh/2, r=-ROT.deg*Math.PI/180;
       want=L.point(sz.x/2+vx*Math.cos(r)-vy*Math.sin(r), sz.y/2+vx*Math.sin(r)+vy*Math.cos(r));
-    } else want=L.point(px0+(sz.x-px0)/2, sz.y/2);
+    } else want=L.point(px0+(bw-px0)/2, bh/2);
     var pt=map.latLngToContainerPoint([P.lat,P.lon]);
     if(Math.abs(map.getZoom()-z)>=0.5){ map.setView([P.lat,P.lon],z,{animate:false}); pt=map.latLngToContainerPoint([P.lat,P.lon]); map.panBy(pt.subtract(want),{animate:false}); }
     else if(ROT.on){ var dd=pt.distanceTo(want); if(dd>4) map.panBy(pt.subtract(want).multiplyBy(Math.min(1,0.25+dd/400)),{animate:false}); }
-    else if(pt.x<px0+(sz.x-px0)*0.25||pt.x>px0+(sz.x-px0)*0.75||pt.y<sz.y*0.25||pt.y>sz.y*0.75) map.panBy(pt.subtract(want),{animate:true,duration:0.4});
+    else if(pt.x<px0+(bw-px0)*0.25||pt.x>px0+(bw-px0)*0.75||pt.y<bh*0.25||pt.y>bh*0.75) map.panBy(pt.subtract(want),{animate:true,duration:0.4});
   }
   if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
   var i=document.getElementById("simInfo");
