@@ -69,6 +69,16 @@
   #simInfo{font-size:12px;color:#1B2430;margin-top:4px;min-height:16px}
   .tri{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:30px solid #FFB400;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(0,0,0,.6));transform-origin:50% 60%}
   .tri.bin{border-bottom-color:#4DA3FF}.tri.jin{border-bottom-color:#FF5E5E}
+  /* 12/31: 명소·서비스 waypoint */
+  .wpi{display:flex;align-items:center;gap:3px;transform:translate(-50%,-50%);white-space:nowrap}
+  .wpi i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #1E7A46;font-style:normal;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .wpi.svc i{width:16px;height:16px;font-size:10px;border-color:#555;background:#fff}
+  .wpi b{font-size:11px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;font-weight:700}
+  .wpi b em{font-style:normal;background:#1E7A46;color:#fff;border-radius:999px;padding:0 5px;margin-right:3px;font-size:10px}
+  .wpi.lod i{border-color:#1E5FB4}
+  #wpRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+  #wpRow button{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#1B2430}
+  #wpRow button.on{background:#1E7A46;color:#fff;border-color:#1E7A46}
 </style>
 </head>
 <body>
@@ -85,7 +95,7 @@
   <div class="body" id="pbody">
     <div class="days" id="dayButtons"></div>
     <div class="route" id="route"></div>
-    <div class="stats" id="stats"></div><div id="liveRow"></div><div id="simRow"></div>
+    <div class="stats" id="stats"></div><div id="liveRow"></div><div id="wpRow"></div><div id="simRow"></div>
     <div class="actions">
       <button class="action on" data-base="sat">🛰 위성</button>
       <button class="action" data-base="hyb">🛰 위성 + 지명</button>
@@ -358,6 +368,55 @@ try{
     SIM.km=off+m.km; simDraw();
   };
 }catch(e){}
+
+/* ═══ 12/31 명소·서비스 waypoint — route/camino-2027-dayNN.gpx 의 <wpt> 를 읽어 지도에 표시
+   명소(#번호) = 초록 원 + 이름 · 서비스(알베르게·바·식수·화장실) = 작은 회색 원, 줌 15 이상에서만 */
+var WP={on:true, svc:true, layer:L.layerGroup().addTo(map), cache:{}, loading:{}};
+var WPE={"Lodging":"🛏","Bar":"☕","Water":"🚰","Toilet":"🚻","Church":"⛪","Scenic Area":"📷","Flag":"🚩","Summit":"⛰","Museum":"🏛","Bridge":"🌉","Restaurant":"🍽","Shop":"🛒","Park":"🌳"};
+var WPK={"Lodging":"알베르게","Bar":"카페·바","Water":"식수","Toilet":"화장실"};
+function wpLoad(d){
+  if(WP.cache[d]||WP.loading[d]) return; WP.loading[d]=true;
+  fetch("camino-2027-day"+String(d).padStart(2,"0")+".gpx?v=20261231",{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+    var doc=new DOMParser().parseFromString(t,"application/xml"), out=[];
+    doc.querySelectorAll("wpt").forEach(function(w){
+      var g=function(k){ var e=w.querySelector(k); return e?e.textContent.trim():""; };
+      var cmt=g("cmt"), m=cmt.match(/^#(\d+)/);
+      out.push({lat:+w.getAttribute("lat"),lon:+w.getAttribute("lon"),name:g("name"),sym:g("sym"),cmt:cmt,desc:g("desc"),n:m?+m[1]:null});
+    });
+    WP.cache[d]=out; WP.loading[d]=false; wpDraw();
+  }).catch(function(){ WP.loading[d]=false; });
+}
+function hasKo(t){ return /[\uAC00-\uD7A3]/.test(t||""); }
+function wpDraw(){
+  WP.layer.clearLayers(); wpUI();
+  if(!WP.on) return;
+  var list=cur==="all"?ORDER:[cur==="1b"?1:cur], z=map.getZoom(), far=z<12, lab=z>=14;
+  list.forEach(function(d){
+    var W=WP.cache[d]; if(!W){ wpLoad(d); return; }
+    /* 날짜 목록 번호(1,2,3…) — 날짜 카드·업로드와 같은 번호 */
+    W.forEach(function(w){
+      var lm=w.n!==null;
+      if(!lm && (!WP.svc || z<15)) return;
+      if(lm && far && !/Lodging|Flag/.test(w.sym)) return;
+      var nm=lm?w.name.replace(/^★ 우리 숙소 · .*/,"★ 우리 숙소"):(WPK[w.sym]||w.sym);
+      var html='<div class="wpi'+(lm?(w.sym==="Lodging"?" lod":""):" svc")+'"><i>'+(WPE[w.sym]||"📍")+'</i>'+(lm&&lab?'<b>'+(w.n?'<em>#'+w.n+'</em>':'')+esc(nm)+'</b>':'')+'</div>';
+      var mk=L.marker([w.lat,w.lon],{icon:L.divIcon({className:"",html:html,iconSize:[0,0]}),zIndexOffset:lm?500:100});
+      var tip='<b>'+esc(lm?nm:(WPK[w.sym]||w.sym))+'</b>'+(lm?'':' · '+esc(w.name))+(w.cmt?'<br>'+esc(w.cmt.replace(/^#\d+ · /,"")):'')+(w.desc&&w.desc!==w.cmt?'<br><small>'+esc(w.desc)+'</small>':'');
+      mk.bindPopup(tip); mk.addTo(WP.layer);
+    });
+  });
+}
+function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function wpUI(){
+  var row=document.getElementById("wpRow"); if(!row) return;
+  row.innerHTML='<button data-w="1" class="'+(WP.on?"on":"")+'">📍 명소·숙소</button><button data-s="1" class="'+(WP.on&&WP.svc?"on":"")+'">🚰 식수·바·알베르게·화장실</button><small style="color:#777;align-self:center">'+(map.getZoom()<15?"서비스 지점은 줌 15 이상에서":"누르면 설명")+'</small>';
+  row.querySelector("[data-w]").addEventListener("click",function(){ WP.on=!WP.on; wpDraw(); });
+  row.querySelector("[data-s]").addEventListener("click",function(){ WP.svc=!WP.svc; if(!WP.on) WP.on=true; wpDraw(); });
+}
+map.on("zoomend",function(){ wpDraw(); });
+var _drawDay=drawDay; drawDay=function(n){ _drawDay(n); wpDraw(); };
+wpUI(); wpDraw();
+
 simUI();
 
 pollLive(); setInterval(function(){ pollLive(); },15000); setInterval(function(){ if(SIM.mode==="follow") pollLive(); },5000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
