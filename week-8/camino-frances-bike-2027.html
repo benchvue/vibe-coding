@@ -241,6 +241,9 @@
   .pstrip{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .pstrip::-webkit-scrollbar{height:6px}
   .pstrip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .pgrp{display:flex;align-items:baseline;gap:6px;margin:8px 0 4px;font-size:.78rem;font-weight:700;color:#1E7A46}
+  .pgrp small{font-weight:400;color:#A79E86}
+  .pgrp.etc{color:#7B7466}
   .pthumb{flex:0 0 auto;width:118px;height:88px;border-radius:9px;overflow:hidden;
     border:1px solid var(--line);background:var(--stone);position:relative}
   .pthumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
@@ -1093,6 +1096,43 @@
   .effbar b{position:relative;font-weight:800;color:#1F2A37;font-variant-numeric:tabular-nums}
   .effbar.rest{color:var(--ink-soft)}
   /* 12/26 주행 계획 카드 — 주행 바람 다음. 폰 세로 화면 한 장에 3×3 */
+  /* 12/30: 명소 사진 · 미리 보기 (camino-gallery.js) */
+  .sgal{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-radius:12px;background:#fff;overflow:hidden}
+  .sgal.empty{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .sg-none{font-size:.76rem;color:#A79E86}
+  .sg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 6px}
+  .sg-t{font-weight:700;font-size:.9rem;color:#1B2430}.sg-t small{font-weight:400;color:#8A7F63;font-size:.72rem}
+  .sg-chips{display:inline-flex;gap:4px}
+  .sg-chip{border:1px solid #D9D2BF;background:#fff;border-radius:999px;font-size:.68rem;padding:2px 8px;cursor:pointer;color:#5B5B57}
+  .sg-chip.on{background:#1E7A46;border-color:#1E7A46;color:#fff}
+  .sg-s{position:relative;background:#0e1a20}
+  .sg-t2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sg-t2::-webkit-scrollbar{display:none}
+  .sg-sl{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;position:relative;margin:0;cursor:zoom-in}
+  .sg-sl img{width:100%;height:100%;object-fit:cover;display:block}
+  .sg-sl figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;line-height:1.3}
+  .sg-sl figcaption b{display:block;font-size:1rem}
+  .sg-sl figcaption b i{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#1E7A46;color:#fff;font-style:normal;font-size:.7rem;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+  .sg-sl figcaption small{font-size:.74rem;opacity:.85}
+  .sg-b{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#1B2430;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px}
+  .sg-b.ours{background:#1E5FB4;color:#fff}.sg-b.ctx{background:rgba(255,241,204,.95);color:#8A5A12}
+  .sg-a{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:22px;line-height:1;cursor:pointer;color:#1B2430}
+  .sg-a.p{left:8px}.sg-a.n{right:8px}
+  .sg-cnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;border-radius:999px;padding:3px 9px}
+  .sg-dots{display:flex;justify-content:center;gap:4px;padding:8px 10px 0;flex-wrap:wrap}
+  .sg-dots i{width:6px;height:6px;border-radius:50%;background:#D9D2BF}
+  .sg-dots i.on{background:#1E7A46;width:16px;border-radius:4px}
+  .sg-d{margin:0;padding:6px 12px 10px;font-size:.78rem;color:#5B5B57;line-height:1.4}
+  @media(min-width:760px){.sg-sl{aspect-ratio:16/9}}
+  .sg-v{position:fixed;inset:0;background:#000;z-index:400;display:none;flex-direction:column;color:#fff}
+  .sg-v.on{display:flex}
+  .sg-vh{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 14px;gap:10px}
+  .sg-vh b{display:block;font-size:1rem}.sg-vh small{opacity:.75;font-size:.76rem}
+  .sg-x{background:transparent;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+  .sg-vi{flex:1;min-height:0;position:relative;display:flex}
+  .sg-vi img{flex:1;min-height:0;width:100%;object-fit:contain}
+  .sg-vf{padding:10px 14px 16px;font-size:.8rem;line-height:1.5}
+  .sg-cr{opacity:.7;font-size:.72rem;margin-top:4px}.sg-cr a{color:#fff}
   /* 12/30: 오늘 들를 명소 (v5.1) */
   .wxspots{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-left:5px solid #1E7A46;border-radius:12px;background:#FFFDF8;padding:10px 12px 10px}
   .wxspots .sphint{font-size:.68rem;color:#A79E86}
@@ -4258,7 +4298,8 @@
 
 
 <script src="js/camino-ui.js?v=20261107b" defer></script>
-<script src="js/camino-data.js?v=20261230c" defer></script>
+<script src="js/camino-data.js?v=20261230f" defer></script>
+<script src="js/camino-gallery.js?v=20261230" defer></script>
 <script src="js/camino-live.js?v=20261130" defer></script>
 <!-- DAY 0 (BIN · JIN) 시험 주행 카드 — 날짜별 상세 카드 맨 앞. 비교하기와 저장소를 함께 씁니다 -->
 <script src="js/camino-shared.js" defer></script>
