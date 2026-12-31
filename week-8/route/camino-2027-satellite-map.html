@@ -67,6 +67,7 @@
   #simRow button.on{background:#1B2430;color:#fff;border-color:#1B2430}
   #simRow button.fb.on{background:#1E5FB4;border-color:#1E5FB4}#simRow button.fj.on{background:#C92A2A;border-color:#C92A2A}
   #simRow small{color:#777}
+  #simRow .spdtag{border:1px solid #1B2430;background:#1B2430;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
   #simInfo{font-size:12px;color:#1B2430;margin-top:4px;min-height:16px}
   .tri{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:30px solid #FFB400;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(0,0,0,.6));transform-origin:50% 60%}
   .tri.bin{border-bottom-color:#4DA3FF}.tri.jin{border-bottom-color:#FF5E5E}
@@ -313,7 +314,7 @@ function simUI(){
   row.innerHTML='<button class="fb'+(SIM.mode==="follow"&&SIM.who==="bin"?" on":"")+'" data-f="bin">🧭 BIN 따라가기</button>'
     +'<button class="fj'+(SIM.mode==="follow"&&SIM.who==="jin"?" on":"")+'" data-f="jin">🧭 JIN 따라가기</button>'
     +'<button data-p="1" class="'+(SIM.mode==="play"?"on":"")+'">'+(SIM.mode==="play"?"⏸ 멈춤":"▶ 재생 ("+(cur==="all"?"D1":"D"+cur)+")")+'</button>'
-    +'<select data-s="1" title="재생 배속">'+[1,2,5,10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===SIM.speed?' selected':'')+'>×'+v+'</option>'; }).join("")+'</select>'
+    +(SIM.mode==="local"?'<span class="spdtag" title="주행하기의 배속을 그대로 따릅니다">주행하기 ×'+(SIM.localSpeed||"?")+'</span>':'<select data-s="1" title="재생 배속 (▶ 재생에만 적용)">'+[1,2,5,10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===SIM.speed?' selected':'')+'>×'+v+'</option>'; }).join("")+'</select>')
     +'<select data-z="1" title="확대"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[15,16,17,18].map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
     +'<button data-c="1" class="'+(SIM.follow?"on":"")+'">'+(SIM.follow?"📍 자동 이동":"자동 이동 꺼짐")+'</button>'
     +'<button data-l="1" class="'+(SIM.mode==="local"?"on":"")+'" title="같은 PC 의 다른 창에서 주행하기 모의주행을 켜면 자동으로 연결됩니다">🔗 이 PC 주행하기'+(SIM.mode==="local"?" 연결됨":"")+'</button>'
@@ -323,7 +324,7 @@ function simUI(){
   row.querySelector("button[data-l]").addEventListener("click",function(){ if(SIM.mode==="local") simStop(); else { simStop(); SIM.mode="local"; SIM.localWho=null; simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent="같은 PC 의 다른 창에서 주행하기 → 모의주행을 켜면 연결됩니다 (같은 브라우저여야 함)"; } });
   row.querySelectorAll("button[data-f]").forEach(function(b){ b.addEventListener("click",function(){ simFollow(b.dataset.f); }); });
   row.querySelector("button[data-p]").addEventListener("click",function(){ SIM.mode==="play"?simStop():simPlay(); });
-  row.querySelector("select[data-s]").addEventListener("change",function(e){ SIM.speed=+e.target.value; if(SIM.mode==="play"){ SIM.km0=SIM.km; SIM.t0=performance.now(); } });
+  var ss=row.querySelector("select[data-s]"); if(ss) ss.addEventListener("change",function(e){ SIM.speed=+e.target.value; if(SIM.mode==="play"){ SIM.km0=SIM.km; SIM.t0=performance.now(); } });
   row.querySelector("select[data-z]").addEventListener("change",function(e){ SIM.zoom=+e.target.value; });
   row.querySelector("button[data-c]").addEventListener("click",function(){ SIM.follow=!SIM.follow; simUI(); });
 }
@@ -376,7 +377,7 @@ function simDraw(){
   if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
   var i=document.getElementById("simInfo");
   if(i){ var spd=SIM.mode==="play"?SIM.base*SIM.speed:SIM.rate; var ago=SIM.mode==="follow"?Math.round((Date.now()-SIM.lastAt)/1000):null;
-    i.textContent=(SIM.mode==="local"?"🔗 이 PC 주행하기 ("+String(SIM.localWho||"bin").toUpperCase()+(SIM.localPlaying===true?" · 재생 중":(SIM.localPlaying===false?" · 멈춤":" · GPS"))+")":(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed))+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m"+(SIM.mode==="local"?"":" · "+Math.round(spd)+" km/h")+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
+    i.textContent=(SIM.mode==="local"?"🔗 이 PC 주행하기 ("+String(SIM.localWho||"bin").toUpperCase()+(SIM.localPlaying===true?" · 재생 중":(SIM.localPlaying===false?" · 멈춤":" · GPS"))+")":(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed))+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m"+(SIM.mode==="local"?" · 주행하기 ×"+(SIM.localSpeed||"?"):" · "+Math.round(spd)+" km/h")+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
   /* 고도 그림에도 삼각형 위치 */
   if(PROF){ var svg=document.querySelector("#prof svg"); if(svg){ var o=svg.querySelector("g.simx"); if(o) o.remove(); var x=PROF.mode==="all"?PROF.X(SIM.km):(String(P.day)===String(PROF.day)?PROF.X(P.dayKm):null); if(x!==null){ var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","simx"); g.innerHTML='<line x1="'+x+'" y1="'+PROF.T0+'" x2="'+x+'" y2="'+(PROF.T0+PROF.h)+'" stroke="#FFB400" stroke-width="2"/><circle cx="'+x+'" cy="'+PROF.Y(P.ele)+'" r="5" fill="#FFB400" stroke="#fff" stroke-width="2"/>'; svg.appendChild(g); } } }
 }
@@ -386,7 +387,8 @@ try{
   BCS.onmessage=function(e){
     var m=e.data; if(!m||typeof m.km!=="number") return;
     if(SIM.mode!=="local"){ if(SIM.mode!==null) return; SIM.mode="local"; simUI(); }   /* 아무것도 안 하고 있으면 자동 연결 */
-    SIM.localWho=m.who||"bin"; SIM.localAt=Date.now(); SIM.localPlaying=m.playing;
+    SIM.localWho=m.who||"bin"; SIM.localAt=Date.now(); SIM.localPlaying=m.playing; SIM.localSpeed=m.speed||null;
+    if(SIM.localSpeed && SIM.localSpeed!==SIM.speedShown){ SIM.speedShown=SIM.localSpeed; simUI(); }
     if(m.day){ var off=DAYOFF[m.day]; if(off===undefined) return; SIM.km=off+m.km; }
     else if(m.global) SIM.km=m.km;          /* 폰 GPS 로 실제 주행 중: 전체 누적 km */
     else return;

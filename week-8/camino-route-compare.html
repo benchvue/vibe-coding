@@ -533,7 +533,7 @@
       <button id="hpp">▶</button>
       <input type="range" id="hsl" min="0" max="1000" value="0">
       <b id="hpos">0.0 km</b>
-      <select id="hspd"><option value="1">1×</option><option value="5" selected>5×</option>
+      <select id="hspd"><option value="1">1×</option><option value="5" selected>5×</option><option value="10">10×</option>
         <option value="20">20×</option><option value="60">60×</option></select>
     </div>
   </div>
@@ -1653,7 +1653,7 @@ function navTick(now){
      · 노선 재생(day0+day): 그날 km · 폰 GPS: 노선 색인 기준 전체 누적 km(global) 또는 그날 노선 위 km(day) */
   if(BCS && now-(NAV._bcAt||0)>100){
     var bm=null;
-    if(NAV.src==="day0" && D0.day) bm={day:D0.day, km:(typeof s.km==="number"?s.km:D0.km), playing:!!D0.playing};
+    if(NAV.src==="day0" && D0.day) bm={day:D0.day, km:(typeof s.km==="number"?s.km:D0.km), playing:!!D0.playing, speed:D0.speed, kmh:(SPD.v!==null?Math.round(SPD.v):null)};
     else if(NAV.src==="gps" && GPS.fix && typeof GPS.fix.km==="number"){ if(GPS.fix.track==="d0" && D0.day) bm={day:D0.day, km:GPS.fix.km, playing:null}; else if(GPS.fix.track==="idx") bm={global:true, km:GPS.fix.km, playing:null}; }
     if(bm){ NAV._bcAt=now; bm.who=NAV.who||"bin"; bm.lat=s.lat; bm.lon=s.lon; bm.hdg=NAV.hdg; bm.at=Date.now(); try{ BCS.postMessage(bm); }catch(e){} }
   }
@@ -3056,7 +3056,7 @@ function day0Card(){
       +'<div class="row2"><span>거리</span><b>'+D0.total.toFixed(1)+' km · '+D0.pts.length+'점 · 명소 '+((D0.wpts||[]).length)+'</b></div>'
       +'<div class="row2"><span>시간</span><b>'+(D0.hasTime?span:"없음 — 15 km/h 로 재생")+'</b></div>'
       +'<div class="d0row"><button class="mini play" id="d0pp">▶</button>'
-      +'<select id="d0spd"><option value="1">1×</option><option value="5">5×</option>'
+      +'<select id="d0spd"><option value="1">1×</option><option value="5">5×</option><option value="10">10×</option>'
       +'<option value="20">20×</option><option value="60">60×</option></select>'
       +'<button class="mini" id="d0rw">처음으로</button></div>'
       +'<div class="d0slide"><input type="range" id="d0sl" min="0" max="1000" value="0">'
