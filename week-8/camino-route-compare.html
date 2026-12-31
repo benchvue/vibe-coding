@@ -1707,9 +1707,21 @@ function ensureLoop(){
 }
 
 /* ── 주행 모드 켜고 끄기 ── */
+/* 12/31: 주행 모드에선 Safari 의 페이지 확대(두 번 톡·핀치)를 막음 — 검은 화면을 두 번 톡으로 깨울 때 페이지가 커지던 버그 */
+var VP=document.querySelector('meta[name="viewport"]'), VP0=VP?VP.getAttribute("content"):"";
+function pageZoomLock(on){
+  if(VP){ VP.setAttribute("content", VP0); if(on) requestAnimationFrame(function(){ VP.setAttribute("content", VP0+", maximum-scale=1, user-scalable=no"); }); }   /* 내용이 바뀌면 iOS 가 배율을 1 로 되돌림 */
+  document.documentElement.style.touchAction = on ? "manipulation" : "";
+}
+(function(){
+  var lastEnd=0;
+  document.addEventListener("touchend",function(e){ if(!NAV.on) return; var t=Date.now(); if(t-lastEnd<=350 && e.cancelable) e.preventDefault(); lastEnd=t; },{passive:false});
+  document.addEventListener("gesturestart",function(e){ if(NAV.on) e.preventDefault(); },{passive:false});
+  document.addEventListener("dblclick",function(e){ if(NAV.on) e.preventDefault(); },{passive:false});
+})();
 function setNav(on){
   on=!!on; if(on===NAV.on) return;
-  NAV.on=on;
+  NAV.on=on; pageZoomLock(on);
   var ssc=viewer.scene.screenSpaceCameraController;
   ssc.enableInputs=!on;                         /* 손가락 제스처 전부 차단 — 줌은 ＋ − 만 */
   ["enableRotate","enableTranslate","enableZoom","enableTilt","enableLook"].forEach(function(k){ ssc[k]=!on; });
@@ -1749,11 +1761,13 @@ function blkSet(on){
   BLK.on=!!on; clearTimeout(BLK.wakeT);
   var b=$("hblack"); if(!b) return;
   b.classList.toggle("hide", !BLK.on);
+  if(NAV.on) pageZoomLock(true);                    /* 12/31: 끄거나 켤 때 페이지 배율 1 로 */
   if(viewer) viewer.useDefaultRenderLoop = !BLK.on;
   var btn=$("hblk"); if(btn) btn.textContent="🌙 화면 끄기";   /* 켜기는 검은 화면을 톡 치면 됨 */
   if(BLK.on && WPX && !WPX.voice){ var v=$("hwpv"); if(v && !v.checked){ v.checked=true; WPX.voice=true; wpxSay("화면을 끕니다. 음성으로 안내합니다"); } }
 }
 function blkWake(){
+  pageZoomLock(true);                               /* 깨울 때 배율 1 로 (이미 커져 있던 경우 복구) */
   if(!BLK.on) return;
   $("hblack").classList.add("hide"); if(viewer) viewer.useDefaultRenderLoop=true;
   clearTimeout(BLK.wakeT);
