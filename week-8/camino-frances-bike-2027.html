@@ -1133,6 +1133,29 @@
   .sg-vi img{flex:1;min-height:0;width:100%;object-fit:contain}
   .sg-vf{padding:10px 14px 16px;font-size:.8rem;line-height:1.5}
   .sg-cr{opacity:.7;font-size:.72rem;margin-top:4px}.sg-cr a{color:#fff}
+  /* 12/31: 내비 waypoint 전체 목록 (날짜 카드) */
+  .wpl{grid-column:1/-1;margin-top:8px;border:1px solid #E3E0D8;border-radius:12px;background:#fff;overflow:hidden}
+  .wplh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%;text-align:left;background:#F7F5EE;border:0;padding:9px 12px;font:inherit;font-weight:700;font-size:.86rem;color:#1B2430;cursor:pointer}
+  .wplh small{font-weight:400;color:#8A7F63;font-size:.7rem;flex:1}
+  .wplh span{color:#A79E86;font-size:1.1rem;transform:rotate(90deg)}
+  .wplh.on{cursor:default}
+  .wplx{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:2px 9px;font-size:.7rem;cursor:pointer;color:#5B5B57}
+  .wplf{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-bottom:1px solid #EEE}
+  .wplf button{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:3px 8px;font-size:.7rem;cursor:pointer;color:#5B5B57}
+  .wplf button.on{background:#1E7A46;border-color:#1E7A46;color:#fff}
+  .wplf button.svc.on{background:#666;border-color:#666}
+  .wpll{list-style:none;margin:0;padding:0 12px;max-height:60vh;overflow:auto}
+  .wpll li{display:grid;grid-template-columns:50px 22px 1fr auto 18px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dashed #EEE;font-size:.8rem}
+  .wpll .km{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:#1B2430;line-height:1}
+  .wpll .km small{display:block;font-weight:400;color:#A79E86;font-size:.6rem}
+  .wpll .nm{min-width:0}
+  .wpll .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wpll .nm small{display:block;color:#7B7466;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wpll li.svc .nm b{font-weight:600;color:#555}
+  .wpll .ct{font-size:.64rem;padding:2px 7px;border-radius:999px;background:#EAF3EC;color:#1E7A46;white-space:nowrap}
+  .wpll li.svc .ct{background:#F0EDE4;color:#7B7466}
+  .wpll .go{color:#1E5FB4;text-decoration:none;font-weight:700}
+  .wpln{padding:6px 12px 10px;font-size:.7rem;color:#A79E86}
   /* 12/30: 오늘 들를 명소 (v5.1) */
   .wxspots{grid-column:1/-1;margin-top:10px;border:1px solid #E3E0D8;border-left:5px solid #1E7A46;border-radius:12px;background:#FFFDF8;padding:10px 12px 10px}
   .wxspots .sphint{font-size:.68rem;color:#A79E86}
@@ -4298,7 +4321,7 @@
 
 
 <script src="js/camino-ui.js?v=20261107b" defer></script>
-<script src="js/camino-data.js?v=20261230f" defer></script>
+<script src="js/camino-data.js?v=20261231a" defer></script>
 <script src="js/camino-gallery.js?v=20261230" defer></script>
 <script src="js/camino-live.js?v=20261130" defer></script>
 <!-- DAY 0 (BIN · JIN) 시험 주행 카드 — 날짜별 상세 카드 맨 앞. 비교하기와 저장소를 함께 씁니다 -->

@@ -102,34 +102,10 @@
   .lg b small{display:block;font-weight:600;font-size:10.5px;opacity:.9}
   .lg.arr i{border-color:#C92A2A}.lg.arr b{background:#C92A2A}
   .lg.all i{width:22px;height:22px;font-size:12px;border-width:2px}.lg.all b{font-size:11px;padding:3px 7px}
-  /* 12/31: waypoint 목록 패널 */
-  #wpl{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);z-index:950;background:rgba(255,253,248,.97);box-shadow:-4px 0 18px rgba(0,0,0,.35);display:none;flex-direction:column;font-size:13px}
-  #wpl.on{display:flex}
-  #wpl .wh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E3E0D8}
-  #wpl .wh b{flex:1;font-size:14px}
-  #wpl .wh button{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
-  #wpl .wf{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-bottom:1px solid #E3E0D8}
-  #wpl .wf button{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:3px 8px;font-size:11.5px;cursor:pointer;color:#5B5B57}
-  #wpl .wf button.on{background:#1E7A46;border-color:#1E7A46;color:#fff}
-  #wpl .wf button.svc.on{background:#555;border-color:#555}
-  #wpl .wb{overflow:auto;flex:1;padding:4px 0 20px}
-  #wpl .wd{position:sticky;top:0;background:#1B2430;color:#fff;font-weight:700;padding:5px 12px;font-size:12px}
-  #wpl .wr{display:grid;grid-template-columns:58px 26px 1fr auto;gap:6px;align-items:center;padding:6px 12px;border-bottom:1px dashed #EEE;cursor:pointer}
-  #wpl .wr:hover{background:#F3F7F3}
-  #wpl .wr .km{font-weight:800;color:#1B2430;text-align:right;font-variant-numeric:tabular-nums}
-  #wpl .wr .km small{display:block;font-weight:400;color:#A79E86;font-size:10px}
-  #wpl .wr .nm{min-width:0}
-  #wpl .wr .nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #wpl .wr .nm small{display:block;color:#7B7466;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #wpl .wr .ct{font-size:10.5px;padding:2px 7px;border-radius:999px;background:#EAF3EC;color:#1E7A46;white-space:nowrap}
-  #wpl .wr.svc .ct{background:#F0EDE4;color:#7B7466}
-  #wpl .wr.svc .nm b{font-weight:600;color:#444}
-  #wpl .wn{padding:6px 12px;color:#7B7466;font-size:11.5px}
-  @media(max-width:700px){ #wpl{top:auto;height:70%;width:100%;border-radius:14px 14px 0 0} }
 </style>
 </head>
 <body>
-<div id="mapBox"><div id="map"></div><div id="wpl"></div><div id="compass" title="누르면 진행 방향 위로 / 북쪽 위로"><div class="cring"><span class="cn">N</span><span class="cs">S</span><i></i></div></div></div>
+<div id="mapBox"><div id="map"></div><div id="compass" title="누르면 진행 방향 위로 / 북쪽 위로"><div class="cring"><span class="cn">N</span><span class="cs">S</span><i></i></div></div></div>
 <div id="prof"></div>
 <div class="panel" id="panel">
   <button class="fold" id="fold" aria-expanded="true">
@@ -442,7 +418,7 @@ function wpLoad(d){
       var cmt=g("cmt"), m=cmt.match(/^#(\d+)/);
       out.push({lat:+w.getAttribute("lat"),lon:+w.getAttribute("lon"),name:g("name"),sym:g("sym"),cmt:cmt,desc:g("desc"),n:m?+m[1]:null});
     });
-    WP.cache[d]=out; WP.loading[d]=false; wpDraw(); if(WPL.on) wplDraw();
+    WP.cache[d]=out; WP.loading[d]=false; wpDraw();
   }).catch(function(){ WP.loading[d]=false; });
 }
 function hasKo(t){ return /[\uAC00-\uD7A3]/.test(t||""); }
@@ -468,69 +444,13 @@ function wpDraw(){
 function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function wpUI(){
   var row=document.getElementById("wpRow"); if(!row) return;
-  row.innerHTML='<button data-w="1" class="'+(WP.on?"on":"")+'">📍 명소·숙소</button><button data-s="1" class="'+(WP.on&&WP.svc?"on":"")+'">🚰 식수·바·알베르게·화장실</button><button data-l="1" class="'+(WPL.on?"on":"")+'">📋 목록</button><small style="color:#777;align-self:center">'+(map.getZoom()<15?"서비스 지점은 줌 15 이상에서":"누르면 설명")+'</small>';
-  row.querySelector("[data-l]").addEventListener("click",function(){ wplToggle(); });
+  row.innerHTML='<button data-w="1" class="'+(WP.on?"on":"")+'">📍 명소·숙소</button><button data-s="1" class="'+(WP.on&&WP.svc?"on":"")+'">🚰 식수·바·알베르게·화장실</button><small style="color:#777;align-self:center">'+(map.getZoom()<15?"서비스 지점은 줌 15 이상에서":"누르면 설명")+'</small>';
   row.querySelector("[data-w]").addEventListener("click",function(){ WP.on=!WP.on; wpDraw(); });
   row.querySelector("[data-s]").addEventListener("click",function(){ WP.svc=!WP.svc; if(!WP.on) WP.on=true; wpDraw(); });
 }
 
-/* ═══ 12/31 waypoint 목록 — 그날(또는 전체) 의 모든 waypoint 를 출발지부터 km 순으로, 종류 필터와 함께 */
-var WPL={on:false, cats:{}, el:document.getElementById("wpl")};
-var CAT={"Scenic Area":"포토","Church":"성당","Summit":"고개","Museum":"유적","Bridge":"다리","Restaurant":"맛집","Shop":"가게","Flag":"마을","Lodging":"★숙소","Park":"공원"};
-var CAT_SVC={"Lodging":"알베르게","Bar":"카페·바","Water":"식수","Toilet":"화장실"};
-function wpKm(d,w){            /* 트랙에 투영한 그날 km */
-  var p=TR[d].pts, best=1e18, km=0, la=w.lat, lo=w.lon, c=Math.cos(la*Math.PI/180);
-  for(var i=0;i<p.length;i++){ var dx=(p[i][1]-lo)*c, dy=p[i][0]-la, q=dx*dx+dy*dy; if(q<best){ best=q; km=p[i][3]; } }
-  return km;
-}
-function wpCat(w){ var lm=w.n!==null; return lm?(CAT[w.sym]||w.sym):(CAT_SVC[w.sym]||w.sym); }
-function wplRows(d){
-  var W=WP.cache[d]; if(!W){ wpLoad(d); return null; }
-  return W.map(function(w){ return {w:w, km:wpKm(d,w), lm:w.n!==null, cat:wpCat(w)}; }).sort(function(a,b){ return a.km-b.km || (b.lm-a.lm); });
-}
-function wplToggle(on){ WPL.on=(on===undefined)?!WPL.on:!!on; WPL.el.classList.toggle("on",WPL.on); wpUI(); if(WPL.on) wplDraw(); }
-function wplDraw(){
-  if(!WPL.on) return;
-  var days=cur==="all"?ORDER:[cur==="1b"?1:cur], all=[], missing=false;
-  days.forEach(function(d){ var R=wplRows(d); if(!R){ missing=true; return; } R.forEach(function(r){ r.d=d; all.push(r); }); });
-  var cats={}; all.forEach(function(r){ var k=(r.lm?"L:":"S:")+r.cat; cats[k]=(cats[k]||0)+1; });
-  var keys=Object.keys(cats).sort(function(a,b){ return (a[0]===b[0])?(cats[b]-cats[a]):(a[0]==="L"?-1:1); });
-  var active=keys.filter(function(k){ return WPL.cats[k]!==false; });
-  var h='<div class="wh"><b>📋 Waypoint 목록 · '+(cur==="all"?"전체":"DAY "+days[0])+' <small style="font-weight:400;color:#7B7466">'+all.length+'개</small></b>'
-    +'<button data-a="copy" title="JIN 에게 보낼 텍스트로 복사">복사</button><button data-a="close">닫기 ✕</button></div>'
-    +'<div class="wf"><button data-c="*" class="'+(active.length===keys.length?"on":"")+'">모두</button><button data-c="L" class="'+(keys.filter(function(k){return k[0]==="L";}).every(function(k){return WPL.cats[k]!==false;})?"on":"")+'">명소만</button>'
-    +keys.map(function(k){ return '<button data-c="'+k+'" class="'+(k[0]==="S"?"svc ":"")+(WPL.cats[k]!==false?"on":"")+'">'+k.slice(2)+' '+cats[k]+'</button>'; }).join("")+'</div><div class="wb">';
-  var lastD=null, shown=0;
-  all.forEach(function(r){
-    var k=(r.lm?"L:":"S:")+r.cat; if(WPL.cats[k]===false) return;
-    if(cur==="all" && r.d!==lastD){ lastD=r.d; h+='<div class="wd">DAY '+r.d+' · '+TR[r.d].km+' km</div>'; }
-    var w=r.w, nm=r.lm?w.name.replace(/^★ 우리 숙소 · /,"★ 우리 숙소 · "):(CAT_SVC[w.sym]||w.sym), sub=r.lm?w.cmt.replace(/^#\d+ · /,""):w.name+(w.cmt?" · "+w.cmt:"");
-    h+='<div class="wr'+(r.lm?"":" svc")+'" data-lat="'+w.lat+'" data-lon="'+w.lon+'" data-d="'+r.d+'"><span class="km">'+r.km.toFixed(1)+'<small>km</small></span><span>'+(WPE[w.sym]||"📍")+'</span><span class="nm"><b>'+(w.n?'#'+w.n+' ':'')+esc(nm)+'</b><small>'+esc(sub)+'</small></span><span class="ct">'+esc(r.cat)+'</span></div>'; shown++;
-  });
-  h+='</div><div class="wn">'+(missing?"읽는 중… ":"")+shown+'개 표시 · km = 그날 출발지에서 트랙 따라 · 줄을 누르면 지도 이동</div>';
-  WPL.el.innerHTML=h;
-  WPL.el.querySelector('[data-a=close]').addEventListener("click",function(){ wplToggle(false); });
-  WPL.el.querySelector('[data-a=copy]').addEventListener("click",function(){
-    var lines=[]; var ld=null;
-    all.forEach(function(r){ var k=(r.lm?"L:":"S:")+r.cat; if(WPL.cats[k]===false) return; if(r.d!==ld){ ld=r.d; lines.push("## DAY "+r.d+" ("+TR[r.d].km+" km)"); }
-      lines.push(r.km.toFixed(1)+" km\t"+r.cat+"\t"+(r.w.n?"#"+r.w.n+" ":"")+(r.lm?r.w.name:(CAT_SVC[r.w.sym]||r.w.sym)+" · "+r.w.name)); });
-    var t=lines.join("\n"); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ alert("복사했습니다 ("+lines.length+"줄)"); },function(){ prompt("복사:",t); });
-  });
-  WPL.el.querySelectorAll(".wf button").forEach(function(b){ b.addEventListener("click",function(){
-    var c=b.dataset.c;
-    if(c==="*"){ var allOn=keys.every(function(k){ return WPL.cats[k]!==false; }); keys.forEach(function(k){ WPL.cats[k]=!allOn; }); }
-    else if(c==="L"){ keys.forEach(function(k){ WPL.cats[k]=(k[0]==="L"); }); }
-    else WPL.cats[c]=(WPL.cats[c]===false);
-    wplDraw(); }); });
-  WPL.el.querySelectorAll(".wr").forEach(function(r){ r.addEventListener("click",function(){
-    var la=+r.dataset.lat, lo=+r.dataset.lon, d=+r.dataset.d;
-    if(String(cur)!=="all" && String(cur)!==String(d)) drawDay(d);
-    SIM.follow=false; simUI(); map.setView([la,lo],Math.max(map.getZoom(),16)); if(window.innerWidth<=700) wplToggle(false);
-    WP.layer.eachLayer(function(m){ var ll=m.getLatLng(); if(Math.abs(ll.lat-la)<1e-6&&Math.abs(ll.lng-lo)<1e-6) m.openPopup(); }); }); });
-}
-
 map.on("zoomend",function(){ wpDraw(); if(!SIM._ourZoom && SIM.mode){ SIM.zoom=map.getZoom(); simUI(); } });   /* 사용자가 직접 확대/축소하면 그 줌을 따름 */
-var _drawDay=drawDay; drawDay=function(n){ _drawDay(n); wpDraw(); if(typeof WPL!=="undefined"&&WPL.on) wplDraw(); };
+var _drawDay=drawDay; drawDay=function(n){ _drawDay(n); wpDraw(); };
 wpUI(); wpDraw();
 
 

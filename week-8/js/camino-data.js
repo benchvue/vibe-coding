@@ -2036,7 +2036,7 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
     var h='<div class="wxspots"><div class="wxphead"><span class="wxpt0">📍 오늘 들를 명소 <small>DAY '+d+' · '+ride.length+'곳'+(after.length?' + 도착 후 '+after.length+'곳':'')+' · v5.1</small></span><span class="sphint">› 있는 줄을 누르면 내부 관람 추천·이유</span></div>'
          +'<ol class="splist">'+rows(ride,1)+'</ol>';
     if(after.length) h+='<div class="spafter">도착 후 (자전거 반납 뒤 도보)</div><ol class="splist">'+rows(after,ride.length+1)+'</ol>';
-    return h+'</div><div class="sgal" data-day="'+d+'"></div>';
+    return h+'</div><div class="sgal" data-day="'+d+'"></div><div class="wpl" data-day="'+d+'"></div>';
   }
   function planHTML(d){
     var p=PLAN[d]; if(!p) return "";
@@ -3812,4 +3812,71 @@ window.CAMINO_SPOTS=CAMINO_SPOTS;
       var b=document.getElementById("d0retry"); if(b) b.addEventListener("click", run); });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", run); else setTimeout(run, 800);
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════
+   12/31 날짜 카드 "📋 내비 waypoint 전체" — route/camino-2027-dayNN.gpx 의 <wpt> 전부(명소+알베르게·바·식수·화장실)를
+   출발지에서 km 순으로, 종류 필터와 함께. 카드가 열리면(접힌 제목을 누르면) 그때 GPX 를 읽습니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){
+  var CAT={"Scenic Area":"포토","Church":"성당","Summit":"고개","Museum":"유적","Bridge":"다리","Restaurant":"맛집","Shop":"가게","Flag":"마을","Lodging":"★숙소","Park":"공원"};
+  var SVC={"Lodging":"알베르게","Bar":"카페·바","Water":"식수","Toilet":"화장실"};
+  var E={"Lodging":"🛏","Bar":"☕","Water":"🚰","Toilet":"🚻","Church":"⛪","Scenic Area":"📷","Flag":"🚩","Summit":"⛰","Museum":"🏛","Bridge":"🌉","Restaurant":"🍽","Shop":"🛒","Park":"🌳"};
+  var cache={}, filt={};
+  function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function hav(a,b,c,d){ var p=Math.PI/180; return 6371000*Math.hypot((c-a)*p,(d-b)*p*Math.cos((a+c)/2*p)); }
+  function load(d,cb){
+    if(cache[d]){ cb(cache[d]); return; }
+    fetch("route/camino-2027-day"+String(d).padStart(2,"0")+".gpx?v=20261231",{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+      var doc=new DOMParser().parseFromString(t,"application/xml");
+      var tp=[], cum=[0]; doc.querySelectorAll("trkpt").forEach(function(p){ tp.push([+p.getAttribute("lat"),+p.getAttribute("lon")]); });
+      for(var i=1;i<tp.length;i++) cum.push(cum[i-1]+hav(tp[i-1][0],tp[i-1][1],tp[i][0],tp[i][1]));
+      var rows=[]; doc.querySelectorAll("wpt").forEach(function(w){
+        var g=function(k){ var e=w.querySelector(k); return e?e.textContent.trim():""; };
+        var la=+w.getAttribute("lat"), lo=+w.getAttribute("lon"), best=1e18, km=0, c=Math.cos(la*Math.PI/180);
+        for(var i=0;i<tp.length;i++){ var dx=(tp[i][1]-lo)*c, dy=tp[i][0]-la, q=dx*dx+dy*dy; if(q<best){ best=q; km=cum[i]; } }
+        var cmt=g("cmt"), m=cmt.match(/^#(\d+)/), sym=g("sym"), lm=!!m;
+        rows.push({lat:la, lon:lo, lm:lm, n:m?+m[1]:null, name:g("name"), sym:sym, cmt:cmt, km:km/1000, off:Math.round(Math.sqrt(best)*111320), cat:lm?(CAT[sym]||sym):(SVC[sym]||sym), e:E[sym]||"📍"});
+      });
+      rows.sort(function(a,b){ return a.km-b.km || (b.lm-a.lm); });
+      cache[d]={rows:rows, km:cum[cum.length-1]/1000}; cb(cache[d]);
+    }).catch(function(){ cb(null); });
+  }
+  function render(box){
+    var d=box.dataset.day, open=box.classList.contains("open");
+    if(!open){ box.innerHTML='<button type="button" class="wplh">📋 내비 waypoint 전체 보기 <small>GPX 기준 · 명소 + 알베르게·바·식수·화장실 · 출발지에서 km 순</small><span>›</span></button>'; 
+      box.querySelector("button").addEventListener("click",function(){ box.classList.add("open"); render(box); }); return; }
+    box.innerHTML='<div class="wplh on">📋 내비 waypoint 전체 <small>읽는 중…</small></div>';
+    load(d,function(D){
+      if(!D){ box.innerHTML='<div class="wplh on">📋 내비 waypoint — GPX 를 읽지 못했습니다</div>'; return; }
+      var F=filt[d]||(filt[d]={}), cats={};
+      D.rows.forEach(function(r){ var k=(r.lm?"L:":"S:")+r.cat; cats[k]=(cats[k]||0)+1; });
+      var keys=Object.keys(cats).sort(function(a,b){ return (a[0]===b[0])?(cats[b]-cats[a]):(a[0]==="L"?-1:1); });
+      var allOn=keys.every(function(k){ return F[k]!==false; }), lmOnly=keys.every(function(k){ return (F[k]!==false)===(k[0]==="L"); });
+      var h='<div class="wplh on"><b>📋 내비 waypoint 전체</b> <small>DAY '+d+' · '+D.rows.length+'개 · '+D.km.toFixed(1)+' km</small><button type="button" class="wplx" data-a="close">접기 ▴</button><button type="button" class="wplx" data-a="copy">복사</button></div>'
+        +'<div class="wplf"><button type="button" data-c="*" class="'+(allOn?"on":"")+'">모두</button><button type="button" data-c="L" class="'+(lmOnly?"on":"")+'">명소만</button>'
+        +keys.map(function(k){ return '<button type="button" data-c="'+k+'" class="'+(k[0]==="S"?"svc ":"")+(F[k]!==false?"on":"")+'">'+esc(k.slice(2))+' '+cats[k]+'</button>'; }).join("")+'</div><ol class="wpll">';
+      var shown=0;
+      D.rows.forEach(function(r){ var k=(r.lm?"L:":"S:")+r.cat; if(F[k]===false) return; shown++;
+        var nm=r.lm?r.name:(SVC[r.sym]||r.sym), sub=r.lm?r.cmt.replace(/^#\d+ · /,""):(r.name+(r.cmt?" · "+r.cmt:""));
+        h+='<li class="'+(r.lm?"lm":"svc")+'"><span class="km">'+r.km.toFixed(1)+'<small>km</small></span><span class="ic">'+r.e+'</span><span class="nm"><b>'+(r.n?'#'+r.n+' ':'')+esc(nm)+'</b><small>'+esc(sub)+(r.off>60?' · 길에서 '+r.off+' m':'')+'</small></span><span class="ct">'+esc(r.cat)+'</span>'
+          +'<a class="go" href="https://www.google.com/maps?q='+r.lat+','+r.lon+'" target="_blank" rel="noopener" title="Google 지도">↗</a></li>'.replace('q=undefined,undefined','q='); });
+      h+='</ol><div class="wpln">'+shown+'개 표시 · km 는 그날 출발지에서 트랙을 따라 잰 거리 · 내비(주행하기)와 같은 GPX</div>';
+      box.innerHTML=h;
+      box.querySelector('[data-a=close]').addEventListener("click",function(){ box.classList.remove("open"); render(box); });
+      box.querySelector('[data-a=copy]').addEventListener("click",function(){
+        var lines=["DAY "+d+" waypoint ("+D.km.toFixed(1)+" km)"];
+        D.rows.forEach(function(r){ var k=(r.lm?"L:":"S:")+r.cat; if(F[k]===false) return; lines.push(r.km.toFixed(1)+" km\t"+r.cat+"\t"+(r.n?"#"+r.n+" ":"")+(r.lm?r.name:(SVC[r.sym]||r.sym)+" · "+r.name)); });
+        var t=lines.join("\n"); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ alert("복사했습니다 ("+(lines.length-1)+"줄)"); },function(){ prompt("복사:",t); }); });
+      box.querySelectorAll(".wplf button").forEach(function(b){ b.addEventListener("click",function(){
+        var c=b.dataset.c;
+        if(c==="*"){ var on=keys.every(function(k){ return F[k]!==false; }); keys.forEach(function(k){ F[k]=!on; }); }
+        else if(c==="L"){ keys.forEach(function(k){ F[k]=(k[0]==="L"); }); }
+        else F[c]=(F[c]===false);
+        render(box); }); });
+    });
+  }
+  function mountAll(){ document.querySelectorAll(".wpl[data-day]").forEach(function(b){ if(!b._done){ b._done=true; render(b); } }); }
+  new MutationObserver(mountAll).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener("DOMContentLoaded",mountAll);
 })();
