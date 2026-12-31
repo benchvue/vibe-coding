@@ -322,7 +322,7 @@ function simUI(){
     +'<button class="fj'+(SIM.mode==="follow"&&SIM.who==="jin"?" on":"")+'" data-f="jin">🧭 JIN 따라가기</button>'
     +'<button data-p="1" class="'+(SIM.mode==="play"?"on":"")+'">'+(SIM.mode==="play"?"⏸ 멈춤":"▶ 재생 ("+(cur==="all"?"D1":"D"+cur)+")")+'</button>'
     +(SIM.mode==="local"?'<span class="spdtag" title="주행하기의 배속을 그대로 따릅니다">주행하기 ×'+(SIM.localSpeed||"?")+'</span>':'<select data-s="1" title="재생 배속 (▶ 재생에만 적용)">'+[1,2,5,10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===SIM.speed?' selected':'')+'>×'+v+'</option>'; }).join("")+'</select>')
-    +'<select data-z="1" title="확대"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[15,16,17,18].map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
+    +'<select data-z="1" title="확대 (지도를 직접 확대/축소해도 따라감)"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[12,13,14,15,16,17,18].concat(SIM.zoom&&[12,13,14,15,16,17,18].indexOf(SIM.zoom)<0?[SIM.zoom]:[]).sort(function(a,b){return a-b;}).map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
     +'<button data-c="1" class="'+(SIM.follow?"on":"")+'">'+(SIM.follow?"📍 자동 이동":"자동 이동 꺼짐")+'</button>'
     +'<button data-l="1" class="'+(SIM.mode==="local"?"on":"")+'" title="같은 PC 의 다른 창에서 주행하기 모의주행을 켜면 자동으로 연결됩니다">🔗 이 PC 주행하기'+(SIM.mode==="local"?" 연결됨":"")+'</button>'
     +'<button data-r="1" class="'+((typeof ROT!=="undefined"&&ROT.on)?"on":"")+'" title="지도를 진행 방향이 위로 오게 돌립니다 (나침반을 눌러도 됨)">🧭 진행 방향 위로</button>'
@@ -367,7 +367,8 @@ function simDraw(){
   else SIM.tri.setLatLng([P.lat,P.lon]);
   rotTick(hdg);
   var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+hdg.toFixed(0)+"deg)";   /* 지도 자체가 돌아가므로 삼각형은 지도 기준 방향 그대로 */
-  if(SIM.follow){
+  var moved=(SIM._lastKm===undefined)||Math.abs(SIM.km-SIM._lastKm)>0.0005; SIM._lastKm=SIM.km;
+  if(SIM.follow && (moved || SIM.mode==="play")){   /* 멈춰 있을 땐 지도를 건드리지 않음 — 사용자가 확대·이동해 볼 수 있게 */
     /* 조작판이 지도 왼쪽을 가리므로, 보이는 영역(조작판 오른쪽)의 가운데에 삼각형이 오도록 */
     var sz=map.getSize(), pn=document.getElementById("panel"), mr=ROT.box.getBoundingClientRect(), bw=mr.width, bh=mr.height, px0=0;
     if(pn && bw>700){ var pr=pn.getBoundingClientRect(); if(pr.right>mr.left && pr.bottom>mr.top+bh*0.5) px0=Math.min(bw*0.7, pr.right-mr.left); }
@@ -377,7 +378,7 @@ function simDraw(){
       want=L.point(sz.x/2+vx*Math.cos(r)-vy*Math.sin(r), sz.y/2+vx*Math.sin(r)+vy*Math.cos(r));
     } else want=L.point(px0+(bw-px0)/2, bh/2);
     var pt=map.latLngToContainerPoint([P.lat,P.lon]);
-    if(Math.abs(map.getZoom()-z)>=0.5){ map.setView([P.lat,P.lon],z,{animate:false}); pt=map.latLngToContainerPoint([P.lat,P.lon]); map.panBy(pt.subtract(want),{animate:false}); }
+    if(Math.abs(map.getZoom()-z)>=0.5){ SIM._ourZoom=true; map.setView([P.lat,P.lon],z,{animate:false}); SIM._ourZoom=false; pt=map.latLngToContainerPoint([P.lat,P.lon]); map.panBy(pt.subtract(want),{animate:false}); }
     else if(ROT.on){ var dd=pt.distanceTo(want); if(dd>4) map.panBy(pt.subtract(want).multiplyBy(Math.min(1,0.25+dd/400)),{animate:false}); }
     else if(pt.x<px0+(bw-px0)*0.25||pt.x>px0+(bw-px0)*0.75||pt.y<bh*0.25||pt.y>bh*0.75) map.panBy(pt.subtract(want),{animate:true,duration:0.4});
   }
@@ -447,7 +448,7 @@ function wpUI(){
   row.querySelector("[data-w]").addEventListener("click",function(){ WP.on=!WP.on; wpDraw(); });
   row.querySelector("[data-s]").addEventListener("click",function(){ WP.svc=!WP.svc; if(!WP.on) WP.on=true; wpDraw(); });
 }
-map.on("zoomend",function(){ wpDraw(); });
+map.on("zoomend",function(){ wpDraw(); if(!SIM._ourZoom && SIM.mode){ SIM.zoom=map.getZoom(); simUI(); } });   /* 사용자가 직접 확대/축소하면 그 줌을 따름 */
 var _drawDay=drawDay; drawDay=function(n){ _drawDay(n); wpDraw(); };
 wpUI(); wpDraw();
 
@@ -500,6 +501,8 @@ function lodgeDraw(){
   if(cur==="all"){ Object.keys(LODGE).forEach(function(d){ if(+d>0) mk(+d,"all arr","D"+d+" 숙소"); }); return; }
   var d=(cur==="1b")?1:+cur, prev=d-1; while(prev>0 && !LODGE[prev]) prev--;
   mk(prev,"dep","출발 숙소"+(d===9?" (레온 2박)":"")); mk(d,"arr","오늘 숙소"+(d===7?" (2박)":""));
+  /* 숙소가 트랙 밖(수비리 880 m 등)이어도 처음 화면에 들어오게 */
+  if(!(typeof SIM!=="undefined"&&SIM&&SIM.mode) && TR[d]){ var bb=L.latLngBounds(TR[d].pts.map(function(p){return [p[0],p[1]];})); [LODGE[prev],LODGE[d]].forEach(function(g){ if(g) bb.extend([g[2],g[3]]); }); map.fitBounds(bb,{padding:[30,30]}); }
 }
 var _drawDay2=drawDay; drawDay=function(n){ _drawDay2(n); lodgeDraw(); };
 lodgeDraw();
