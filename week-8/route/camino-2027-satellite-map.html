@@ -60,6 +60,15 @@
   #liveRow button{border:0;border-radius:999px;color:#fff;font-weight:700;padding:4px 10px;cursor:pointer;font-size:12px}
   #liveRow .bin{background:#1E5FB4}#liveRow .jin{background:#C92A2A}#liveRow button.off{background:#bbb;cursor:default}
   #liveRow small{color:#777;align-self:center}
+  /* 12/31: 주행 따라가기 · 재생 (GPX 검증용) */
+  #simRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:12px}
+  #simRow button,#simRow select{border:1px solid #D9D2BF;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#1B2430}
+  #simRow button.on{background:#1B2430;color:#fff;border-color:#1B2430}
+  #simRow button.fb.on{background:#1E5FB4;border-color:#1E5FB4}#simRow button.fj.on{background:#C92A2A;border-color:#C92A2A}
+  #simRow small{color:#777}
+  #simInfo{font-size:12px;color:#1B2430;margin-top:4px;min-height:16px}
+  .tri{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:30px solid #FFB400;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(0,0,0,.6));transform-origin:50% 60%}
+  .tri.bin{border-bottom-color:#4DA3FF}.tri.jin{border-bottom-color:#FF5E5E}
 </style>
 </head>
 <body>
@@ -76,7 +85,7 @@
   <div class="body" id="pbody">
     <div class="days" id="dayButtons"></div>
     <div class="route" id="route"></div>
-    <div class="stats" id="stats"></div><div id="liveRow"></div>
+    <div class="stats" id="stats"></div><div id="liveRow"></div><div id="simRow"></div>
     <div class="actions">
       <button class="action on" data-base="sat">🛰 위성</button>
       <button class="action" data-base="hyb">🛰 위성 + 지명</button>
@@ -134,7 +143,7 @@ function kmMarkers(pts,every,offset){
 }
 function endMarker(p,txt,cls){return L.marker([p[0],p[1]],{icon:L.divIcon({className:"",html:'<span class="endlab '+cls+'">'+txt+'</span>',iconSize:[0,0],iconAnchor:[0,10]}),interactive:false});}
 function drawDay(n){
-  layer.clearLayers(); cur=n;
+  layer.clearLayers(); cur=n; if(typeof SIM!=="undefined"&&SIM&&SIM.mode!=="play") simUI();
   var all=n==="all", list=all?ORDER:[n], bounds=[];
   list.forEach(function(d){ TR[d].pts.forEach(function(p){ bounds.push([p[0],p[1]]); }); });
   map.fitBounds(L.latLngBounds(bounds),{padding:[30,30]});   /* 캔버스 렌더러: 시점을 먼저 잡고 선을 올린다 */
@@ -261,14 +270,84 @@ function profLive(){            /* 고도 그림 위 세로선 + 이름표 */
   });
   g.innerHTML=h; svg.appendChild(g);
 }
-function setLive(riders){ if(!riders) return; LIVE=riders; drawLive(); }
+function setLive(riders){ if(!riders) return; LIVE=riders; drawLive(); simFeed(riders); }
 window.addEventListener("message",function(e){ var d=e.data; if(d && d.type==="camino-live" && d.riders) setLive(d.riders); });
 function pollLive(){
   if(document.hidden) return;
   fetch(EXEC+"?k="+encodeURIComponent(KEY)+"&_="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){ return r.json(); })
     .then(function(j){ var riders=j.riders||((j.bin||j.jin)?j:null); if(riders) setLive(riders); }).catch(function(){});
 }
-pollLive(); setInterval(pollLive,15000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
+
+/* ═══ 12/31 주행 따라가기 · 재생 — GPX 검증용
+   · 따라가기: 폰 주행하기(모의주행 포함)가 15초마다 올리는 누적 km 를 받아, 그 사이는 같은 속도로 미리 나아가며(추측항법)
+     삼각형이 트랙 위를 달립니다. 지도는 자동으로 따라가고(패닝) 확대 수준은 고를 수 있습니다.
+   · 재생: 폰 없이 이 화면만으로 그날 트랙을 삼각형이 달립니다 (기본 18 km/h × 배속). */
+var SIM={mode:null, who:null, day:null, km:0, rate:0, lastKm:null, lastAt:0, raf:null, tri:null, follow:true, zoom:17, speed:10, base:18, t0:0, km0:0};
+function simUI(){
+  var row=document.getElementById("simRow"); if(!row) return;
+  row.innerHTML='<button class="fb'+(SIM.mode==="follow"&&SIM.who==="bin"?" on":"")+'" data-f="bin">🧭 BIN 따라가기</button>'
+    +'<button class="fj'+(SIM.mode==="follow"&&SIM.who==="jin"?" on":"")+'" data-f="jin">🧭 JIN 따라가기</button>'
+    +'<button data-p="1" class="'+(SIM.mode==="play"?"on":"")+'">'+(SIM.mode==="play"?"⏸ 멈춤":"▶ 재생 ("+(cur==="all"?"D1":"D"+cur)+")")+'</button>'
+    +'<select data-s="1" title="재생 배속">'+[1,2,5,10,20,50].map(function(v){ return '<option value="'+v+'"'+(v===SIM.speed?' selected':'')+'>×'+v+'</option>'; }).join("")+'</select>'
+    +'<select data-z="1" title="확대"><option value="0"'+(SIM.zoom===0?' selected':'')+'>확대 유지</option>'+[15,16,17,18].map(function(v){ return '<option value="'+v+'"'+(v===SIM.zoom?' selected':'')+'>줌 '+v+'</option>'; }).join("")+'</select>'
+    +'<button data-c="1" class="'+(SIM.follow?"on":"")+'">'+(SIM.follow?"📍 자동 이동":"자동 이동 꺼짐")+'</button>'
+    +'<small>폰에서 "주행하기 → 모의주행" 을 켜면 같은 위치를 여기서 삼각형으로 봅니다</small><div id="simInfo"></div>';
+  row.querySelectorAll("button[data-f]").forEach(function(b){ b.addEventListener("click",function(){ simFollow(b.dataset.f); }); });
+  row.querySelector("button[data-p]").addEventListener("click",function(){ SIM.mode==="play"?simStop():simPlay(); });
+  row.querySelector("select[data-s]").addEventListener("change",function(e){ SIM.speed=+e.target.value; if(SIM.mode==="play"){ SIM.km0=SIM.km; SIM.t0=performance.now(); } });
+  row.querySelector("select[data-z]").addEventListener("change",function(e){ SIM.zoom=+e.target.value; });
+  row.querySelector("button[data-c]").addEventListener("click",function(){ SIM.follow=!SIM.follow; simUI(); });
+}
+function simStop(){ SIM.mode=null; SIM.who=null; if(SIM.raf) cancelAnimationFrame(SIM.raf); SIM.raf=null; if(SIM.tri){ map.removeLayer(SIM.tri); SIM.tri=null; } simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent=""; }
+function simFollow(w){
+  if(SIM.mode==="follow"&&SIM.who===w){ simStop(); return; }
+  simStop(); SIM.mode="follow"; SIM.who=w; SIM.lastKm=null; SIM.rate=0;
+  var r=LIVE[w]; if(r&&typeof r.km==="number"){ SIM.km=r.km; SIM.lastKm=r.km; SIM.lastAt=new Date(r.at).getTime()||Date.now(); }
+  simUI(); pollLive(); simLoop();
+}
+function simPlay(){
+  simStop(); SIM.mode="play"; var d=(cur==="all")?ORDER[0]:cur; SIM.day=d;
+  SIM.km0=DAYOFF[d]; SIM.km=SIM.km0; SIM.t0=performance.now(); simUI(); simLoop();
+}
+/* 따라가기: 새 위치가 오면 속도(km/h) 갱신 — pollLive 가 호출 */
+function simFeed(riders){
+  if(SIM.mode!=="follow") return; var r=riders&&riders[SIM.who]; if(!r||typeof r.km!=="number") return;
+  var at=new Date(r.at).getTime()||Date.now();
+  if(SIM.lastKm!==null && at>SIM.lastAt){ var dt=(at-SIM.lastAt)/3600000; if(dt>0 && r.km>=SIM.lastKm) SIM.rate=Math.min(80,(r.km-SIM.lastKm)/dt); }
+  if(SIM.lastKm===null || r.km!==SIM.lastKm){ SIM.lastKm=r.km; SIM.lastAt=at; SIM.km=Math.max(SIM.km, r.km); if(SIM.km>r.km+0.3) SIM.km=r.km; }
+}
+function simLoop(){
+  var now=performance.now();
+  if(SIM.mode==="play"){ SIM.km=SIM.km0+(now-SIM.t0)/3600000*SIM.base*SIM.speed; var end=DAYOFF[SIM.day]+TR[SIM.day].km; if(SIM.km>=end){ SIM.km=end; simDraw(); simStop(); return; } }
+  else if(SIM.mode==="follow"){ var since=(Date.now()-SIM.lastAt)/3600000; var target=(SIM.lastKm||0)+SIM.rate*Math.min(since,0.02); if(target>SIM.km) SIM.km=Math.min(target,SIM.km+SIM.rate/3600000*16); }
+  else return;
+  simDraw(); SIM.raf=requestAnimationFrame(simLoop);
+}
+function simDraw(){
+  var P=posOf(SIM.km), Q=posOf(Math.min(SIM.km+0.02, 9999)), hdg=Math.atan2((Q.lon-P.lon)*Math.cos(P.lat*Math.PI/180),Q.lat-P.lat)*180/Math.PI;
+  var cls="tri"+(SIM.mode==="follow"?" "+SIM.who:"");
+  if(!SIM.tri){ SIM.tri=L.marker([P.lat,P.lon],{icon:L.divIcon({className:"",html:'<div class="'+cls+'" id="simTri"></div>',iconSize:[22,30],iconAnchor:[11,18]}),zIndexOffset:2000,interactive:false}).addTo(map); }
+  else SIM.tri.setLatLng([P.lat,P.lon]);
+  var el=document.getElementById("simTri"); if(el) el.style.transform="rotate("+hdg.toFixed(0)+"deg)";
+  if(SIM.follow){
+    /* 조작판이 지도 왼쪽을 가리므로, 보이는 영역(조작판 오른쪽)의 가운데에 삼각형이 오도록 */
+    var sz=map.getSize(), pn=document.getElementById("panel"), mr=map.getContainer().getBoundingClientRect(), px0=0;
+    if(pn && sz.x>700){ var pr=pn.getBoundingClientRect(); if(pr.right>mr.left && pr.bottom>mr.top+sz.y*0.5) px0=Math.min(sz.x*0.7, pr.right-mr.left); }
+    var cx=px0+(sz.x-px0)/2, cy=sz.y/2, z=SIM.zoom||map.getZoom();
+    var want=L.point(cx,cy), pt=map.latLngToContainerPoint([P.lat,P.lon]);
+    if(Math.abs(map.getZoom()-z)>=0.5){ map.setView([P.lat,P.lon],z,{animate:false}); pt=map.latLngToContainerPoint([P.lat,P.lon]); map.panBy(pt.subtract(want),{animate:false}); }
+    else if(pt.x<px0+(sz.x-px0)*0.25||pt.x>px0+(sz.x-px0)*0.75||pt.y<sz.y*0.25||pt.y>sz.y*0.75) map.panBy(pt.subtract(want),{animate:true,duration:0.4});
+  }
+  if(String(cur)!=="all" && String(cur)!==String(P.day)) drawDay(P.day);
+  var i=document.getElementById("simInfo");
+  if(i){ var spd=SIM.mode==="play"?SIM.base*SIM.speed:SIM.rate; var ago=SIM.mode==="follow"?Math.round((Date.now()-SIM.lastAt)/1000):null;
+    i.textContent=(SIM.mode==="follow"?SIM.who.toUpperCase()+" 따라가는 중":"재생 ×"+SIM.speed)+" · DAY "+P.day+" · "+P.dayKm.toFixed(2)+" km (전체 "+SIM.km.toFixed(1)+") · 고도 "+P.ele+" m · "+Math.round(spd)+" km/h"+(ago!==null?" · 마지막 신호 "+ago+"초 전":""); }
+  /* 고도 그림에도 삼각형 위치 */
+  if(PROF){ var svg=document.querySelector("#prof svg"); if(svg){ var o=svg.querySelector("g.simx"); if(o) o.remove(); var x=PROF.mode==="all"?PROF.X(SIM.km):(String(P.day)===String(PROF.day)?PROF.X(P.dayKm):null); if(x!==null){ var g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","simx"); g.innerHTML='<line x1="'+x+'" y1="'+PROF.T0+'" x2="'+x+'" y2="'+(PROF.T0+PROF.h)+'" stroke="#FFB400" stroke-width="2"/><circle cx="'+x+'" cy="'+PROF.Y(P.ele)+'" r="5" fill="#FFB400" stroke="#fff" stroke-width="2"/>'; svg.appendChild(g); } } }
+}
+simUI();
+
+pollLive(); setInterval(function(){ pollLive(); },15000); setInterval(function(){ if(SIM.mode==="follow") pollLive(); },5000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
 </script>
 </body>
 </html>
