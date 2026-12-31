@@ -91,10 +91,17 @@
   #compass.hdg .cring{border-color:#FFB400;box-shadow:0 0 0 3px rgba(255,180,0,.35),0 2px 8px rgba(0,0,0,.4)}
   #compass small{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 0 3px #000;white-space:nowrap}
   #mapBox.hdg .leaflet-control-zoom{display:none}
-  #mapBox.hdg .wpi{transform:translate(-50%,-50%) rotate(var(--unrot,0deg))}
+  #mapBox.hdg .wpi,#mapBox.hdg .lg{transform:translate(-50%,-50%) rotate(var(--unrot,0deg))}
   #mapBox.hdg .lvb{transform:translate(-50%,calc(-100% - 14px)) rotate(var(--unrot,0deg))}
   #mapBox.hdg .kmlab,#mapBox.hdg .endlab{display:inline-block;transform:rotate(var(--unrot,0deg))}
   #mapBox.hdg .leaflet-popup{transform:rotate(var(--unrot,0deg))!important}
+  /* 12/31: 출발·도착 숙소 */
+  .lg{display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);white-space:nowrap}
+  .lg i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #1E5FB4;font-style:normal;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .lg b{background:#1E5FB4;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:4px 9px;box-shadow:0 2px 8px rgba(0,0,0,.4);line-height:1.2}
+  .lg b small{display:block;font-weight:600;font-size:10.5px;opacity:.9}
+  .lg.arr i{border-color:#C92A2A}.lg.arr b{background:#C92A2A}
+  .lg.all i{width:22px;height:22px;font-size:12px;border-width:2px}.lg.all b{font-size:11px;padding:3px 7px}
 </style>
 </head>
 <body>
@@ -481,6 +488,22 @@ window.addEventListener("resize",function(){ rotLayout(); });
     else { SIM.mode="local"; simUI(); var i=document.getElementById("simInfo"); if(i) i.textContent="주행하기와 연결 대기 중…"; }
   }
 })();
+
+/* ═══ 12/31 출발 숙소 · 오늘 숙소 — 날짜를 고르면 전날 묵은 숙소(파랑 🛏)와 오늘 묵을 숙소(빨강 🏁)를 라벨과 함께 표시 */
+var LODGE={"0": ["Gure Lana", "생장", 43.160456, -1.229639], "1": ["Cabañas Agotzenea", "수비리", 42.935445, -1.512985], "2": ["Casa Daniela Apartamentos", "에스테야", 42.6727, -2.0323], "3": ["Ikigai Albergue", "나바레테", 42.4292, -2.5648], "4": ["Hotel La Huella del Camino", "벨로라도", 42.420907, -3.189009], "5": ["Albergue Orión", "카스트로헤리스", 42.29149, -4.130099], "6": ["Hostal San Juan", "사아군", 42.370425, -5.026202], "7": ["Inn Boutique León", "레온 (2박)", 42.5986, -5.5654], "9": ["La Posada del Druida", "폰세바돈", 42.491396, -6.342668], "10": ["Casa Polín", "라스 에레리아스", 42.671581, -6.984833], "11": ["Baixo a Lúa Rooming", "사리아", 42.775283, -7.408994], "12": ["Cima do Lugar", "아르수아", 42.929768, -8.148517], "13": ["Hotel Universal", "산티아고", 42.876384, -8.544755]};
+var lodgeLayer=L.layerGroup().addTo(map);
+function lodgeDraw(){
+  lodgeLayer.clearLayers();
+  function mk(d,cls,title){ var g=LODGE[d]; if(!g) return;
+    var html='<div class="lg '+cls+'"><i>'+(cls==="arr"?"🏁":"🛏")+'</i><b>'+title+'<small>'+g[0]+' · '+g[1]+'</small></b></div>';
+    L.marker([g[2],g[3]],{icon:L.divIcon({className:"",html:html,iconSize:[0,0]}),zIndexOffset:1500}).bindPopup('<b>'+title+'</b><br>'+g[0]+' ('+g[1]+')').addTo(lodgeLayer); }
+  if(cur==="all"){ Object.keys(LODGE).forEach(function(d){ if(+d>0) mk(+d,"all arr","D"+d+" 숙소"); }); return; }
+  var d=(cur==="1b")?1:+cur, prev=d-1; while(prev>0 && !LODGE[prev]) prev--;
+  mk(prev,"dep","출발 숙소"+(d===9?" (레온 2박)":"")); mk(d,"arr","오늘 숙소"+(d===7?" (2박)":""));
+}
+var _drawDay2=drawDay; drawDay=function(n){ _drawDay2(n); lodgeDraw(); };
+lodgeDraw();
+
 simUI();
 
 pollLive(); setInterval(function(){ pollLive(); },15000); setInterval(function(){ if(SIM.mode==="follow") pollLive(); },5000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) pollLive(); });
