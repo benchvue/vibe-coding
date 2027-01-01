@@ -330,9 +330,6 @@
   <wpt lat="42.6694150" lon="-2.0291900">
     <name>Parranda</name><desc>바 · 길 위 · 66.0 km</desc><sym>Bar</sym>
   </wpt>
-  <wpt lat="42.8174800" lon="-1.6432500">
-    <name>Café Iruña</name><desc>팜플로나의 카페 이루냐</desc><sym>Bar</sym>
-  </wpt>
 <trk>
     <name>Camino day02</name>
     <trkseg>
