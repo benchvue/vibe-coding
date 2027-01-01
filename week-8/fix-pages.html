@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>fix-pages · Camino 2027 사이트 수정 (폰)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#1B2430;--mute:#7B7466;--line:#E3E0D8;--bg:#F7F5EE;--card:#fff;--blue:#1E5FB4;--green:#1E7A46;--red:#C92A2A;--amber:#B7791F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,-apple-system,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+header h1{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+header h1 small{font-weight:400;opacity:.75;font-size:11px}
+#usage{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;opacity:.9;margin-top:4px}
+#usage b{font-weight:700}
+#usage .warn{color:#FFD166}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:9}
+nav button{flex:1;border:0;background:transparent;padding:10px 4px;font-size:13px;color:var(--mute);border-bottom:3px solid transparent}
+nav button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--green)}
+main{padding:10px 10px calc(90px + env(safe-area-inset-bottom))}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:14px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.45}
+input[type=text],input[type=password],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+small.h{color:var(--mute);font-size:11.5px;line-height:1.5;display:block}
+#lock{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#lock p{color:var(--mute);font-size:13px;margin:0}
+#log{display:flex;flex-direction:column;gap:8px}
+.m{max-width:94%;border-radius:14px;padding:9px 12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.m.u{align-self:flex-end;background:#DCE8F7}
+.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.m.t{align-self:stretch;background:transparent;color:var(--mute);font-size:12px;padding:2px 6px;border-left:3px solid var(--line)}
+.m.e{align-self:stretch;background:#FBE1E1;color:#7A1A1A;font-size:13px}
+#composer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:none;gap:6px;align-items:flex-end;z-index:20}
+#composer.on{display:flex}
+#composer textarea{min-height:44px;max-height:160px;flex:1}
+#composer .btn{height:44px}
+.stage{border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+.stage .sh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#F3F7F3;font-size:13px}
+.stage .sh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.diff{font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:auto;max-height:42vh;padding:6px 8px;background:#fff;white-space:pre}
+.diff .ad{background:#E6F4EA;color:#14532D}.diff .rm{background:#FDE8E8;color:#7A1A1A;text-decoration:line-through}.diff .hk{color:var(--mute)}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed #EEE;font-size:13px}
+.fl li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fl li small{color:var(--mute);font-size:11px;white-space:nowrap}
+.fl li .dir{color:var(--blue)}
+pre.view{font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;max-height:50vh;overflow:auto;white-space:pre}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#EEE9DC;color:#5B5B57;margin-left:6px}
+.pill.ok{background:#E6F4EA;color:#14532D}.pill.no{background:#FDE8E8;color:#7A1A1A}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1B2430;color:#fff;padding:9px 14px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:50;max-width:92vw}
+#toast.on{opacity:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--green);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛠 fix-pages <small>Camino 2027 · 폰에서 사이트 고치기</small><span id="who" style="margin-left:auto;font-size:11px;opacity:.8"></span></h1>
+  <div id="usage"></div>
+</header>
+<nav id="nav">
+  <button data-t="chat" class="on">💬 작업</button><button data-t="files">📁 파일</button><button data-t="drive">🗂 Drive</button><button data-t="hist">🕘 기록</button><button data-t="set">⚙ 설정</button>
+</nav>
+<main>
+  <div id="lock">
+    <div style="font-size:40px">🔐</div>
+    <p>주인 계정으로만 들어올 수 있습니다.<br>이 폰에서 <b>처음 로그인한 Google 계정</b>이 주인으로 잠기고, 그 뒤엔 그 계정만 통과합니다.<br>설정에서 Claude API 키와 GitHub 토큰을 한 번만 넣으면 이 폰에 저장됩니다.</p>
+    <button class="btn p" id="signin">Google 로그인</button>
+    <p id="denied" style="color:var(--red);display:none">이 계정은 이 기기의 주인이 아닙니다.</p>
+  </div>
+  <div id="app" style="display:none">
+
+  <section class="tab on" data-t="chat">
+    <div class="card" id="stagedCard" style="display:none">
+      <h3>✏️ 바뀐 파일 <span id="stagedN" class="pill"></span></h3>
+      <div id="staged"></div>
+      <label class="f">커밋 메시지</label>
+      <input type="text" id="cmsg" placeholder="예: DAY 3 숙소 전화번호 수정">
+      <div class="row" style="margin-top:8px">
+        <button class="btn p" id="commitBtn">⬆ GitHub 커밋 · 푸시</button>
+        <button class="btn" id="discardBtn">모두 취소</button>
+        <small class="h" id="commitNote"></small>
+      </div>
+    </div>
+    <div class="card" style="padding:8px 10px">
+      <small class="h">예: "DAY 5 카드의 부르고스 숙소 전화번호를 +34 947 xx xx xx 로 바꿔줘" · "camino-hotel.html 에서 Universal 예약번호를 찾아 보여줘" · "위성 지도에서 줌 기본값을 16 으로". Claude 가 필요한 파일을 스스로 읽고(🔧) 고친 뒤 위에 '바뀐 파일'로 올립니다 — 검토하고 커밋을 누르기 전엔 사이트에 아무 변화 없습니다.</small>
+      <div class="row" style="margin-top:6px">
+        <button class="btn sm" id="newChat">🧹 새 대화</button>
+        <button class="btn sm" id="ctxBtn">📎 파일 첨부</button>
+        <span id="ctxList" style="font-size:11px;color:var(--mute)"></span>
+      </div>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <section class="tab" data-t="files">
+    <div class="card">
+      <div class="row"><input type="text" id="fq" placeholder="파일 이름 검색 (week-8/ 안)" style="flex:1"><button class="btn sm" id="fReload">새로고침</button></div>
+      <ul class="fl" id="ftree"></ul>
+    </div>
+    <div class="card" id="fviewCard" style="display:none">
+      <div class="row"><b id="fvName" style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><button class="btn sm" id="fvAttach">📎 대화에 첨부</button><button class="btn sm" id="fvOpen">GitHub ↗</button></div>
+      <div class="row" style="margin:6px 0"><input type="text" id="fvFind" placeholder="이 파일 안에서 찾기" style="flex:1"><button class="btn sm" id="fvFindBtn">찾기</button></div>
+      <pre class="view" id="fv"></pre>
+    </div>
+    <div class="card">
+      <h3>📤 폰의 파일을 GitHub 에 올리기</h3>
+      <small class="h">사진(.webp/.jpg/.png)·gpx·json 등. 경로를 적고 파일을 고르면 한 커밋으로 올라갑니다 (3 MB 까지).</small>
+      <label class="f">저장 경로 (week-8/ 뒤)</label>
+      <input type="text" id="upPath" placeholder="images/spots/s999.jpg">
+      <div class="row" style="margin-top:6px"><input type="file" id="upFile" style="flex:1"><button class="btn b sm" id="upBtn">올리기</button></div>
+    </div>
+  </section>
+
+  <section class="tab" data-t="drive">
+    <div class="card">
+      <div class="row"><button class="btn sm" id="dRoot">🏠 camino 폴더</button><button class="btn sm" id="dUp">⬆ 상위</button><span id="dPath" style="font-size:12px;color:var(--mute)"></span></div>
+      <ul class="fl" id="dlist"></ul>
+      <small class="h">파일을 누르면: 텍스트·CSV·JSON·GPX·XLSX·Google 스프레드시트는 내용을 읽어 대화에 첨부, 그 밖은 Drive 에서 엽니다.</small>
+    </div>
+    <div class="card">
+      <h3>📤 폰의 파일을 이 Drive 폴더에 올리기</h3>
+      <div class="row"><input type="file" id="dUpFile" style="flex:1"><button class="btn b sm" id="dUpBtn">올리기</button></div>
+    </div>
+  </section>
+
+  <section class="tab" data-t="hist">
+    <div class="card">
+      <div class="row"><h3 style="flex:1">최근 커밋 (week-8/)</h3><button class="btn sm" id="hReload">새로고침</button></div>
+      <ul class="fl" id="hlist"></ul>
+      <small class="h">"되돌리기"는 그 커밋이 바꾼 파일들을 바로 전 내용으로 되돌리는 새 커밋을 만듭니다 (기록은 남음).</small>
+    </div>
+    <div class="card">
+      <h3>이달 사용량 (이 폰의 추정치)</h3>
+      <div id="monthUse" style="font-size:13px;line-height:1.7"></div>
+      <button class="btn sm" id="useReset">이달 집계 초기화</button>
+    </div>
+  </section>
+
+  <section class="tab" data-t="set">
+    <div class="card">
+      <h3>🔑 키 (이 폰의 브라우저에만 저장)</h3>
+      <label class="f">Claude API 키 (console.anthropic.com → API Keys)</label>
+      <input type="password" id="kAnth" placeholder="sk-ant-…" autocomplete="off">
+      <label class="f">GitHub 토큰 (Fine-grained · 저장소 benchvue/vibe-coding 만 · Contents: Read and write)</label>
+      <input type="password" id="kGh" placeholder="github_pat_…" autocomplete="off">
+      <div class="row" style="margin-top:8px"><button class="btn p" id="kSave">저장</button><button class="btn" id="kTest">연결 확인</button><span id="kStat" style="font-size:12px"></span></div>
+      <small class="h" style="margin-top:8px">키는 GitHub 에 올라가지 않고 이 브라우저(localStorage)에만 있습니다. 폰을 잃어버리면 두 키를 즉시 폐기(revoke)하세요.</small>
+    </div>
+    <div class="card">
+      <h3>🤖 모델 · 비용</h3>
+      <label class="f">모델</label>
+      <select id="model">
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — 기본 (빠르고 저렴)</option>
+        <option value="claude-opus-5-5">Claude Opus 5.5 — 어려운 수정 (비쌈)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 — 간단한 질문·찾기</option>
+      </select>
+      <label class="f">가격표 (USD / 100만 토큰 · 입력,출력) — 바뀌면 고치세요</label>
+      <div class="row">
+        <input type="text" id="pSon" style="flex:1" value="3,15" title="sonnet">
+        <input type="text" id="pOpu" style="flex:1" value="15,75" title="opus">
+        <input type="text" id="pHai" style="flex:1" value="1,5" title="haiku">
+      </div>
+      <small class="h">순서: Sonnet · Opus · Haiku. 캐시 읽기는 입력의 10 %, 캐시 쓰기는 125 % 로 계산.</small>
+      <label class="f">이달 예산 (USD) — 남은 예산 표시용</label>
+      <input type="text" id="budget" value="20">
+      <label class="f">한 번에 최대 출력 토큰</label>
+      <input type="text" id="maxTok" value="16000">
+      <div class="row" style="margin-top:8px"><button class="btn p" id="mSave">저장</button></div>
+    </div>
+    <div class="card">
+      <h3>👤 주인 계정</h3>
+      <div id="ownerLine" style="font-size:13px"></div>
+      <div class="row" style="margin-top:6px"><button class="btn sm d" id="ownerReset">주인 잠금 풀기 (이 기기)</button></div>
+      <small class="h">이 기기에 저장된 주인 계정과 키를 모두 지웁니다. 다른 폰에서 쓸 땐 그 폰에서 처음 로그인한 계정이 주인이 됩니다.</small>
+    </div>
+    <div class="card">
+      <h3>ℹ️ 동작</h3>
+      <small class="h">· 수정 대상은 저장소의 <b>week-8/</b> 안 텍스트 파일 (html·js·css·json·md·gpx·csv·txt).<br>· Claude 는 파일 목록·읽기·검색·Drive 읽기 도구로 스스로 살펴본 뒤 수정안을 올립니다. 커밋 전에 .js 문법과 .json 형식을 검사합니다.<br>· 커밋은 main 에 바로 들어가고 GitHub Pages 가 1~2분 뒤 반영합니다. 잘못되면 '기록'에서 되돌리기.<br>· <button class="btn sm" id="signout">Google 로그아웃</button></small>
+    </div>
+  </section>
+  </div>
+</main>
+<div id="composer">
+  <textarea id="q" placeholder="무엇을 고칠까요?"></textarea>
+  <button class="btn p" id="send">보내기</button>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   fix-pages.html — 2027-01-01
+   · 서버 없음. 폰 브라우저에서 직접 ① Google(신원·Drive) ② GitHub REST(읽기·커밋) ③ Claude API 를 부릅니다.
+   · 키는 localStorage 에만. 이 파일 자체엔 비밀이 없습니다.
+   · 주인 잠금: 이 기기에서 처음 로그인한 계정만 통과 (localStorage "fp.owner"). 진짜 보호는 키가 이 폰에만 있다는 점입니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+const CFG={
+  clientId:"1075824030904-2vaopgb8651nmq66eetf9ekf4965pkm2.apps.googleusercontent.com",   /* upload-camino.html 과 같은 OAuth 클라이언트 */
+  repo:"benchvue/vibe-coding", branch:"main", root:"week-8/",
+  driveRoot:"1z6EJEVanJ_Hal3gIzqeAc0eOUfr1EOAK",
+  textExt:/\.(html?|js|css|json|md|gpx|csv|txt|xml|svg|kml|gs)$/i
+};
+const $=id=>document.getElementById(id);
+const LS={get:(k,d)=>{try{const v=localStorage.getItem("fp."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem("fp."+k,JSON.stringify(v));}catch(e){}},del:k=>{try{localStorage.removeItem("fp."+k);}catch(e){}}};
+let gToken=null, gEmail="", tokenClient=null;
+let tree=null, fcache={}, staged={}, ctx=[];
+let msgs=[], busy=false;
+const toast=(t,ms=2600)=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),ms);};
+const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmtN=n=>Number(n||0).toLocaleString("en-US");
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+
+/* ───────── 탭 ───────── */
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;showTab(b.dataset.t);});
+function showTab(t){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.dataset.t===t));$("composer").classList.toggle("on",t==="chat"&&!!gToken);
+  if(t==="files"&&!tree)loadTree(); if(t==="drive"&&!dCur)dList(CFG.driveRoot,"camino"); if(t==="hist")loadHist();}
+
+/* ───────── Google 로그인 ───────── */
+function initAuth(){
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:CFG.clientId,scope:"https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/userinfo.email",
+    callback:resp=>{ if(resp.error){toast("로그인 실패: "+resp.error);return;} gToken=resp.access_token;
+      fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+gToken}}).then(r=>r.json()).then(info=>{
+        gEmail=(info.email||"").toLowerCase(); const owner=LS.get("owner","");
+        if(!owner){ LS.set("owner",gEmail); }                     /* 이 기기의 첫 로그인 = 주인 */
+        else if(owner!==gEmail){ gToken=null; $("denied").style.display="block"; return; }
+        $("lock").style.display="none";$("app").style.display="block";$("who").textContent=gEmail;$("composer").classList.add("on");
+        $("ownerLine").textContent="이 기기의 주인: "+gEmail;
+        loadSettings(); usageBar(); if(!LS.get("anth")||!LS.get("gh")){showTab("set");toast("설정에서 Claude 키와 GitHub 토큰을 넣어 주세요");}
+        setInterval(()=>{ if(gToken) tokenClient.requestAccessToken({prompt:""}); },50*60*1000);   /* 토큰 1시간 — 50분마다 조용히 갱신 */
+      }).catch(()=>toast("계정 정보를 가져오지 못했습니다")); }});
+}
+$("signin").addEventListener("click",()=>{ if(!tokenClient){ if(window.google&&google.accounts)initAuth(); else{toast("Google 로딩 중… 다시 눌러 주세요");return;} } $("denied").style.display="none"; tokenClient.requestAccessToken(); });
+$("signout").addEventListener("click",()=>{ if(gToken&&window.google) google.accounts.oauth2.revoke(gToken,()=>{}); location.reload(); });
+$("ownerReset").addEventListener("click",()=>{ if(!confirm("이 기기의 주인 계정과 저장된 키를 모두 지울까요?"))return; ["owner","anth","gh"].forEach(LS.del); location.reload(); });
+
+/* ───────── 설정 ───────── */
+function loadSettings(){ $("kAnth").value=LS.get("anth","")||""; $("kGh").value=LS.get("gh","")||""; $("model").value=LS.get("model","claude-sonnet-5-5");
+  const p=LS.get("prices",{s:"3,15",o:"15,75",h:"1,5"}); $("pSon").value=p.s;$("pOpu").value=p.o;$("pHai").value=p.h; $("budget").value=LS.get("budget",20); $("maxTok").value=LS.get("maxTok",16000); }
+$("kSave").addEventListener("click",()=>{ LS.set("anth",$("kAnth").value.trim()); LS.set("gh",$("kGh").value.trim()); toast("저장했습니다"); });
+$("mSave").addEventListener("click",()=>{ LS.set("model",$("model").value); LS.set("prices",{s:$("pSon").value,o:$("pOpu").value,h:$("pHai").value}); LS.set("budget",+$("budget").value||0); LS.set("maxTok",+$("maxTok").value||16000); usageBar(); toast("저장했습니다"); });
+$("kTest").addEventListener("click",async()=>{ $("kStat").innerHTML='<span class="spin"></span>'; const out=[];
+  try{ const r=await gh("GET","/repos/"+CFG.repo); out.push(r.full_name?"GitHub ✓ ("+(r.permissions&&r.permissions.push?"쓰기 가능":"읽기만!")+")":"GitHub ✗"); }catch(e){ out.push("GitHub ✗ "+e.message); }
+  try{ const r=await anth({model:"claude-haiku-5-5",max_tokens:5,messages:[{role:"user",content:"hi"}]}); addUsage("claude-haiku-5-5",r.usage||{},r._hdr); out.push("Claude ✓"); }catch(e){ out.push("Claude ✗ "+e.message); }
+  $("kStat").textContent=out.join(" · "); });
+
+/* ───────── 사용량 · 비용 ───────── */
+function prices(model){ const p=LS.get("prices",{s:"3,15",o:"15,75",h:"1,5"}); const s=(model.indexOf("opus")>=0?p.o:model.indexOf("haiku")>=0?p.h:p.s).split(",").map(Number); return {i:s[0]||0,o:s[1]||0}; }
+function monthKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+let sess={i:0,o:0,ci:0,cw:0,usd:0,calls:0}; let rl=null;
+function addUsage(model,u,hdr){
+  const i=u.input_tokens||0, o=u.output_tokens||0, ci=u.cache_read_input_tokens||0, cw=u.cache_creation_input_tokens||0, p=prices(model);
+  const usd=(i*p.i + ci*p.i*0.1 + cw*p.i*1.25 + o*p.o)/1e6;
+  sess.i+=i;sess.o+=o;sess.ci+=ci;sess.cw+=cw;sess.usd+=usd;sess.calls++;
+  const mk=monthKey(), M=LS.get("month",{}); const m=M[mk]||{i:0,o:0,usd:0,calls:0}; m.i+=i+ci+cw;m.o+=o;m.usd+=usd;m.calls++; M[mk]=m; LS.set("month",M);
+  if(hdr){ const g=k=>hdr.get(k); rl={req:g("anthropic-ratelimit-requests-remaining"),itok:g("anthropic-ratelimit-input-tokens-remaining"),otok:g("anthropic-ratelimit-output-tokens-remaining")}; }
+  usageBar(); return usd;
+}
+function usageBar(){
+  const mk=monthKey(), m=(LS.get("month",{}))[mk]||{i:0,o:0,usd:0,calls:0}, budget=+LS.get("budget",20)||0, left=budget-m.usd;
+  let h='<span>이번 세션 <b>'+fmtN(sess.i+sess.ci+sess.cw)+'</b> in · <b>'+fmtN(sess.o)+'</b> out · <b>$'+sess.usd.toFixed(3)+'</b> ('+sess.calls+'회)</span>'
+    +'<span>'+mk+' 누적 <b>$'+m.usd.toFixed(2)+'</b>'+(budget?' · 남은 예산 <b class="'+(left<budget*0.2?'warn':'')+'">$'+left.toFixed(2)+'</b>':'')+'</span>';
+  if(rl&&(rl.itok||rl.req)) h+='<span title="Anthropic 분당 속도 제한 — 남은 양">제한 남음'+(rl.itok?' '+fmtN(rl.itok)+' in-tok':'')+(rl.otok?' · '+fmtN(rl.otok)+' out-tok':'')+(rl.req?' · '+rl.req+' req':'')+'</span>';
+  $("usage").innerHTML=h;
+  const M=LS.get("month",{}); $("monthUse").innerHTML=Object.keys(M).sort().reverse().slice(0,6).map(k=>k+' — '+fmtN(M[k].i)+' in · '+fmtN(M[k].o)+' out · <b>$'+M[k].usd.toFixed(2)+'</b> · '+M[k].calls+'회').join("<br>")||"아직 없음";
+}
+$("useReset").addEventListener("click",()=>{ if(!confirm("이달 집계를 지울까요? (실제 청구와 무관한 이 폰의 추정치)"))return; const M=LS.get("month",{}); delete M[monthKey()]; LS.set("month",M); usageBar(); });
+
+/* ───────── GitHub REST ───────── */
+async function gh(method,path,body){
+  const tok=LS.get("gh",""); if(!tok) throw new Error("GitHub 토큰이 없습니다 (설정)");
+  const r=await fetch("https://api.github.com"+path,{method,headers:Object.assign({Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+  if(r.status===204) return {};
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.message||("HTTP "+r.status));
+  return j;
+}
+async function loadTree(force){
+  if(tree&&!force) return tree;
+  $("ftree").innerHTML='<li><span class="spin"></span> 읽는 중…</li>';
+  const ref=await gh("GET","/repos/"+CFG.repo+"/git/ref/heads/"+CFG.branch);
+  const t=await gh("GET","/repos/"+CFG.repo+"/git/trees/"+ref.object.sha+"?recursive=1");
+  tree={sha:ref.object.sha, items:t.tree.filter(x=>x.type==="blob"&&x.path.indexOf(CFG.root)===0).map(x=>({path:x.path.slice(CFG.root.length),size:x.size,sha:x.sha}))};
+  renderTree(); return tree;
+}
+function renderTree(){
+  const q=($("fq").value||"").toLowerCase(); const L=tree.items.filter(x=>!q||x.path.toLowerCase().indexOf(q)>=0).sort((a,b)=>a.path.localeCompare(b.path));
+  $("ftree").innerHTML=L.slice(0,400).map(x=>'<li data-p="'+esc(x.path)+'"><span>'+(CFG.textExt.test(x.path)?"📄":"🖼")+'</span><b>'+esc(x.path)+'</b><small>'+fmtN(Math.round(x.size/1024))+' KB</small></li>').join("")+(L.length>400?'<li><small>… '+(L.length-400)+'개 더 — 검색으로 좁히세요</small></li>':'');
+}
+$("fq").addEventListener("input",()=>tree&&renderTree()); $("fReload").addEventListener("click",()=>loadTree(true));
+$("ftree").addEventListener("click",async e=>{ const li=e.target.closest("li[data-p]"); if(!li)return; const p=li.dataset.p;
+  if(!CFG.textExt.test(p)){ window.open("https://github.com/"+CFG.repo+"/blob/"+CFG.branch+"/"+CFG.root+p,"_blank"); return; }
+  $("fviewCard").style.display="block"; $("fvName").textContent=p; $("fv").textContent="읽는 중…"; $("fv").dataset.p=p;
+  try{ const c=await readFile(p); $("fv").textContent=c.length>200000?c.slice(0,200000)+"\n… (이하 생략, 전체 "+fmtN(c.length)+"자)":c; }catch(err){ $("fv").textContent="읽기 실패: "+err.message; } });
+$("fvAttach").addEventListener("click",()=>{ const p=$("fv").dataset.p; if(p&&fcache[p]) addCtx(p,fcache[p].content); });
+$("fvOpen").addEventListener("click",()=>{ const p=$("fv").dataset.p; if(p) window.open("https://github.com/"+CFG.repo+"/blob/"+CFG.branch+"/"+CFG.root+p,"_blank"); });
+$("fvFindBtn").addEventListener("click",()=>{ const p=$("fv").dataset.p, q=$("fvFind").value; if(!p||!q||!fcache[p])return; const lines=fcache[p].content.split("\n"), hits=[]; lines.forEach((l,i)=>{ if(l.toLowerCase().indexOf(q.toLowerCase())>=0) hits.push((i+1)+": "+l.trim().slice(0,160)); }); $("fv").textContent=hits.length?hits.slice(0,200).join("\n"):"없음"; });
+async function readFile(p){
+  if(staged[p]) return staged[p].content;
+  if(fcache[p]) return fcache[p].content;
+  const j=await gh("GET","/repos/"+CFG.repo+"/contents/"+encodeURI(CFG.root+p)+"?ref="+CFG.branch);
+  let content;
+  if(j.content!==undefined && j.encoding==="base64" && j.content!=="") content=b64d(j.content);
+  else { const r=await fetch(j.download_url); content=await r.text(); }     /* 1 MB 넘는 파일 */
+  fcache[p]={sha:j.sha,content}; return content;
+}
+/* 여러 파일을 한 커밋으로: blob → tree → commit → ref */
+async function commitFiles(files,message){
+  const ref=await gh("GET","/repos/"+CFG.repo+"/git/ref/heads/"+CFG.branch), head=ref.object.sha;
+  const base=await gh("GET","/repos/"+CFG.repo+"/git/commits/"+head);
+  const treeItems=[];
+  for(const f of files){
+    if(f.content===null){ treeItems.push({path:CFG.root+f.path,mode:"100644",type:"blob",sha:null}); continue; }
+    const blob=await gh("POST","/repos/"+CFG.repo+"/git/blobs",f.binary?{content:f.content,encoding:"base64"}:{content:f.content,encoding:"utf-8"});
+    treeItems.push({path:CFG.root+f.path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  const nt=await gh("POST","/repos/"+CFG.repo+"/git/trees",{base_tree:base.tree.sha,tree:treeItems});
+  const c=await gh("POST","/repos/"+CFG.repo+"/git/commits",{message,tree:nt.sha,parents:[head]});
+  await gh("PATCH","/repos/"+CFG.repo+"/git/refs/heads/"+CFG.branch,{sha:c.sha});
+  tree=null; files.forEach(f=>{ delete fcache[f.path]; });
+  return c.sha;
+}
+
+/* ───────── 검사 · diff ───────── */
+function checkSyntax(p,content){
+  try{
+    if(/\.js$/i.test(p)){ new Function(content); }
+    else if(/\.json$/i.test(p)){ JSON.parse(content); }
+    else if(/\.html?$/i.test(p)){ const re=/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi; let m; while((m=re.exec(content))){ if(/type\s*=\s*["'](application\/json|text\/template|module)/i.test(m[1])) continue; new Function(m[2]); } }
+    else if(/\.(gpx|xml|svg|kml)$/i.test(p)){ const d=new DOMParser().parseFromString(content,"application/xml"); if(d.querySelector("parsererror")) throw new Error("XML 오류"); }
+    return null;
+  }catch(e){ return e.message; }
+}
+function diffHTML(a,b){
+  const A=a.split("\n"),B=b.split("\n"); let s=0; while(s<A.length&&s<B.length&&A[s]===B[s])s++; let ea=A.length-1,eb=B.length-1; while(ea>=s&&eb>=s&&A[ea]===B[eb]){ea--;eb--;}
+  const out=[]; const c=3; for(let i=Math.max(0,s-c);i<s;i++) out.push('<span class="hk">'+(i+1)+'  '+esc(A[i])+'</span>');
+  for(let i=s;i<=ea;i++) out.push('<span class="rm">- '+esc(A[i])+'</span>'); for(let i=s;i<=eb;i++) out.push('<span class="ad">+ '+esc(B[i])+'</span>');
+  for(let i=ea+1;i<Math.min(A.length,ea+1+c);i++) out.push('<span class="hk">'+(i+1)+'  '+esc(A[i])+'</span>');
+  return out.join("\n")||"(변화 없음)";
+}
+function renderStaged(){
+  const keys=Object.keys(staged); $("stagedCard").style.display=keys.length?"block":"none"; $("stagedN").textContent=keys.length+"개";
+  $("staged").innerHTML=keys.map(p=>{ const st=staged[p], err=checkSyntax(p,st.content);
+    return '<div class="stage"><div class="sh"><b>'+esc(p)+'</b>'+(st.isNew?'<span class="pill">새 파일</span>':'')+(err?'<span class="pill no">문법 오류</span>':'<span class="pill ok">검사 통과</span>')+'<button class="btn sm" data-x="'+esc(p)+'">빼기</button></div>'
+      +(err?'<div class="diff" style="color:#7A1A1A">'+esc(err)+'</div>':'')+'<div class="diff">'+(st.isNew?esc(st.content.slice(0,4000)):diffHTML(st.orig,st.content))+'</div></div>'; }).join("");
+  $("staged").querySelectorAll("[data-x]").forEach(b=>b.addEventListener("click",()=>{ delete staged[b.dataset.x]; renderStaged(); }));
+  const bad=keys.filter(p=>checkSyntax(p,staged[p].content)); $("commitBtn").disabled=!!bad.length; $("commitNote").textContent=bad.length?"문법 오류가 있는 파일은 커밋할 수 없습니다":"";
+}
+$("discardBtn").addEventListener("click",()=>{ staged={}; renderStaged(); });
+$("commitBtn").addEventListener("click",async()=>{
+  const keys=Object.keys(staged); if(!keys.length)return; const msg=($("cmsg").value||"").trim()||("fix-pages: "+keys.join(", ")).slice(0,120);
+  $("commitBtn").disabled=true; $("commitNote").innerHTML='<span class="spin"></span> 커밋 중…';
+  try{ const sha=await commitFiles(keys.map(p=>({path:p,content:staged[p].content})),msg+"\n\nvia fix-pages (phone)");
+    addMsg("t","⬆ 커밋 완료 "+sha.slice(0,7)+" — "+keys.join(", ")+" · 1~2분 뒤 사이트 반영"); staged={}; renderStaged(); $("cmsg").value=""; toast("푸시했습니다 · "+sha.slice(0,7)); }
+  catch(e){ $("commitNote").textContent="실패: "+e.message; $("commitBtn").disabled=false; }
+});
+$("upBtn").addEventListener("click",async()=>{ const f=$("upFile").files[0], p=($("upPath").value||"").trim().replace(/^\/+/,""); if(!f||!p){toast("경로와 파일을 고르세요");return;} if(f.size>3e6){toast("3 MB 까지만");return;}
+  const buf=await f.arrayBuffer(); let bin=""; new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b)); const b64=btoa(bin);
+  try{ const sha=await commitFiles([{path:p,content:b64,binary:true}],"fix-pages: upload "+p); toast("올렸습니다 · "+sha.slice(0,7)); addMsg("t","⬆ 올림 "+p+" ("+fmtN(Math.round(f.size/1024))+" KB)"); }catch(e){ toast("실패: "+e.message,5000); } });
+
+/* ───────── Drive ───────── */
+let dCur=null, dStack=[];
+async function drv(path,opt){ const r=await fetch("https://www.googleapis.com/drive/v3/"+path,Object.assign({headers:{Authorization:"Bearer "+gToken}},opt||{})); if(r.status===401&&tokenClient){ tokenClient.requestAccessToken({prompt:""}); } if(!r.ok) throw new Error("Drive "+r.status); return r; }
+async function dList(id,name){
+  dCur={id,name}; $("dPath").textContent=dStack.map(x=>x.name).concat(name).join(" / "); $("dlist").innerHTML='<li><span class="spin"></span></li>';
+  try{ const j=await (await drv("files?q="+encodeURIComponent("'"+id+"' in parents and trashed=false")+"&fields=files(id,name,mimeType,size,modifiedTime,webViewLink)&orderBy=folder,name&pageSize=500")).json();
+    $("dlist").innerHTML=(j.files||[]).map(f=>'<li data-id="'+f.id+'" data-n="'+esc(f.name)+'" data-m="'+f.mimeType+'" data-l="'+esc(f.webViewLink||"")+'"><span>'+(f.mimeType.indexOf("folder")>=0?"📁":f.mimeType.indexOf("image")>=0?"🖼":"📄")+'</span><b class="'+(f.mimeType.indexOf("folder")>=0?"dir":"")+'">'+esc(f.name)+'</b><small>'+(f.size?fmtN(Math.round(f.size/1024))+" KB":"")+'</small></li>').join("")||'<li><small>비어 있음</small></li>';
+  }catch(e){ $("dlist").innerHTML='<li>'+esc(e.message)+'</li>'; }
+}
+$("dRoot").addEventListener("click",()=>{dStack=[];dList(CFG.driveRoot,"camino");}); $("dUp").addEventListener("click",()=>{ const p=dStack.pop(); if(p) dList(p.id,p.name); });
+$("dlist").addEventListener("click",async e=>{ const li=e.target.closest("li[data-id]"); if(!li)return; const id=li.dataset.id,n=li.dataset.n,m=li.dataset.m;
+  if(m.indexOf("folder")>=0){ dStack.push(dCur); dList(id,n); return; }
+  if(/\.(xlsx|xlsm|csv|txt|json|md|gpx|xml|html?|js|css|kml)$/i.test(n)||/text\/|json|xml|google-apps\.(spreadsheet|document)/.test(m)){
+    toast("읽는 중…"); try{ const t=await driveReadText(id,n,m); addCtx("Drive:"+n,t); showTab("chat"); }catch(err){ toast("읽기 실패: "+err.message,4000); } }
+  else if(li.dataset.l) window.open(li.dataset.l,"_blank"); });
+async function driveReadText(id,name,mime){
+  if(/google-apps\.spreadsheet/.test(mime)){ const r=await drv("files/"+id+"/export?mimeType=text/csv"); return await r.text(); }
+  if(/google-apps\.document/.test(mime)){ const r=await drv("files/"+id+"/export?mimeType=text/plain"); return await r.text(); }
+  const r=await drv("files/"+id+"?alt=media");
+  if(/\.xlsx?$|\.xlsm$/i.test(name)){ const wb=XLSX.read(await r.arrayBuffer(),{type:"array"}); return wb.SheetNames.map(s=>"### sheet: "+s+"\n"+XLSX.utils.sheet_to_csv(wb.Sheets[s])).join("\n\n"); }
+  return await r.text();
+}
+$("dUpBtn").addEventListener("click",async()=>{ const f=$("dUpFile").files[0]; if(!f||!dCur){toast("파일을 고르세요");return;}
+  const meta={name:f.name,parents:[dCur.id]}; const fd=new FormData(); fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"})); fd.append("file",f);
+  try{ const r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name",{method:"POST",headers:{Authorization:"Bearer "+gToken},body:fd}); if(!r.ok) throw new Error(r.status); toast("Drive 에 올렸습니다: "+f.name); dList(dCur.id,dCur.name); }catch(e){ toast("실패: "+e.message,4000); } });
+
+/* ───────── 기록 · 되돌리기 ───────── */
+async function loadHist(){ $("hlist").innerHTML='<li><span class="spin"></span></li>';
+  try{ const L=await gh("GET","/repos/"+CFG.repo+"/commits?sha="+CFG.branch+"&path="+encodeURIComponent(CFG.root.replace(/\/$/,""))+"&per_page=15");
+    $("hlist").innerHTML=L.map(c=>'<li><b style="white-space:normal">'+esc(c.commit.message.split("\n")[0])+'</b><small>'+new Date(c.commit.author.date).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+'</small><button class="btn sm" data-rv="'+c.sha+'">되돌리기</button></li>').join("");
+    $("hlist").querySelectorAll("[data-rv]").forEach(b=>b.addEventListener("click",()=>revert(b.dataset.rv)));
+  }catch(e){ $("hlist").innerHTML='<li>'+esc(e.message)+'</li>'; } }
+$("hReload").addEventListener("click",loadHist);
+async function revert(sha){
+  const c=await gh("GET","/repos/"+CFG.repo+"/commits/"+sha); const parent=c.parents[0]&&c.parents[0].sha; if(!parent){toast("부모 커밋이 없습니다");return;}
+  const files=(c.files||[]).filter(f=>f.filename.indexOf(CFG.root)===0);
+  if(!confirm("'"+c.commit.message.split("\n")[0]+"' 이 바꾼 "+files.length+"개 파일을 그 전 내용으로 되돌릴까요?"))return;
+  const out=[];
+  for(const f of files){ const p=f.filename.slice(CFG.root.length);
+    if(f.status==="added"){ out.push({path:p,content:null}); continue; }
+    const j=await gh("GET","/repos/"+CFG.repo+"/contents/"+encodeURI(f.filename)+"?ref="+parent);
+    if(CFG.textExt.test(p)) out.push({path:p,content:b64d(j.content)}); else out.push({path:p,content:j.content.replace(/\n/g,""),binary:true}); }
+  try{ const s=await commitFiles(out,"revert: "+c.commit.message.split("\n")[0]+" ("+sha.slice(0,7)+")\n\nvia fix-pages"); toast("되돌렸습니다 · "+s.slice(0,7)); loadHist(); }catch(e){ toast("실패: "+e.message,5000); }
+}
+
+/* ───────── Claude ───────── */
+async function anth(body){
+  const key=LS.get("anth",""); if(!key) throw new Error("Claude API 키가 없습니다 (설정)");
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true","content-type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error((j.error&&j.error.message)||("HTTP "+r.status)); j._hdr=r.headers; return j;
+}
+const SYSTEM=`당신은 정적 웹사이트 "Camino Francés 2027 자전거 순례" (GitHub Pages, 저장소 benchvue/vibe-coding 의 week-8/ 폴더) 를 폰에서 유지보수하는 조수입니다. 사용자는 BIN. 모든 답은 한국어.
+주요 파일: camino-frances-bike-2027.html(메인), js/camino-data.js(날짜 카드·명소 SPOTS·사진·PLAN), js/camino-live.js(실시간 위치), js/camino-gallery.js(명소 사진), camino-route-compare.html(내비 '주행하기'), route/camino-2027-satellite-map.html(위성 지도 '보기'), route/camino-2027-dayNN.gpx(날짜별 트랙+waypoint), camino-days.html, camino-hotel.html, camino-flight.html, upload-camino.html, images/, tool/*.json.
+규칙:
+1) 고치기 전에 반드시 read_file 또는 search_files 로 실제 내용을 확인하고, edit_file 의 old_text 는 파일에 정확히 한 번 있는 문자열로 짧게(3~10줄) 잡으세요. 큰 파일은 read_file 에 start_line/end_line 을 써서 필요한 부분만 읽으세요.
+2) 수정은 최소한으로, 기존 스타일(한국어 UI, 들여쓰기, 주석 형식 "/* 날짜: 설명 */")을 따르세요. 캐시버스터(?v=...)로 참조되는 파일을 바꿨으면 참조하는 쪽의 ?v= 도 올리세요.
+3) 비밀(키·토큰)은 절대 파일에 넣지 마세요. week-8/ 밖은 건드리지 마세요.
+4) 끝나면 set_commit_message 로 한 줄 커밋 메시지를 정하고, 무엇을 어떻게 바꿨는지 3~6줄로 요약하세요. 확신이 없으면 고치지 말고 질문하세요.`;
+const TOOLS=[
+ {name:"list_files",description:"week-8/ 안 파일 목록(경로, 크기). prefix 로 좁힐 수 있음.",input_schema:{type:"object",properties:{prefix:{type:"string"}},required:[]}},
+ {name:"read_file",description:"텍스트 파일 읽기. 줄 번호가 붙어 돌아옴. 큰 파일은 start_line/end_line 로 범위를 지정(최대 600줄).",input_schema:{type:"object",properties:{path:{type:"string"},start_line:{type:"integer"},end_line:{type:"integer"}},required:["path"]}},
+ {name:"search_files",description:"모든 텍스트 파일에서 정규식/문자열 검색. 파일:줄: 내용 으로 최대 120건.",input_schema:{type:"object",properties:{pattern:{type:"string"},glob:{type:"string",description:"예: js/*.js 또는 *.html"},ignore_case:{type:"boolean"}},required:["pattern"]}},
+ {name:"edit_file",description:"파일의 일부를 바꿈. edits 의 old_text 는 현재 파일에 정확히 한 번 있어야 함(아니면 실패). 결과는 커밋 전 '바뀐 파일'로 사용자에게 보임.",input_schema:{type:"object",properties:{path:{type:"string"},edits:{type:"array",items:{type:"object",properties:{old_text:{type:"string"},new_text:{type:"string"}},required:["old_text","new_text"]}}},required:["path","edits"]}},
+ {name:"write_file",description:"새 파일을 만들거나 파일 전체를 덮어씀(작은 파일만).",input_schema:{type:"object",properties:{path:{type:"string"},content:{type:"string"}},required:["path","content"]}},
+ {name:"drive_list",description:"Google Drive camino 폴더(또는 folder_id) 의 파일 목록.",input_schema:{type:"object",properties:{folder_id:{type:"string"}},required:[]}},
+ {name:"drive_read",description:"Drive 파일을 텍스트로 읽음(xlsx 는 시트별 CSV).",input_schema:{type:"object",properties:{file_id:{type:"string"}},required:["file_id"]}},
+ {name:"git_log",description:"최근 커밋 n개.",input_schema:{type:"object",properties:{n:{type:"integer"}},required:[]}},
+ {name:"set_commit_message",description:"이번 변경의 한 줄 커밋 메시지.",input_schema:{type:"object",properties:{message:{type:"string"}},required:["message"]}}
+];
+function glob2re(g){ return new RegExp("^"+g.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*\*/g,"\u0000").replace(/\*/g,"[^/]*").replace(/\u0000/g,".*")+"$"); }
+async function runTool(name,inp){
+  switch(name){
+    case "list_files":{ const t=await loadTree(); const L=t.items.filter(x=>!inp.prefix||x.path.indexOf(inp.prefix)===0); return L.slice(0,600).map(x=>x.path+"\t"+x.size+"B").join("\n")+(L.length>600?"\n…":""); }
+    case "read_file":{ if(!CFG.textExt.test(inp.path)) return "텍스트 파일이 아닙니다"; const c=await readFile(inp.path); const lines=c.split("\n"); let s=Math.max(1,inp.start_line||1), e=Math.min(lines.length,inp.end_line||lines.length);
+      if(!inp.start_line&&!inp.end_line&&lines.length>600){ return "파일이 "+lines.length+"줄("+fmtN(c.length)+"자)입니다. start_line/end_line 으로 범위를 정하거나 search_files 로 위치를 찾으세요. 처음 80줄:\n"+lines.slice(0,80).map((l,i)=>(i+1)+": "+l).join("\n"); }
+      if(e-s>600) e=s+600; return lines.slice(s-1,e).map((l,i)=>(s+i)+": "+l).join("\n")+(e<lines.length?"\n… (총 "+lines.length+"줄)":""); }
+    case "search_files":{ const t=await loadTree(); const re=new RegExp(inp.pattern,inp.ignore_case?"i":""); const gre=inp.glob?glob2re(inp.glob):null; const out=[];
+      for(const x of t.items){ if(!CFG.textExt.test(x.path)||(gre&&!gre.test(x.path))||x.size>1.5e6) continue; const c=await readFile(x.path); const lines=c.split("\n"); for(let i=0;i<lines.length&&out.length<120;i++){ if(re.test(lines[i])) out.push(x.path+":"+(i+1)+": "+lines[i].trim().slice(0,200)); } if(out.length>=120) break; }
+      return out.join("\n")||"없음"; }
+    case "edit_file":{ const c=await readFile(inp.path); let n=c; for(const ed of inp.edits){ const k=n.split(ed.old_text).length-1; if(k!==1) return "실패: old_text 가 "+k+"번 나타남 — "+ed.old_text.slice(0,80).replace(/\n/g,"⏎"); n=n.replace(ed.old_text,()=>ed.new_text); }
+      staged[inp.path]={orig:(staged[inp.path]?staged[inp.path].orig:c),content:n}; renderStaged(); const err=checkSyntax(inp.path,n); return "적용됨 ("+inp.edits.length+"곳)"+(err?" ⚠ 문법 검사: "+err:" · 문법 OK"); }
+    case "write_file":{ let orig=""; let isNew=false; try{ orig=await readFile(inp.path); }catch(e){ isNew=true; } staged[inp.path]={orig,content:inp.content,isNew}; renderStaged(); const err=checkSyntax(inp.path,inp.content); return (isNew?"새 파일 준비됨":"덮어쓰기 준비됨")+(err?" ⚠ "+err:""); }
+    case "drive_list":{ const id=inp.folder_id||CFG.driveRoot; const j=await (await drv("files?q="+encodeURIComponent("'"+id+"' in parents and trashed=false")+"&fields=files(id,name,mimeType,size,modifiedTime)&orderBy=folder,name&pageSize=300")).json(); return (j.files||[]).map(f=>f.id+"\t"+f.name+"\t"+f.mimeType+"\t"+(f.size||"")+"\t"+f.modifiedTime).join("\n")||"비어 있음"; }
+    case "drive_read":{ const meta=await (await drv("files/"+inp.file_id+"?fields=name,mimeType")).json(); const t=await driveReadText(inp.file_id,meta.name,meta.mimeType); return t.length>120000?t.slice(0,120000)+"\n…(잘림)":t; }
+    case "git_log":{ const L=await gh("GET","/repos/"+CFG.repo+"/commits?sha="+CFG.branch+"&per_page="+(inp.n||10)); return L.map(c=>c.sha.slice(0,7)+" "+c.commit.author.date.slice(0,16)+" "+c.commit.message.split("\n")[0]).join("\n"); }
+    case "set_commit_message": $("cmsg").value=inp.message; return "ok";
+  }
+  return "알 수 없는 도구";
+}
+function addMsg(kind,text){ const d=document.createElement("div"); d.className="m "+kind; d.textContent=text; $("log").appendChild(d); d.scrollIntoView({block:"end"}); return d; }
+function ctxUI(){ $("ctxList").innerHTML=ctx.map((c,i)=>esc(c.name)+' ('+fmtN(Math.round(c.text.length/1000))+'k자) <a href="#" data-i="'+i+'">✕</a>').join(" · "); $("ctxList").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();ctx.splice(+a.dataset.i,1);ctxUI();})); }
+function addCtx(name,text){ ctx.push({name,text}); ctxUI(); toast("첨부: "+name); }
+$("ctxBtn").addEventListener("click",()=>{ showTab("files"); toast("파일을 열고 '📎 대화에 첨부'"); });
+$("newChat").addEventListener("click",()=>{ msgs=[]; ctx=[]; ctxUI(); $("log").innerHTML=""; toast("새 대화"); });
+$("send").addEventListener("click",async()=>{
+  const q=$("q").value.trim(); if(!q||busy) return; busy=true; $("send").disabled=true; $("q").value="";
+  let text=q; if(ctx.length){ text+="\n\n[첨부 파일]\n"+ctx.map(c=>"<<< "+c.name+" >>>\n"+c.text).join("\n\n"); ctx=[]; ctxUI(); }
+  addMsg("u",q); msgs.push({role:"user",content:text});
+  const model=LS.get("model","claude-sonnet-5-5"), maxTok=+LS.get("maxTok",16000)||16000;
+  const think=addMsg("t","생각 중…");
+  try{
+    for(let turn=0;turn<25;turn++){
+      const res=await anth({model,max_tokens:maxTok,system:[{type:"text",text:SYSTEM,cache_control:{type:"ephemeral"}}],tools:TOOLS,messages:msgs});
+      const usd=addUsage(model,res.usage||{},res._hdr);
+      msgs.push({role:"assistant",content:res.content});
+      const txt=res.content.filter(b=>b.type==="text").map(b=>b.text).join("\n").trim(); if(txt) addMsg("a",txt);
+      const calls=res.content.filter(b=>b.type==="tool_use");
+      if(res.stop_reason!=="tool_use"||!calls.length){ think.textContent="완료 · 이번 호출 "+fmtN((res.usage||{}).input_tokens)+" in / "+fmtN((res.usage||{}).output_tokens)+" out · $"+usd.toFixed(3)+" · 이 작업 누적 $"+sess.usd.toFixed(3); break; }
+      const results=[];
+      for(const c of calls){ const line=addMsg("t","🔧 "+c.name+" …"); let out; try{ out=await runTool(c.name,c.input||{}); }catch(e){ out="오류: "+e.message; }
+        line.textContent="🔧 "+c.name+" "+(c.input.path||c.input.pattern||c.input.prefix||c.input.message||c.input.file_id||"")+" → "+String(out).slice(0,90).replace(/\n/g," ⏎ "); results.push({type:"tool_result",tool_use_id:c.id,content:String(out)}); }
+      msgs.push({role:"user",content:results});
+      think.textContent="계속… ("+(turn+1)+") $"+sess.usd.toFixed(3);
+    }
+  }catch(e){ addMsg("e","오류: "+e.message); think.remove(); }
+  busy=false; $("send").disabled=false;
+});
+</script>
+</body>
+</html>
