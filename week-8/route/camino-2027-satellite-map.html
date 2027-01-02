@@ -49,7 +49,7 @@
     .days{gap:4px} .day{padding:8px 0;font-size:12px}
     #mapBox{height:70%} #prof{height:30%}
   }
-  .lvb{position:relative;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:3px 9px 3px 8px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,calc(-100% - 14px))}
+  .lvb{position:relative;display:inline-block;transform-origin:0 0;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:3px 9px 3px 8px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,calc(-100% - 14px))}
   .lvb.bin{background:#1E5FB4}.lvb.jin{background:#C92A2A}.lvb.stale{opacity:.6}
   .lvb:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit}
   .lvb.bin:after{border-top-color:#1E5FB4}.lvb.jin:after{border-top-color:#C92A2A}
@@ -92,7 +92,8 @@
   #compass small{position:absolute;left:50%;top:58px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 0 3px #000;white-space:nowrap}
   #mapBox.hdg .leaflet-control-zoom{display:none}
   #mapBox.hdg .wpi,#mapBox.hdg .lg{transform:translate(-50%,-50%) rotate(var(--unrot,0deg))}
-  #mapBox.hdg .lvb{transform:translate(-50%,calc(-100% - 14px)) rotate(var(--unrot,0deg))}
+  /* 1/2 BIN: 먼저 반대로 돌리고 나서 위로 띄움 → 글자가 수평이고 배지가 화면 기준 "위"에 놓여 삼각형을 안 가림 (span 은 inline 이라 % 이동이 안 먹던 것도 inline-block 으로) */
+  #mapBox.hdg .lvb{transform:rotate(var(--unrot,0deg)) translate(-50%,calc(-100% - 26px))}
   #mapBox.hdg .kmlab,#mapBox.hdg .endlab{display:inline-block;transform:rotate(var(--unrot,0deg))}
   #mapBox.hdg .leaflet-popup{transform:rotate(var(--unrot,0deg))!important}
   /* 12/31: 출발·도착 숙소 */

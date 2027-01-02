@@ -366,6 +366,7 @@
   #hblack .bk-km{position:absolute;left:0;right:0;top:75%;transform:translateY(-50%);text-align:center;
     font-size:3.2rem;font-weight:800;color:#2F7FE0;font-variant-numeric:tabular-nums;line-height:1.1}
   #hblack .bk-km small{display:block;font-size:1em}
+  #hblack .bk-km .dy{display:block;font-size:.5em;font-weight:700;color:#7FB0F0;letter-spacing:.06em;margin-top:.15em}   /* 1/2 BIN: DAY N */
   #hblack .u{font-size:.5em;margin-left:.12em}                       /* 단위(m · km · % · °C)는 반 크기 */
   #hblack .bk-turn .num{font-size:2em;line-height:1}                 /* 남은 거리 숫자 — "우 · 좌" 와 같은 크기 */
   #hblack .bk-turn .u{font-size:1em}                                 /* 회전 거리의 m 은 그대로 */
@@ -1701,6 +1702,18 @@ function navTick(now){
   }
 }
 function fmtClock(ms){ var d=new Date(ms); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+/* 1/2: 지금 달리는 DAY — 노선 재생이면 그 DAY, 폰 GPS 가 전체 노선 색인 위면 누적 km 로 DAY 를 셈 */
+var DAYLEN=null;
+function navDayLabel(){
+  if(D0.day) return "DAY "+D0.day;
+  if(NAV.src==="gps" && GPS.fix && GPS.fix.track==="idx" && typeof GPS.fix.km==="number"){
+    if(!DAYLEN){ DAYLEN={}; BIKE_DAYS.forEach(function(d){ DAYLEN[d]=(DATA[d]&&DATA[d].bike&&DATA[d].bike.length>1)?pathLen(DATA[d].bike)/1000:0; }); }
+    var k=GPS.fix.km, acc=0; for(var i=0;i<BIKE_DAYS.length;i++){ var d=BIKE_DAYS[i]; if(k<=acc+DAYLEN[d]+0.05) return "DAY "+d; acc+=DAYLEN[d]; }
+    return "DAY "+BIKE_DAYS[BIKE_DAYS.length-1];
+  }
+  if(NAV.src==="day0") return "DAY 0";
+  return "";
+}
 function setHudText(a,b){ var k=$("hkm"), s=$("hsub"); if(k) k.textContent=a; if(s) s.textContent=b; BLK.km=(a&&a!=="—")?a.replace(/\s+/g," "):""; }
 
 /* 한 개의 rAF 루프 — 주행 모드거나 DAY 0 재생 중일 때만 돕니다 */
@@ -1937,6 +1950,7 @@ function blkTurn(nxt, m){
   var kt=BLK.km||"", mm=kt.match(/^(.*?)\s*\((.*)\)\s*$/);
   var un=function(t){ var q=String(t).match(/^([\d.,]+)\s*(.*)$/); return q ? esc(q[1])+(q[2]?'<span class="u">'+esc(q[2])+'</span>':'') : esc(t); };
   var kh=mm ? un(mm[1])+'<small>'+un(mm[2])+'</small>' : un(kt);
+  var dy=navDayLabel(); if(kh && dy) kh+='<span class="dy">'+dy+'</span>';   /* 1/2 BIN: 주행 % 아래 DAY N */
   blkTemp();
   if(k._h!==kh){ k._h=kh; k.innerHTML=kh; BLK.dirty=true; }
   blkFitAll();
@@ -3593,7 +3607,7 @@ else start();
 (function(){
   var ov=document.getElementById("satov"), ifr=document.getElementById("satif"), b=document.getElementById("hsat"), x=document.getElementById("satx");
   if(!ov||!b) return;
-  function open(){ if(!ifr.src) ifr.src="route/camino-2027-satellite-map.html?mini=1&v=20261231"; ov.classList.add("on"); }
+  function open(){ if(!ifr.src) ifr.src="route/camino-2027-satellite-map.html?mini=1&v=20270102a"; ov.classList.add("on"); }
   function close(){ ov.classList.remove("on"); }
   b.addEventListener("click",open); x.addEventListener("click",close);
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && ov.classList.contains("on")) close(); });
