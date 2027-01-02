@@ -319,6 +319,12 @@
   .wpx-none{font-size:.72rem;color:var(--soft);padding:6px 2px}
   .wpx-voice{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--soft);padding:6px 2px 2px;cursor:pointer}
   .wpx-voice input{accent-color:var(--flecha)}
+  /* 1/2: 보급 지점 종류별 켜고 끄기 */
+  .wpx-svc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.7rem;color:var(--soft);padding:2px 2px 4px}
+  .wpx-svc label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+  .wpx-svc input{accent-color:#0E7490}
+  .wpx.svc .wpx-txt b{font-weight:600;color:#0E7490}
+  .wpx-banner.svc .wb-row .nm{color:#9BE7F0}
   .wpx-banner{position:absolute;left:10px;right:10px;max-height:168px;overflow:hidden;
     top:calc(max(2px,env(safe-area-inset-top)) + 46px + 34px);
     background:#3B2E00;color:#FFF3C4;border-radius:14px;padding:10px 14px 11px;
@@ -373,6 +379,11 @@
   #hblack .bk-poi .pn{font-size:1.7em;font-weight:700;display:block;margin-top:4px;word-break:keep-all}
   #hblack .bk-poi .pn{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:nowrap}
   #hblack .bk-poi .ar{width:1.3em;height:1.3em;flex:0 0 auto}
+  /* 1/2: 명소가 길에서 떨어져 있으면 그 아래 "왼쪽 40 m" · 맨 아래 작은 줄 = 다음 보급 지점(청록) */
+  #hblack .bk-poi .psd{display:block;font-size:1em;font-weight:600;color:#8C6E14;margin-top:2px}
+  #hblack .bk-poi .ps{display:flex;align-items:center;justify-content:center;gap:.3em;margin-top:.6em;font-size:1.05em;font-weight:600;color:#3FA9B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hblack .bk-poi .ps b{font-weight:800;font-variant-numeric:tabular-nums}
+  #hblack .bk-poi .ps .ar{width:1em;height:1em}
   /* 10/17: 검은 화면을 5칸으로 나눔 — 회전 · 명소 · 바람 · 주행 거리 · 기온. 칸 높이가 정해져 있어 화면이 짧아도 안 겹치고,
      안내가 없는 칸은 비어 있어도 다른 줄이 움직이지 않음 */
   #hblack{display:grid;grid-template-rows:12fr 24fr 26fr 26fr 12fr;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-items:center;gap:0}
@@ -495,7 +506,11 @@
     <button id="hwp">📍 명소</button>
     <div id="hwpp" class="wpx-panel hide">
       <div id="hwpl"></div>
-      <label class="wpx-voice"><input type="checkbox" id="hwpv"> 음성 안내 (300 m · 도착)</label>
+      <label class="wpx-voice"><input type="checkbox" id="hwpv"> 음성 안내 (명소 1 km · 300 m · 도착 / 보급 300 m 한 번)</label>
+      <div class="wpx-svc"><span>보급 안내:</span>
+        <label><input type="checkbox" data-svc="water"> 🚰 식수대</label>
+        <label><input type="checkbox" data-svc="food"> ☕ 알베르게·카페·바</label>
+        <label><input type="checkbox" data-svc="toilet"> 🚻 화장실</label></div>
       <label class="wpx-voice"><input type="checkbox" id="hpush" checked> 📡 내 위치를 사이트로 보내기 (15초마다 · 가족이 보는 지도) <small id="hpushSt" style="color:var(--soft)"></small></label>
     </div>
   </div>
@@ -1802,23 +1817,53 @@ function koOnly(t){
   return t.replace(/(\s+·)+\s*/g," · ").replace(/^\s*·\s*/,"").replace(/\s*·\s*$/,"").trim();
 }
 /* 이름: 한글 이름 → 그대로(외국어 단어 제거) · 한글이 없으면 종류 이름(알베르게·식수·카페·바·화장실) */
-function wpName(w){ return hasKo(w.name)?koOnly(w.name):(hasKo(w.cmt)?koOnly(w.cmt):symOf(w.sym).n); }
-function wpCmt(w){ var c=hasKo(w.cmt)?koOnly(w.cmt):""; return c===wpName(w)?"":c; }
-function wpSpeak(w){ var c=wpCmt(w).replace(/^#\d+\s*·\s*/,"").replace(/^\[[^\]]*\]\s*/,""); return wpName(w)+(c?", "+c.split(" · ")[0]:""); }
+/* 1/2 BIN·JIN: 보급 지점(식수대 · 알베르게/카페/바/식당/가게 · 화장실)은 명소와 따로 다룸.
+   ★ 우리 숙소 · 출발/도착 깃발은 명소. 종류별로 안내를 켜고 끌 수 있고(localStorage), 음성은 300 m 에서 한 번만 */
+var SVC_CAT={Water:"water", Toilet:"toilet", Lodging:"food", Bar:"food", Restaurant:"food", Shop:"food"};
+var SVC_ON=(function(){ var d={water:true,food:true,toilet:true}; try{ var s=JSON.parse(localStorage.getItem("camino.svcOn")||"null"); if(s) for(var k in d) if(typeof s[k]==="boolean") d[k]=s[k]; }catch(e){} return d; })();
+function wpCat(w){ if(/★|우리 숙소/.test(w.name||"")) return ""; return SVC_CAT[w.sym]||""; }
+function wpVisible(w){ var c=wpCat(w); return !c || SVC_ON[c]!==false; }
+/* 보급 지점 설명 "바 · Mo-Su 12:00-15:30, 18:30 · 길 위 · 46.5 km" → 종류 / 영업시간. 위치(길 위·왼쪽)와 km 는 버림(화면에서는 실제 투영 값으로 따로 보임) */
+function wpDesc(w){
+  if(w._desc) return w._desc;
+  var parts=koOnly(w.cmt||"").split(" · ").map(function(p){ return p.trim(); }).filter(Boolean), hours=null, rest=[];
+  parts.forEach(function(p){
+    if(/^\d+(\.\d+)?(\s*km)?$/.test(p) || /^(길 위|왼쪽|오른쪽)/.test(p)) return;
+    if(/\d{1,2}:\d{2}/.test(p)) hours=p.replace(/[,;]\s*\d{1,2}:?\d{0,2}$/,"").replace(/,\s*/g,", ").replace(/\s*-\s*/g,"–").trim();
+    else rest.push(p);
+  });
+  return (w._desc={type:rest[0]||"", hours:hours});
+}
+function wpName(w){
+  if(hasKo(w.name)) return koOnly(w.name);
+  if(wpCat(w)){ var d=wpDesc(w); return (d.type && !/\d/.test(d.type)) ? d.type : symOf(w.sym).n; }
+  return hasKo(w.cmt)?koOnly(w.cmt):symOf(w.sym).n;
+}
+function wpCmt(w){
+  if(wpCat(w)){ var d=wpDesc(w); return d.hours ? "🕒 "+d.hours : ""; }       /* 보급: 영업시간만 (화면 전용) */
+  var c=hasKo(w.cmt)?koOnly(w.cmt):""; return c===wpName(w)?"":c;
+}
+function wpSpeak(w){
+  if(wpCat(w)) return wpName(w);                                                  /* 보급: 종류 이름만 말함 */
+  var c=wpCmt(w).replace(/^#\d+\s*·\s*/,"").replace(/^\[[^\]]*\]\s*/,""); return wpName(w)+(c?", "+c.split(" · ")[0]:"");
+}
 function poiKo(w){ return wpName(w); }
 var POI_AR={
   L:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 L19 3 L15 12 L19 21 Z" fill="currentColor"/></svg>',
   R:'<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12 L5 3 L9 12 L5 21 Z" fill="currentColor"/></svg>'};
-function blkPoi(cur, up){
+function blkDist(a){ a=Math.round(a/10)*10; return Math.abs(a)>=1000 ? '<span>'+(a/1000).toFixed(2)+'</span><span class="u">km</span>' : '<span>'+(a<0?"−":"")+Math.abs(a)+'</span><span class="u">m</span>'; }
+/* 1/2 BIN: 큰 글씨는 항상 "다음 명소"(보급 지점이 사이에 있어도 그대로). 그 아래 작은 줄에 다음 보급 지점 — 거리 · 종류 · 길 위/왼쪽 n m · 영업시간 */
+function blkPoi(cur, upL, upS){
   var el=$("bkPoi"); if(!el || !BLK.on) return;
-  var w=(cur!==null && cur!==undefined && up && up.length) ? up[0] : null, h="";
+  var ok=(cur!==null && cur!==undefined), w=(ok && upL && upL.length) ? upL[0] : null, s=(ok && upS && upS.length) ? upS[0] : null, h="";
   if(w){
-    var a=Math.round((w.km-cur)*100)*10, ds;                  /* 10 m 단위 */
-    if(Math.abs(a)>=1000) ds='<span>'+(a/1000).toFixed(2)+'</span><span class="u">km</span>';
-    else ds='<span>'+(a<0?"−":"")+Math.abs(a)+'</span><span class="u">m</span>';
-    var nm='<span>'+esc(poiKo(w))+'</span>';
+    var nm='<span>'+esc(poiKo(w))+'</span>', sd=wpxSideText(w);
     var lab = w.side>0 ? POI_AR.L+nm : nm+POI_AR.R;
-    h='<span class="pd">'+ds+'</span><span class="pn">'+lab+'</span>';
+    h='<span class="pd">'+blkDist((w.km-cur)*1000)+'</span><span class="pn">'+lab+'</span>'+(sd!=="길 위"?'<span class="psd">'+esc(sd)+'</span>':'');
+  }
+  if(s){
+    var sa=(s.km-cur)*1000, hrs=wpDesc(s).hours;
+    h+='<span class="ps">'+(s.side>0?POI_AR.L:"")+'<b>'+fmtM(sa)+'</b> '+symOf(s.sym).e+' '+esc(wpName(s))+' · '+esc(wpxSideText(s))+(hrs?' · 🕒 '+esc(hrs):'')+(s.side>0?"":POI_AR.R)+'</span>';
   }
   if(el._h!==h){ el._h=h; el.innerHTML=h; BLK.dirty=true; }
 }
@@ -1845,8 +1890,9 @@ function blkWind(){
        +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/>'
        +'<path d="M70 -10 L70 '+shaft+'" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round"/>'
        +'<path d="M'+(70-hw)+' 6 L70 '+tip+' L'+(70+hw)+' 6 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g>'; })():'')
-     +'<text class="ws" x="70" y="78" text-anchor="middle">'+sp+'</text>'
-     +'<text class="wu" x="70" y="100" text-anchor="middle">km/h</text></svg>';
+     +'<text class="wu" x="70" y="48" text-anchor="middle">바람</text>'          /* 1/2 BIN: 속도로 오해 — "바람" 표시 */
+     +'<text class="ws" x="70" y="84" text-anchor="middle">'+sp+'</text>'
+     +'<text class="wu" x="70" y="104" text-anchor="middle">km/h</text></svg>';
   }
   var sv=spdNow();
   if(sv!==null && NAV.src==="gps"){
@@ -2040,10 +2086,13 @@ function setupHud(){
     var act={}, n=0, spoiled=false, hold=null, last=null, x0=0, y0=0, t0=0;
     var cancelHold=function(){ if(hold){ clearTimeout(hold); hold=null; } };
     b.addEventListener("pointerdown",function(e){
+      /* 1/2 BIN: 길게 눌러 화면 끄기를 끝내면 검은 판이 숨겨져 그 손가락의 pointerup 이 오지 않아 n 이 1 로 남았고,
+         다음부터는 모든 터치가 "손가락 둘"로 버려져 길게 누름·두 번 톡이 먹지 않았음. 첫(primary) 손가락이 닿으면 새 손짓으로 초기화 */
+      if(e.isPrimary!==false){ act={}; n=0; cancelHold(); }
       act[e.pointerId]=1; n++;
       if(n>1){ spoiled=true; cancelHold(); last=null; return; }
       spoiled=false; x0=e.clientX; y0=e.clientY; t0=Date.now();
-      hold=setTimeout(function(){ hold=null; if(!spoiled){ spoiled=true; last=null; blkSet(false); wpxBeep(1); } }, 2000);
+      hold=setTimeout(function(){ hold=null; if(!spoiled){ spoiled=true; last=null; act={}; n=0; blkSet(false); wpxBeep(1); } }, 2000);
     });
     b.addEventListener("pointermove",function(e){ if(act[e.pointerId] && Math.hypot(e.clientX-x0,e.clientY-y0)>20){ spoiled=true; cancelHold(); } });
     var up=function(e){
@@ -2075,6 +2124,11 @@ function setupHud(){
   on("hsrc0","click",function(){ NAV.src="day0"; NAV.hdg=null; gpsStop(); plogEnd(); if(OPT.live) liveTimerStart(); if(!D0.playing) d0Play(true); syncHud(); });
   on("hwp","click",function(){ WPX.open=!WPX.open; $("hwpp").classList.toggle("hide",!WPX.open); $("hwp").classList.toggle("on",WPX.open); wpxRender(true); });
   on("hwpv","change",function(){ WPX.voice=$("hwpv").checked; if(WPX.voice) wpxSay("음성 안내를 켰습니다"); });
+  /* 1/2: 보급 지점 종류 켜고 끄기 — 폰에 기억 */
+  document.querySelectorAll("#hwpp input[data-svc]").forEach(function(c){
+    c.checked=SVC_ON[c.dataset.svc]!==false;
+    c.addEventListener("change",function(){ SVC_ON[c.dataset.svc]=c.checked; try{ localStorage.setItem("camino.svcOn",JSON.stringify(SVC_ON)); }catch(e){} WPX.lastHtml=""; wpxRender(true); });
+  });
   var hp=$("hpush"); if(hp){ hp.checked=PUSH.on; hp.addEventListener("change",function(){ PUSH.on=hp.checked; PUSH.at=0; try{ localStorage.setItem("navPush",PUSH.on?"1":"0"); }catch(e){} pushStat(PUSH.on?"켬":"끔"); }); }
   on("hsrcG","click",function(){ NAV.src="gps"; NAV.hdg=null; WPX.key=""; gpsStart(); if(!PLOG.s) plogStart(); setPosMode("gps"); syncHud(); });
   on("hsrcL","click",function(){ NAV.src="live"; NAV.hdg=null; NAV.dispKm=null; gpsStop(); plogStart(); if(OPT.live) liveTimerStart();
@@ -2368,65 +2422,71 @@ function wpxRender(force){
   var now=Date.now(); if(!force && now-WPX.lastT<700) return; WPX.lastT=now;
   wpxBuild();
   var cur=wpxCurKm(), box=$("hwpl"), btn=$("hwp"); if(!box) return;
-  var html="", up=[], passed=null;
+  /* 1/2 BIN·JIN: 명소(upL)와 보급 지점(upS)을 나눠 셈. 명소는 1 km · 300 m · 도착 · 지나침 네 번, 사이에 보급 지점이 있어도 그대로.
+     보급 지점은 300 m 에서 한 번만 짧게("300 미터 앞 왼쪽, 식수대"), 도착·지나침 음성 없음. 꺼 둔 종류는 아예 빠짐 */
+  var html="", up=[], upL=[], upS=[], passed=null;
   if(cur===null||cur===undefined){ html='<div class="wpx-none">위치를 아직 모릅니다</div>'; offRouteCheck(); }
   else{
     WPX.list.forEach(function(w){
-      var a=(w.km-cur)*1000, id=wid(w);
+      if(!wpVisible(w)) return;
+      var a=(w.km-cur)*1000, id=wid(w), svc=!!wpCat(w);
       /* 수신으로 위치가 뒤로 잡혀 명소가 다시 "멀리" 앞에 놓이면 알림을 되돌립니다.
          예측이 앞뒤로 흔들리는 폭(수백 m)보다 넉넉히 — 600 m / 150 m. 같은 명소는 3분 안에 다시 안 울림 */
       if(a>600 && WPX.said[id]) delete WPX.said[id];
-      else if(a>150 && WPX.said[id]>=2) WPX.said[id]=1;
-      if(a>-30) up.push(w);
-      else if(a>-250 && (!passed || w.km>passed.km)) passed=w;      /* 방금 지나친 것 (250 m 안) */
+      else if(a>150 && WPX.said[id]>=2 && !svc) WPX.said[id]=1;
+      if(a>-30){ up.push(w); (svc?upS:upL).push(w); }
+      else if(!svc && a>-250 && (!passed || w.km>passed.km)) passed=w;      /* 방금 지나친 명소 (250 m 안) */
     });
     up=up.slice(0,4);
     if(!up.length) html='<div class="wpx-none">'+(WPX.list.length?"남은 명소가 없습니다":"이 궤적 근처(400 m)에 명소가 없습니다 — 노선 DAY 로 시험해 보세요")+'</div>';
     up.forEach(function(w){
-      var ahead=(w.km-cur)*1000, near=ahead<=WPX_R;
-      html+='<div class="wpx'+(near?" near":"")+'">'
+      var ahead=(w.km-cur)*1000, near=ahead<=WPX_R, svc=!!wpCat(w);
+      html+='<div class="wpx'+(near?" near":"")+(svc?" svc":"")+'">'
         +'<span class="wpx-ico">'+symOf(w.sym).e+'</span>'
         +'<span class="wpx-txt"><b>'+esc(wpName(w))+'</b>'+(wpCmt(w)?'<i>'+esc(wpCmt(w))+'</i>':'')+'</span>'
         +'<span class="wpx-d"><b>'+fmtM(ahead)+'</b><i>'+wpxSideText(w)+'</i></span></div>';
-      /* 소리·음성 — 300 m 안에 처음 들어올 때, 60 m 안에서, 지나쳤을 때 각 한 번 */
       var id=wid(w);
       if(ahead>1300) delete WPX.said1k[id];
+      if(svc){ if(near && !WPX.said[id]){ WPX.said[id]=2; wpxAlert(w, Math.round(ahead/10)*10); } return; }
+      /* 명소 — 300 m 안에 처음 들어올 때, 60 m 안에서, 지나쳤을 때 각 한 번 */
       if(near && !WPX.said[id]){ WPX.said[id]=1; wpxAlert(w, Math.round(ahead/10)*10); }
       if(ahead<=60 && WPX.said[id]===1){ WPX.said[id]=2; wpxAlert(w, 0); }
     });
-    /* 단추: 다음 두 개 */
+    /* 단추: 다음 명소 둘 */
     if(WPX.open){
-      if(up.length){
-        var t0="📍 "+fmtM((up[0].km-cur)*1000)+" "+wpName(up[0]).slice(0,12);
-        if(up[1]) t0+="  ·  "+fmtM((up[1].km-cur)*1000)+" "+wpName(up[1]).slice(0,10);
+      if(upL.length){
+        var t0="📍 "+fmtM((upL[0].km-cur)*1000)+" "+wpName(upL[0]).slice(0,12);
+        if(upL[1]) t0+="  ·  "+fmtM((upL[1].km-cur)*1000)+" "+wpName(upL[1]).slice(0,10);
         btn.textContent=t0;
       }else btn.textContent="📍 명소";
       btn.classList.remove("mini-arrow");
-    }else{ btn.textContent="📍 ▸"+(up.length?" "+fmtM((up[0].km-cur)*1000):""); btn.classList.add("mini-arrow"); }
+    }else{ btn.textContent="📍 ▸"+(upL.length?" "+fmtM((upL[0].km-cur)*1000):""); btn.classList.add("mini-arrow"); }
   }
   if(html!==WPX.lastHtml){ WPX.lastHtml=html; box.innerHTML=html; }
   turnsBuild(wpxTrack());
-  wpxBanner(cur, up, passed);
-  wpxEarly(cur, up, passed);
-  blkPoi(cur, up);
+  wpxBanner(cur, upL, upS, passed);
+  wpxEarly(cur, upL, passed);
+  blkPoi(cur, upL, upS);
   wpxTint();
   turnRender(cur);
   offRouteCheck();
 }
 /* 화면 아래 꽉 찬 안내 띠 — 300 m 안에 들어오면 지나칠 때까지 거리를 바꿔 가며 보이고,
    지나친 뒤 250 m 까지는 "방금 지나침" 으로 남습니다 */
-function wpxBanner(cur, up, passed){
+function wpxBanner(cur, upL, upS, passed){
   var b=$("hwpb"); if(!b) return;
-  var f=up&&up[0], a=f?(f.km-cur)*1000:null, h="";
+  /* 1/2: 300 m 안의 명소가 먼저, 없으면 300 m 안의 보급 지점 */
+  var f=upL&&upL[0], a=f?(f.km-cur)*1000:null, h="", svc=false;
+  if(!(f && a<=WPX_R) && upS && upS[0] && (upS[0].km-cur)*1000<=WPX_R){ f=upS[0]; a=(f.km-cur)*1000; svc=true; }
   WPX.bannerWp=null;
   if(restOn()){ b.className="wpx-banner hide"; WPX.lastBanner=""; $("hud").classList.remove("banner-on"); return; }
   /* 10/5 BIN: 지도를 더 보이게 — 명소 · 회전을 한 줄로, 설명은 작은 한 줄, "다음" 줄은 뺌 */
   if(f && a<=WPX_R){
     WPX.bannerWp=f;
-    h='<div class="wb-row"><b class="k">'+(a>15?fmtM(a):"지금")+'</b><span class="nm">'+esc(wpName(f))+'</span>'
+    h='<div class="wb-row"><b class="k">'+(a>15?fmtM(a):"지금")+'</b><span class="nm">'+(svc?symOf(f.sym).e+" ":"")+esc(wpName(f))+'</span>'
      +'<span class="sd">'+wpxSideText(f)+'</span></div>'
      +(wpCmt(f)?'<div class="wb-c1">'+esc(wpCmt(f))+'</div>':'');
-    b.className="wpx-banner compact";
+    b.className="wpx-banner compact"+(svc?" svc":"");
   }else if(passed){
     var back=(cur-passed.km)*1000, id=wid(passed);
     WPX.bannerWp=passed;
